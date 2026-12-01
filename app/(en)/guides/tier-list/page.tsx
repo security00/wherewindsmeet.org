@@ -9,22 +9,22 @@ const baseUrl = "https://wherewindsmeet.org";
 
 const quickAnswers = [
   {
-    label: "Current roster",
-    answer: `${currentWeaponRoster.length} weapon families are tracked, including the officially confirmed Gauntlets.`,
-    href: "/guides/weapons",
-    cta: "Compare roles",
+    label: "Boss damage",
+    answer: "Try Nameless Spear with Nameless Sword. Legion Crusher can shorten the charge for your next Vagrant Sword in the same path.",
+    href: "/guides/weapons/tier-list#pve",
+    cta: "See the boss rotation",
   },
   {
-    label: "PvE evidence",
-    answer: "No universal letter grade is published until matched-gear boss and dungeon tests are recorded for the current patch.",
-    href: "/guides/pve-tier-list",
-    cta: "Open PvE tier review",
+    label: "Ranged PvE",
+    answer: "Try Inkwell Fan if getting back into melee range costs you attacks. Its Moonlit Startle follow-up gains an enhanced hit against non-player enemies.",
+    href: "/guides/weapons/fan",
+    cta: "Learn the fan",
   },
   {
-    label: "PvP evidence",
-    answer: "Arena conclusions need dated matchup, rank-band, latency, build, and sample-size evidence—not an undated tier image.",
-    href: "/guides/pvp-tier-list",
-    cta: "Use PvP checklist",
+    label: "Arena duels",
+    answer: "Sword rewards a landed counter. Mo Blade gives you a longer dodge to reset spacing. Pick the exchange you want to practice.",
+    href: "/guides/weapons/tier-list#pvp",
+    cta: "Compare the Arena options",
   },
 ];
 
@@ -51,22 +51,16 @@ const faqs = [
   },
 ];
 
+const title = "Where Winds Meet Tier List | Version 2.4 Builds by Playstyle";
+const description =
+  "Choose a Where Winds Meet build for boss damage, ranged PvE or Arena duels. Start with a weapon pairing, then compare the roles in the weapon table.";
+
 export const metadata: Metadata = {
-  title: "Where Winds Meet Tier List 2026: Version 2.1 Evidence Review",
-  description:
-    "Version 2.1 Where Winds Meet tier-list evidence: all 8 current weapon families including Gauntlets, separate PvE/PvP review status, methodology, dates, and official sources.",
+  title,
+  description,
   alternates: buildHreflangAlternates("/guides/tier-list"),
-  openGraph: {
-    title: "Where Winds Meet Tier List 2026: Version 2.1 Evidence Review",
-    description:
-      "A sourced Version 2.1 roster and PvE/PvP evidence matrix that withholds unsupported letter grades.",
-    url: `${baseUrl}/guides/tier-list`,
-  },
-  twitter: {
-    title: "Where Winds Meet Tier List 2026: Version 2.1 Evidence Review",
-    description:
-      "All 8 weapon families, Gauntlets confirmation, separate PvE/PvP review status, and official sources.",
-  },
+  openGraph: { title, description, url: `${baseUrl}/guides/tier-list` },
+  twitter: { title, description },
 };
 
 export default function TierListPage() {
@@ -77,7 +71,7 @@ export default function TierListPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/guides/tier-list`,
-      dateModified: weaponTierMeta.updatedAt,
+      dateModified: "2026-12-02",
     },
     {
       "@context": "https://schema.org",
@@ -112,26 +106,24 @@ export default function TierListPage() {
 
       <section className="rounded-3xl border border-emerald-400/25 bg-gradient-to-br from-slate-950 via-slate-950 to-emerald-950/50 p-6 shadow-2xl shadow-slate-950/60 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-300">
-          {weaponTierMeta.gameVersion} · evidence checked {weaponTierMeta.updatedAt}
+          Version 2.4 · November 13 balance update
         </p>
         <h1 className="mt-3 max-w-4xl text-balance text-3xl font-bold tracking-tight text-slate-50 sm:text-5xl">
-          Where Winds Meet tier list: what is confirmed, and what still needs testing.
+          Where Winds Meet tier list by playstyle
         </h1>
         <p className="mt-5 max-w-4xl text-base leading-7 text-slate-300">
-          The honest short answer is that official sources do not publish a complete S/A/B order. This page therefore
-          separates confirmed roster facts from PvE and PvP claims. It includes all {currentWeaponRoster.length} current
-          weapon families—including Gauntlets—and marks unsupported comparisons for review instead of presenting
-          community opinion as patch fact.
+          Choose your build around the fight you play most. These picks use the November 13 changes to
+          explain where each martial art helps. The weapon table below covers eight families reviewed in Version 2.1.
         </p>
         <div className="mt-6 flex flex-wrap gap-3 text-sm">
           <Link href="#tier-data" className="rounded-full bg-emerald-400 px-4 py-2 font-semibold text-slate-950 hover:bg-emerald-300">
-            Open evidence matrix
+            Compare weapon families
           </Link>
           <Link href="/guides/pve-tier-list" className="rounded-full border border-slate-700 px-4 py-2 font-semibold text-slate-200 hover:border-emerald-300/60">
             PvE tier-list hub
           </Link>
-          <Link href="/guides/patch-notes" className="rounded-full border border-slate-700 px-4 py-2 font-semibold text-slate-200 hover:border-emerald-300/60">
-            Check patch notes
+          <Link href="https://www.wherewindsmeetgame.com/news/official/1113PathBalance.html" className="rounded-full border border-slate-700 px-4 py-2 font-semibold text-slate-200 hover:border-emerald-300/60">
+            Official 2.4 balance notes
           </Link>
         </div>
       </section>

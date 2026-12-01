@@ -23,15 +23,14 @@ export default function TierListClient() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">
-              One source of truth · schema v2
+              Weapon reference
             </p>
             <h2 className="mt-2 text-2xl font-bold text-slate-50">
-              Current weapon evidence matrix
+              Version 2.1 weapon-family comparison
             </h2>
             <p className="mt-3 text-sm leading-6 text-slate-300">
-              All {currentWeaponRoster.length} current weapon families are listed here. “Review required” is
-              deliberate: the official sources confirm the roster and selected balance changes, but do not publish
-              a complete comparative tier order.
+              Compare the roles of the {currentWeaponRoster.length} families covered in this review.
+              Open a family guide for its moves and playstyle. The review records roster and balance evidence only.
             </p>
           </div>
           <div className="rounded-2xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-xs text-slate-300">

@@ -18,22 +18,19 @@ const copy = {
     inLanguage: "en-US" as const,
     path: "/guides/weapons/tier-list",
     bgAlt: "Where Winds Meet weapon review background",
-    checked: (version: string, date: string) => `${version} · checked ${date}`,
-    h1: "What is the current WWM / Where Winds Meet weapon tier list in Version 2.1?",
-    introBefore: "Searchers looking for a ",
-    introStrong1: "WWM Weapon Tier List",
-    introMid: " or ",
-    introStrong2: "Where Winds Meet Weapon Tier List",
-    introAfter:
-      " usually want a quick best-weapon answer. The honest one: official sources confirm the eight-family roster (including Gauntlets) and selected balance fixes, but they do ",
-    introNot: "not",
-    introEnd:
-      " publish an official S/A/B order—and this page does not invent one. Use the PvE and PvP sections below for review status, then open a weapon guide and run one repeatable test on your build.",
-    honesty:
-      "Honesty callout: community letter tiers are not treated as current fact here. Until matched-build Version 2.1 evidence is stored, every comparative placement stays in review.",
+    checked: () => "Version 2.4 · November 13 balance update",
+    h1: "Where Winds Meet weapon tier list for PvE and PvP",
+    introBefore: "For a melee boss build, try ",
+    introStrong1: "Nameless Spear and Nameless Sword",
+    introMid: ". For ranged boss damage, try ",
+    introStrong2: "Inkwell Fan",
+    introAfter: ". In Arena, start with ",
+    introNot: "Sword",
+    introEnd: " if you like counterattacks, or Mo Blade if you want room to dodge after a heavy swing.",
+    honesty: "These are editorial picks based on the official 2.4 changes. Comparable damage and win-rate tests are still pending.",
     jumpPve: "Jump to PvE",
     jumpPvp: "Jump to PvP",
-    allWeapons: (n: number) => `All ${n} weapons`,
+    allWeapons: (n: number) => `${n} family guides and notes`,
     relatedEyebrow: "Related tier pages (dedupe)",
     relatedBodyBefore: "This page is the weapon-family evidence hub. For the broader matrix use ",
     relatedMid1: "; for arena-only checks use ",
@@ -51,19 +48,19 @@ const copy = {
     nextEvidenceBody:
       "Record build, gear, encounter or matchup, latency, result, and sample size before assigning a tier.",
     pveEyebrow: "PvE review",
-    pveTitle: "PvE weapon status: roster confirmed, letter tiers withheld.",
+    pveTitle: "PvE picks for a boss fight",
     pveBody:
-      "Every family below is live for bosses, dungeons, and open-world clears, but comparative PvE grades still need matched-gear, repeatable encounter records for Version 2.1. Open the dedicated PvE hub or a weapon guide before spending upgrade materials on an unverified “meta” claim.",
+      "For a Bellstrike boss rotation, use Legion Crusher with Nameless Spear to apply Peerless Stance. Switch to Nameless Sword and charge Vagrant Sword while the stance is active. Compare how often the faster charge fits before the boss moves.",
     openPveHub: "Open PvE tier-list hub",
     weaponCardsPve: "Weapon cards with PvE notes",
     pvpEyebrow: "PvP review",
-    pvpTitle: "PvP weapon status: arena evidence still under review.",
+    pvpTitle: "PvP picks for Arena duels",
     pvpBody:
-      "Arena placements need matchup, rank-band, latency, build, and sample-size evidence. Until those records exist, this page will not invent duel S/A/B ranks from highlight clips or undated community images.",
+      "Choose Sword if you play for a punish. Land the first hit of Divine Counter and follow with the second. Choose Mo Blade if recovery after a heavy swing gets you caught. The November patch extended its dodge and let you cancel earlier.",
     openPvpHub: "Open PvP tier-list hub",
     weaponCardsPvp: "Weapon cards with PvP notes",
-    rosterEyebrow: "Current roster coverage",
-    rosterTitle: "Every weapon, with evidence and review status.",
+    rosterEyebrow: "Version 2.1 reference",
+    rosterTitle: "Eight weapon families in the September review",
     officialConfirmed: "Officially confirmed",
     liveRoster: "Live roster",
     pveReview: "PvE · review required",
@@ -82,7 +79,7 @@ const copy = {
       {
         question: "What is the current Where Winds Meet weapon tier list?",
         answer:
-          "The current dataset does not assign letter tiers because it has no matched-build Version 2.1 test sample. It confirms all eight weapon families and separates PvE and PvP review status so an old community ranking is not presented as current fact.",
+          "For Version 2.4, try Nameless Sword with Nameless Spear for melee bosses, Inkwell Fan for ranged PvE, or Sword for Arena counters. The family comparison below records the older Version 2.1 review.",
       },
       {
         question: "Are Gauntlets included in the current roster?",
@@ -317,7 +314,7 @@ export default function WeaponTierListGuidePage({
       description: t.introBefore + t.introStrong1 + t.introMid + t.introStrong2 + t.introAfter + t.introNot + t.introEnd,
       url: pageUrl,
       inLanguage: t.inLanguage,
-      dateModified: weaponTierMeta.updatedAt,
+      dateModified: language === "en" ? "2026-12-02" : weaponTierMeta.updatedAt,
     },
     {
       "@context": "https://schema.org",
@@ -364,6 +361,9 @@ export default function WeaponTierListGuidePage({
           </p>
           <div className="mt-4 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-sm leading-6 text-amber-50/95">
             {t.honesty}
+            {language === "en" && (
+              <> <a href="https://www.wherewindsmeetgame.com/news/official/1113PathBalance.html" className="underline underline-offset-4">Read the official balance notes</a>.</>
+            )}
           </div>
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
             <Link href="#pve" className="rounded-full bg-emerald-400 px-4 py-2 font-semibold text-slate-950 hover:bg-emerald-300">
@@ -379,47 +379,59 @@ export default function WeaponTierListGuidePage({
         </div>
       </section>
 
-      <section className="rounded-3xl border border-cyan-400/30 bg-cyan-500/10 p-5 text-sm leading-6 text-slate-200">
-        <p className="text-xs font-semibold uppercase tracking-wide text-cyan-200">{t.relatedEyebrow}</p>
-        <p className="mt-2">
-          {t.relatedBodyBefore}
-          <Link href={localizedPath("/guides/tier-list")} className="font-semibold text-cyan-100 underline underline-offset-4">
-            /guides/tier-list
-          </Link>
-          {t.relatedMid1}
-          <Link href={localizedPath("/guides/pvp-tier-list")} className="font-semibold text-cyan-100 underline underline-offset-4">
-            /guides/pvp-tier-list
-          </Link>
-          {t.relatedMid2}
-          <Link href={localizedPath("/guides/pve-tier-list")} className="font-semibold text-cyan-100 underline underline-offset-4">
-            /guides/pve-tier-list
-          </Link>
-          {t.relatedEnd}
-        </p>
-      </section>
+      {language !== "en" && (
+        <>
+          <section className="rounded-3xl border border-cyan-400/30 bg-cyan-500/10 p-5 text-sm leading-6 text-slate-200">
+            <p className="text-xs font-semibold uppercase tracking-wide text-cyan-200">{t.relatedEyebrow}</p>
+            <p className="mt-2">
+              {t.relatedBodyBefore}
+              <Link href={localizedPath("/guides/tier-list")} className="font-semibold text-cyan-100 underline underline-offset-4">
+                /guides/tier-list
+              </Link>
+              {t.relatedMid1}
+              <Link href={localizedPath("/guides/pvp-tier-list")} className="font-semibold text-cyan-100 underline underline-offset-4">
+                /guides/pvp-tier-list
+              </Link>
+              {t.relatedMid2}
+              <Link href={localizedPath("/guides/pve-tier-list")} className="font-semibold text-cyan-100 underline underline-offset-4">
+                /guides/pve-tier-list
+              </Link>
+              {t.relatedEnd}
+            </p>
+          </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-emerald-400/25 bg-emerald-500/10 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">{t.confirmed}</p>
-          <h2 className="mt-2 text-lg font-bold text-slate-50">{t.confirmedTitle}</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-300">{t.confirmedBody}</p>
-        </div>
-        <div className="rounded-2xl border border-amber-400/25 bg-amber-500/10 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">{t.notConfirmed}</p>
-          <h2 className="mt-2 text-lg font-bold text-slate-50">{t.notConfirmedTitle}</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-300">{t.notConfirmedBody}</p>
-        </div>
-        <div className="rounded-2xl border border-cyan-400/25 bg-cyan-500/10 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-cyan-200">{t.nextEvidence}</p>
-          <h2 className="mt-2 text-lg font-bold text-slate-50">{t.nextEvidenceTitle}</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-300">{t.nextEvidenceBody}</p>
-        </div>
-      </section>
+          <section className="grid gap-4 md:grid-cols-3">
+            <div className="rounded-2xl border border-emerald-400/25 bg-emerald-500/10 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">{t.confirmed}</p>
+              <h2 className="mt-2 text-lg font-bold text-slate-50">{t.confirmedTitle}</h2>
+              <p className="mt-3 text-sm leading-6 text-slate-300">{t.confirmedBody}</p>
+            </div>
+            <div className="rounded-2xl border border-amber-400/25 bg-amber-500/10 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">{t.notConfirmed}</p>
+              <h2 className="mt-2 text-lg font-bold text-slate-50">{t.notConfirmedTitle}</h2>
+              <p className="mt-3 text-sm leading-6 text-slate-300">{t.notConfirmedBody}</p>
+            </div>
+            <div className="rounded-2xl border border-cyan-400/25 bg-cyan-500/10 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-cyan-200">{t.nextEvidence}</p>
+              <h2 className="mt-2 text-lg font-bold text-slate-50">{t.nextEvidenceTitle}</h2>
+              <p className="mt-3 text-sm leading-6 text-slate-300">{t.nextEvidenceBody}</p>
+            </div>
+          </section>
+
+        </>
+      )}
 
       <section id="pve" className="space-y-4 rounded-3xl border border-emerald-400/25 bg-emerald-500/10 p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">{t.pveEyebrow}</p>
         <h2 className="text-2xl font-bold text-slate-50">{t.pveTitle}</h2>
         <p className="max-w-3xl text-sm leading-6 text-slate-300">{t.pveBody}</p>
+        {language === "en" && (
+          <details className="rounded-2xl border border-slate-700 bg-slate-950/70 p-4 text-sm leading-6">
+            <summary className="cursor-pointer font-semibold text-slate-100">Prefer ranged attacks? Try Inkwell Fan</summary>
+            <p className="mt-3 max-w-3xl text-slate-300">Use Moonlit Startle on a non-player target to trigger its enhanced follow-up. Try it during the same boss opening as your melee rotation and see which lands more reliably.</p>
+            <Link href="/guides/weapons/fan" className="mt-2 inline-block text-emerald-200 underline underline-offset-4">Explore fan skills</Link>
+          </details>
+        )}
         <div className="flex flex-wrap gap-3 text-sm">
           <Link href={localizedPath("/guides/pve-tier-list")} className="rounded-full bg-emerald-400 px-4 py-2 font-semibold text-slate-950 hover:bg-emerald-300">
             {t.openPveHub}
@@ -434,6 +446,13 @@ export default function WeaponTierListGuidePage({
         <p className="text-xs font-semibold uppercase tracking-wide text-red-200">{t.pvpEyebrow}</p>
         <h2 className="text-2xl font-bold text-slate-50">{t.pvpTitle}</h2>
         <p className="max-w-3xl text-sm leading-6 text-slate-300">{t.pvpBody}</p>
+        {language === "en" && (
+          <details className="rounded-2xl border border-slate-700 bg-slate-950/70 p-4 text-sm leading-6">
+            <summary className="cursor-pointer font-semibold text-slate-100">Practice the Sword counter</summary>
+            <p className="mt-3 max-w-3xl text-slate-300">In a practice duel, watch whether the first Divine Counter hit lands before committing to the follow-up. Keep the same opponent and gear when comparing how often you finish the exchange.</p>
+            <Link href="/guides/weapons/sword" className="mt-2 inline-block text-emerald-200 underline underline-offset-4">Explore sword skills</Link>
+          </details>
+        )}
         <div className="flex flex-wrap gap-3 text-sm">
           <Link href={localizedPath("/guides/pvp-tier-list")} className="rounded-full bg-red-300 px-4 py-2 font-semibold text-slate-950 hover:bg-red-200">
             {t.openPvpHub}

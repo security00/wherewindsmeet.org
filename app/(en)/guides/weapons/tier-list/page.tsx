@@ -4,17 +4,15 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 
 const baseUrl = "https://wherewindsmeet.org";
 
+const title = "Where Winds Meet Weapon Tier List | PvE & PvP Picks (2.4)";
+const description =
+  "Compare a Nameless Sword and Spear boss combo, Inkwell Fan for ranged PvE, and Sword or Mo Blade for Arena. See what changed in the 2.4 balance patch.";
+
 export const metadata: Metadata = {
-  title: "WWM Weapon Tier List | Where Winds Meet Weapon Tier List (Version 2.1)",
-  description:
-    "WWM Weapon Tier List and Where Winds Meet Weapon Tier List for Version 2.1: all 8 weapons including Gauntlets, separate PvE/PvP review status, methodology, dates, and official sources—no invented S/A/B ranks.",
+  title,
+  description,
   alternates: buildHreflangAlternates("/guides/weapons/tier-list"),
-  openGraph: {
-    title: "WWM Weapon Tier List | Where Winds Meet Weapon Tier List (Version 2.1)",
-    description:
-      "A sourced roster and mode-specific evidence matrix that does not invent unsupported weapon tiers.",
-    url: `${baseUrl}/guides/weapons/tier-list`,
-  },
+  openGraph: { title, description, url: `${baseUrl}/guides/weapons/tier-list` },
 };
 
 export default function Page() {
