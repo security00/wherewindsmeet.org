@@ -214,7 +214,7 @@ const liveCodeFacts = [
 const copy = {
   en: {
     h1Before: "WWM Codes ",
-    h1Highlight: "November 2026",
+    h1Highlight: "December 2026",
     anniversaryTitle: "Hutuo anniversary redeem code",
     anniversaryBody: "The anniversary roadmap lists this code. It gives no expiry date. Check the result in your game client, then collect accepted rewards from Mail.",
     roadmapLabel: "Official Hutuo roadmap",
@@ -307,7 +307,7 @@ const copy = {
       },
       {
         q: "Is there a new Where Winds Meet code for Version 2.4 (Hutuo)?",
-        a: " Yes, one official code: 1113HUTUOGO, printed on the official 1st Anniversary Hutuo roadmap. Try it first. The roadmap gives no expiry date, so redeem it in game to see whether it still works. The Version 2.4 overviews for November 13, November 22 and November 26 don't print another public redeem code. If an official post publishes one later, we'll add it with the source link. Unlock help: /guides/hutuo; what shipped: /guides/patch-notes. For October 2026 (Version 2.3, Qingzhou), the cited official posts did not ship a public redeem code.",
+        a: " Yes, one official code: 1113HUTUOGO, printed on the official 1st Anniversary Hutuo roadmap. Try it first. The roadmap gives no expiry date, so redeem it in game to see whether it still works. The Version 2.4 overviews for November 13, November 22, November 26 and December 6 don't print another public redeem code. If an official post publishes one later, we'll add it with the source link. Unlock help: /guides/hutuo; what shipped: /guides/patch-notes. For October 2026 (Version 2.3, Qingzhou), the cited official posts did not ship a public redeem code.",
       },
     ],
     strategyTitle: "Redemption Strategy",
@@ -322,7 +322,7 @@ const copy = {
   },
   de: {
     h1Before: "WWM Codes ",
-    h1Highlight: "November 2026",
+    h1Highlight: "December 2026",
     anniversaryTitle: "Jubiläumscode für Hutuo",
     anniversaryBody: "Die Jubiläums-Roadmap nennt diesen Code ohne Ablaufdatum. Prüfe das Ergebnis beim Einlösen im Spiel und hole die Belohnung im Postfach ab.",
     roadmapLabel: "Offizielle Hutuo-Roadmap",
@@ -426,7 +426,7 @@ const copy = {
   },
   vi: {
     h1Before: "WWM Codes ",
-    h1Highlight: "Tháng 11/2026",
+    h1Highlight: "Tháng 12/2026",
     anniversaryTitle: "Mã đổi quà kỷ niệm Hutuo",
     anniversaryBody: "Mã này xuất hiện trên lộ trình kỷ niệm. Nhà phát hành không ghi ngày hết hạn trên ảnh. Hãy kiểm tra kết quả trong game và nhận quà qua thư sau khi đổi thành công.",
     roadmapLabel: "Lộ trình Hutuo chính thức",
