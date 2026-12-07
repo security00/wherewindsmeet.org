@@ -63,7 +63,7 @@ A fan-made guides hub. It collects guides, builds, patch-note summaries, videos,
 - [Cast in Currents](https://wherewindsmeet.org/guides/cast-in-currents): Jianghu Legacy dreamscape with Zheng Sheng. The guides index says this is not Spirits of the Lake.
 - [Spirit of the Grove](https://wherewindsmeet.org/guides/spirit-of-the-grove): Exploration page for a light-horror Inkbound hall with looping corridors and a bronze mirror. The guides index says this is not Spirits of the Lake.
 - [Qinchuan](https://wherewindsmeet.org/guides/qinchuan): Qinchuan Path hub for unlocks, Sunken City Lake, Travel Permit, To Friends to the End, and exploration priorities.
-- [Jiangnan and Hangzhou](https://wherewindsmeet.org/guides/jiangnan-hangzhou): The page says Jiangnan is live in China with Hangzhou first (June 26 CN release). Its English FAQ says that, as of 2026-11-06, the reviewed Global English official sources do not confirm a Global Jiangnan/Hangzhou launch. Global play is described as the Version 2.3 Friends From Afar era. China-server Hangzhou is a different track.
+- [Jiangnan and Hangzhou](https://wherewindsmeet.org/guides/jiangnan-hangzhou): The free Global Jiangnan expansion is scheduled for December 25, 2026 (UTC), starting with Hangzhou and Blood and Silk. The June 26 Hangzhou opening was on the China server; Global map pins and entry requirements are not verified.
 
 ## Builds, weapons, bosses, and getting started
 

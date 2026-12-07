@@ -15,7 +15,7 @@ import {
 } from "@/lib/officialQingzhouMedia";
 import { LAST_VERIFIED } from "@/lib/globalAnnouncements";
 
-const NEWS_COPY_MODIFIED = "2026-11-26";
+const NEWS_COPY_MODIFIED = "2026-12-07";
 import { newsItems } from "@/lib/news";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
@@ -91,7 +91,7 @@ const todayStatusCards = [
   {
     title: "Jiangnan / Hangzhou watch",
     detail:
-      "Jiangnan launched on the China server with Hangzhou as its first region on June 26. It is not yet announced as live on Global, so the new visual guide separates confirmed CN content from Global expectations.",
+      "The free Jiangnan expansion is scheduled for December 25, 2026 (UTC) on Global, starting with Hangzhou and the Blood and Silk campaign. The June 26 Hangzhou opening was on the China server.",
     href: "/guides/jiangnan-hangzhou",
     label: "Jiangnan & Hangzhou status",
   },

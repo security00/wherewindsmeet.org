@@ -180,7 +180,10 @@ test("existing English pages carry the correction pack and not the old lead", ()
 
   const englishJiangnan = jiangnan.slice(0, jiangnan.indexOf("vi: {"));
   assert.doesNotMatch(englishJiangnan, /Version 2\.1 \/ Hidden Mountain/);
-  assert.match(englishJiangnan, /2026-11-06/);
+  assert.match(englishJiangnan, /December 25, 2026 \(UTC\)/);
+  assert.match(jiangnan, /25\/12\/2026 \(UTC\)/);
+  assert.match(jiangnan, /25\. Dezember 2026 \(UTC\)/);
+  assert.doesNotMatch(jiangnan, /Global unannounced|Not confirmed in reviewed posts|Nicht angekündigt|Global chưa công bố/i);
   assert.match(englishJiangnan, /June 26, 2026/);
 });
 
