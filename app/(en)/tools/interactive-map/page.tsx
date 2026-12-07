@@ -295,7 +295,7 @@ export default function InteractiveMapPage() {
           </table>
         </div>
         <p className="mt-4 text-xs leading-5 text-amber-100/80">
-          Looking for the new CN Jiangnan region? Hangzhou is live in China but not announced for Global. Read the{" "}
+          Looking for Hangzhou? Jiangnan is scheduled to open on Global on December 25, 2026 (UTC), starting with Hangzhou. Global map pins have not been verified. Read the{" "}
           <Link href="/guides/jiangnan-hangzhou" className="font-semibold text-amber-200 hover:text-amber-100">Jiangnan &amp; Hangzhou status guide</Link>{" "}
           before treating a Qinchuan map link as Hangzhou coverage.
         </p>

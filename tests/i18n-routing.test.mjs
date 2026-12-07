@@ -242,7 +242,7 @@ test("Jiangnan shared guide localizes visible chrome, schema language, and inter
   assert.match(source, /publisher: siteIdentity/);
   assert.match(
     source,
-    /dateModified: locale === "en" \? JIANGNAN_PAGE_MODIFIED : \(freshness\?\.lastChecked \?\? "2026-08-23"\)/,
+    /dateModified: JIANGNAN_PAGE_MODIFIED/,
   );
   assert.match(source, /buildLocalizedPath\(path, locale\) \?\? path/);
   for (const path of [

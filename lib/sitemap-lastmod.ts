@@ -27,10 +27,9 @@ const WINDOW_PAGE_PATHS = new Set<string>([]);
 const WINDOW_PAGE_MODIFIED = "2026-11-13";
 
 /**
- * Bosses and Jiangnan keep the 2026-11-06 stamp. LAST_VERIFIED is now the
- * 2026-11-26 Hutuo refresh, and those two pages were not re-dated.
+ * The unchanged boss guide keeps the 2026-11-06 stamp.
  */
-const NOVEMBER_06_FROZEN = new Set<string>(["/guides/bosses", "/guides/jiangnan-hangzhou"]);
+const NOVEMBER_06_FROZEN = new Set<string>(["/guides/bosses"]);
 const NOVEMBER_06 = "2026-11-06";
 
 const NOVEMBER_26_PATHS = new Set([
@@ -45,9 +44,15 @@ const NOVEMBER_26_PATHS = new Set([
   "/guides/codes", "/vn/guides/codes", "/de/guides/codes",
 ]);
 
+const DECEMBER_07_PATHS = new Set([
+  "/guides/jiangnan-hangzhou", "/de/guides/jiangnan-hangzhou", "/vn/guides/jiangnan-hangzhou",
+  "/news", "/tools/interactive-map",
+]);
+
 /** Calendar day for a sitemap path. Inherited dates stay put unless the path itself was revised. */
 export function sitemapLastModifiedDay(path: string, inheritedDay?: string): string | undefined {
   if (path === "/guides/tier-list" || path === "/guides/weapons/tier-list") return "2026-12-02";
+  if (DECEMBER_07_PATHS.has(path)) return "2026-12-07";
   if (NOVEMBER_26_PATHS.has(path)) return "2026-11-26";
   if (NOVEMBER_06_FROZEN.has(path)) return NOVEMBER_06;
   if (WINDOW_PAGE_PATHS.has(path)) return WINDOW_PAGE_MODIFIED;
