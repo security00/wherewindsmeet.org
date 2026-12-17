@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
+import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
+import { OfficialGraphicFigure } from "@/components/guides/OfficialGraphicFigure";
 import Link from "next/link";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
@@ -264,10 +266,10 @@ export default function FreeOutfitsPage() {
 
         <div className="relative space-y-4">
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            How do you get free outfits in Where Winds Meet?
+            Where Winds Meet Free Outfits
           </h1>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Looking for a set you can earn through play? First Step comes from the “Another New Wing” quest in Heaven Has No Pier.
+            How do you get free outfits in Where Winds Meet? Looking for a set you can earn through play? First Step comes from the “Another New Wing” quest in Heaven Has No Pier.
             Browse the sets below for quest and sect rewards, or check the anniversary choice before its event closes.
           </p>
           <div
@@ -424,8 +426,35 @@ export default function FreeOutfitsPage() {
             Free outfit examples (recent event drops)
           </h2>
           <span className="text-xs text-slate-400">
-            Images sourced from current community highlights; availability may rotate.
+            The three montage files below are community highlights with no recorded publisher. Availability may rotate. The official graphic and the player video were added on 2026-12-17.
           </span>
+        </div>
+        <OfficialGraphicFigure
+          src="/guides/anniversary/rewards.webp"
+          width={1920}
+          height={1080}
+          alt="Official anniversary rewards graphic showing the login outfit choice."
+          caption="Official anniversary rewards graphic, including the login outfit pick. Text printed on the graphic is the publisher's layout. Outfit rules on this page were not given a new fact-check date."
+          sourceHref="https://x.com/WhereWindsMeet_/status/2117386268698943563"
+          sourceLabel="Official anniversary rewards post on X"
+        />
+        <div className="max-w-3xl space-y-2">
+          <LiteYouTubeEmbed
+            videoId="DBzCeK5Uoxs"
+            title="ALL UPCOMING FREE & PAID OUTFITS + HAIRSTYLES Where Winds Meet"
+            poster="/free-outfits/all-free-outfits.webp"
+          />
+          <p className="text-xs leading-5 text-slate-400">
+            Player video by SIXO (YouTube @sixoxxv), not an official trailer. The title covers free and paid outfits. Reward rules on this page still follow the written sources. Reviewed 2026-12-17.{" "}
+            <a
+              href="https://www.youtube.com/watch?v=DBzCeK5Uoxs"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
+            >
+              SIXO on YouTube ↗
+            </a>
+          </p>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {[

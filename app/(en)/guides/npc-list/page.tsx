@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
+import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
 import Link from "next/link";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 import npcPins from "@/public/guides/npc-list/pins-old-friends.json";
@@ -9,14 +11,14 @@ import { npcMapPath, npcPortraitPath } from "@/lib/npc-media";
 const baseUrl = "https://wherewindsmeet.org";
 
 export const metadata: Metadata = {
-  title: "Who are the Where Winds Meet characters and NPCs? (Old Friends list and locations)",
+  title: "Where Winds Meet NPC List: Characters & Old Friends",
   description:
-    "Dated Where Winds Meet NPC and Old Friends directory, listed by region, with map locations, AI Chat notes, and service NPCs. Confirm every pin in your current client — locations can move with patches.",
+    "Where Winds Meet NPC list of characters and Old Friends, with region notes and AI Chat patterns. Snapshot dated 2026-06-24 — confirm every location in your current client.",
   alternates: buildHreflangAlternates("/guides/npc-list"),
   openGraph: {
-    title: "Who are the Where Winds Meet characters and NPCs? (Old Friends list and locations)",
+    title: "Where Winds Meet NPC List: Characters & Old Friends",
     description:
-      "Dated Where Winds Meet NPC and Old Friends directory, listed by region, with map locations, AI Chat notes, and service NPCs. Confirm every pin in your current client — locations can move with patches.",
+      "Where Winds Meet NPC list of characters and Old Friends, with region notes and AI Chat patterns. Snapshot dated 2026-06-24 — confirm every location in your current client.",
     url: `${baseUrl}/guides/npc-list`,
     siteName: "Where Winds Meet Hub",
     images: [
@@ -32,9 +34,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Who are the Where Winds Meet characters and NPCs? (Old Friends list and locations)",
+    title: "Where Winds Meet NPC List: Characters & Old Friends",
     description:
-      "Dated Where Winds Meet NPC and Old Friends directory, listed by region, with map locations, AI Chat notes, and service NPCs. Confirm every pin in your current client — locations can move with patches.",
+      "Where Winds Meet NPC list of characters and Old Friends, with region notes and AI Chat patterns. Snapshot dated 2026-06-24 — confirm every location in your current client.",
   },
 };
 
@@ -361,13 +363,13 @@ export default function NpcListPage() {
         <div className="relative grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div className="space-y-4">
             <div className="mb-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-50">
-              This page is a dated editorial snapshot reviewed on 2026-06-24. It is not an exhaustive live-game database; verify names, routes, interactions, and rewards in the current client.
+              This page is a dated editorial snapshot reviewed on 2026-06-24. It is not an exhaustive live-game database; verify names, routes, interactions, and rewards in the current client. The title and the trailer in the visual reference were reviewed on 2026-12-17; the directory facts were not re-collected that day.
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-50">
-              Who are the Where Winds Meet characters and NPCs (Old Friends list & locations)?
+              Where Winds Meet NPC List
             </h1>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-              <strong>Short answer:</strong> Searches for <strong>Where Winds Meet characters</strong> and <strong>Where Winds Meet NPC list</strong> both belong on this page. Use the dated directory below for Old Friends locations, relationship / reward notes, and AI Chat patterns. Character and NPC positions can move with patches—treat every route as a starting hint and confirm in your current client. For world pins, pair this list with the <Link href="/tools/interactive-map" className="text-emerald-300 hover:text-emerald-200">/tools/interactive-map</Link>.
+              <strong>Short answer:</strong> Who are the Where Winds Meet characters and NPCs (Old Friends list and locations)? Searches for <strong>Where Winds Meet characters</strong> and <strong>Where Winds Meet NPC list</strong> both belong on this page. Use the dated directory below for Old Friends locations, relationship / reward notes, and AI Chat patterns. Character and NPC positions can move with patches—treat every route as a starting hint and confirm in your current client. For world pins, pair this list with the <Link href="/tools/interactive-map" className="text-emerald-300 hover:text-emerald-200">/tools/interactive-map</Link>.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -414,7 +416,7 @@ export default function NpcListPage() {
             The page is built around the most common Where Winds Meet NPC searches: where an NPC is, whether they count as an Old Friend, what reward or completion progress they provide, and what to type when the AI Chat refuses a short answer.
           </p>
           <div className="mt-4 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/75">
-            <table className="w-full text-left text-sm">
+            <table className="w-full table-fixed break-words text-left text-sm">
               <thead className="bg-slate-900/90 text-xs uppercase tracking-wide text-slate-400">
                 <tr>
                   <th className="px-4 py-3">Search phrasing</th>
@@ -551,6 +553,50 @@ export default function NpcListPage() {
           <p className="text-sm leading-relaxed text-slate-300">
             The searchable records and portraits belong to the 2026-06-24 editorial snapshot. The large composite map is optional and intentionally has no overlaid pins because its imported coordinates are not calibrated to the image.
           </p>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/80">
+            <div className="relative aspect-video bg-slate-900">
+              <CdnImage
+                src="/guides/npc-list/hero.png"
+                alt="Where Winds Meet Old Friends directory snapshot"
+                fill
+                sizes="(min-width: 1024px) 48vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="space-y-1 border-t border-slate-800 px-4 py-3 text-xs leading-5 text-slate-400">
+              <span className="block text-slate-300">
+                Old Friends directory snapshot. Game8 media, authorized for reuse on this site on 2026-08-29. It is not a live map.
+              </span>
+              <a
+                href="https://game8.co/games/Where-Winds-Meet/archives/565812"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex font-semibold text-cyan-200 underline underline-offset-4"
+              >
+                Game8 NPC guide ↗
+              </a>
+            </figcaption>
+          </figure>
+          <div className="space-y-2">
+            <LiteYouTubeEmbed
+              videoId="xQqbepOOLrE"
+              title="Hidden Mountain Expansion Launch Trailer | Where Winds Meet"
+              poster="/background/bg4.webp"
+            />
+            <p className="text-xs leading-5 text-slate-400">
+              Official trailer, Hidden Mountain Expansion Launch Trailer, from the Where Winds Meet YouTube channel. It shows characters and the world. It is not a location guide for the Old Friends list. Reviewed 2026-12-17.{" "}
+              <a
+                href="https://www.youtube.com/watch?v=xQqbepOOLrE"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-cyan-200 underline underline-offset-4"
+              >
+                Where Winds Meet on YouTube ↗
+              </a>
+            </p>
+          </div>
         </div>
         <NpcMapClient pins={allPins} mapSrc={npcMapPath} />
         <p className="text-xs leading-relaxed text-slate-400">

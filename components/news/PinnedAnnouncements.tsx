@@ -333,8 +333,8 @@ export function PinnedAnnouncements() {
         </Link>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-amber-300/30 bg-slate-950/80">
-        <table className="min-w-[720px] w-full text-left text-sm text-slate-200">
+      <div className="overflow-hidden rounded-xl border border-amber-300/30 bg-slate-950/80">
+        <table className="w-full table-fixed break-words text-left text-sm text-slate-200">
           <caption className="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-amber-200">
             Watch calendar
           </caption>

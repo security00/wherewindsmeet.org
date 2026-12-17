@@ -4,6 +4,7 @@ import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import Link from "next/link";
 import { getContentFreshness } from "@/lib/contentFreshness";
 import { MediaPlaceholder } from "@/components/guides/MediaPlaceholder";
+import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
 import { OfficialMediaFigure } from "@/components/guides/OfficialMediaFigure";
 import { OfficialNewsCard } from "@/components/news/OfficialNewsCard";
 import { PinnedAnnouncements } from "@/components/news/PinnedAnnouncements";
@@ -22,7 +23,7 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 const baseUrl = "https://wherewindsmeet.org";
 const freshness = getContentFreshness("/news");
 
-const newsTitle = "What is the latest Where Winds Meet update? (Version 2.4: Hutuo and the Nov 26 update)";
+const newsTitle = "Where Winds Meet News & Latest Update (Version 2.4)";
 const newsDescription =
   "Where Winds Meet is on Version 2.4 [Across Autumn Waters]. Hutuo opened after the November 13 update. The November 26 update (05:00–10:00 UTC+8) adds Jianghu Tactics and the dual spear Path [Bellstrike - Bolt]. Official sources are linked for every item.";
 
@@ -250,11 +251,11 @@ export default function NewsPage() {
 
         <div className="relative space-y-6 z-10 max-w-3xl">
           <h1 className="text-balance text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl font-serif">
-            What is the latest Where Winds Meet update?
+            Where Winds Meet News & Latest Update
           </h1>
           <div className="space-y-4 text-slate-200/90 font-sans text-lg leading-relaxed">
             <p>
-              These entries summarize recent official Where Winds Meet
+              What is the latest Where Winds Meet update? These entries summarize recent official Where Winds Meet
               announcements, roadmap beats, launch guides, system instructions, and
               beta notices.
               Each card links back to the original news source so you can
@@ -407,6 +408,24 @@ export default function NewsPage() {
             <p className="mt-3 leading-6 text-violet-50/90">
               Version 2.2 continued Hidden Mountain with the Bringer of Embers main chapter and Skyward City Ruins, on top of the Version 2.0 expansion baseline. Use the official overviews first, then the video hub for official footage.
             </p>
+            <div className="mt-4 max-w-3xl space-y-2">
+              <LiteYouTubeEmbed
+                videoId="xQqbepOOLrE"
+                title="Hidden Mountain Expansion Launch Trailer | Where Winds Meet"
+                poster="/background/bg4.webp"
+              />
+              <p className="text-xs leading-5 text-violet-100/80">
+                Official trailer, Hidden Mountain Expansion Launch Trailer, from the Where Winds Meet YouTube channel. This is the Version 2.0 expansion trailer, not November 26 patch footage. Embedded 2026-12-17.{" "}
+                <a
+                  href="https://www.youtube.com/watch?v=xQqbepOOLrE"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-violet-50 underline underline-offset-4"
+                >
+                  Where Winds Meet on YouTube ↗
+                </a>
+              </p>
+            </div>
             <div className="mt-4 flex flex-wrap gap-2 text-xs">
               <Link href="/videos" className="rounded-full border border-violet-300/60 px-3 py-1 font-semibold text-violet-50 hover:border-violet-200">
                 Watch fresh Where Winds Meet videos

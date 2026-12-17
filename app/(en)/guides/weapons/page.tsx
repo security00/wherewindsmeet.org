@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
+import LiteMp4Embed from "@/components/LiteMp4Embed";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import Link from "next/link";
 import { weapons } from "@/lib/weapons";
@@ -38,22 +39,24 @@ const weaponFaqs = [
 ];
 
 export const metadata: Metadata = {
-  title: "What weapons are in Where Winds Meet? (roles and weapon guides)",
+  title: "Where Winds Meet Weapons: Roles, Roster & Guides",
   description:
-    "The eight published weapon families on this hub: Spear, Sword, Dual Blades, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets, with roles and guide links. Version 2.3’s Waist Drum path is noted here without an invented tier rank. For a versioned comparison, use the weapons tier list.",
+    "Where Winds Meet weapons on this hub: Spear, Sword, Dual Blades, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets, with roles and guide links. Version 2.3’s Waist Drum path is noted here without an invented tier rank. For a versioned comparison, use the weapons tier list.",
   alternates: buildHreflangAlternates("/guides/weapons"),
   openGraph: {
-    title: "What weapons are in Where Winds Meet? (roles and weapon guides)",
+    title: "Where Winds Meet Weapons: Roles, Roster & Guides",
     description:
-      "The eight published weapon families on this hub: Spear, Sword, Dual Blades, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets, with roles and guide links. Version 2.3’s Waist Drum path is noted here without an invented tier rank. For a versioned comparison, use the weapons tier list.",
+      "Where Winds Meet weapons on this hub: Spear, Sword, Dual Blades, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets, with roles and guide links. Version 2.3’s Waist Drum path is noted here without an invented tier rank. For a versioned comparison, use the weapons tier list.",
     url: `${baseUrl}/guides/weapons`,
   },
   twitter: {
-    title: "What weapons are in Where Winds Meet? (roles and weapon guides)",
+    title: "Where Winds Meet Weapons: Roles, Roster & Guides",
     description:
-      "The eight published weapon families on this hub: Spear, Sword, Dual Blades, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets, with roles and guide links. Version 2.3’s Waist Drum path is noted here without an invented tier rank. For a versioned comparison, use the weapons tier list.",
+      "Where Winds Meet weapons on this hub: Spear, Sword, Dual Blades, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets, with roles and guide links. Version 2.3’s Waist Drum path is noted here without an invented tier rank. For a versioned comparison, use the weapons tier list.",
   },
 };
+
+const swordShowcase = weapons.find((weapon) => weapon.id === "sword");
 
 export default function WeaponsPage() {
   const structuredData = [
@@ -123,10 +126,10 @@ export default function WeaponsPage() {
 
         <div className="relative">
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            What weapons are in Where Winds Meet?
+            Where Winds Meet Weapons
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Start here for the published weapon families and their roles; open the weapons tier list when you want the versioned comparison.
+            What weapons are in Where Winds Meet? Start here for the published weapon families and their roles; open the weapons tier list when you want the versioned comparison.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
             Evidence checked {weaponTierMeta.updatedAt} for {weaponTierMeta.gameVersion}: this guide tracks all{" "}
@@ -194,6 +197,29 @@ export default function WeaponsPage() {
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
           Weapon gallery and quick roles.
         </h2>
+        <p className="text-sm leading-relaxed text-slate-300">
+          Stills are the official weapon art stored with this hub. Each published weapon detail page links its own publisher showcase clip. Evidence date on the roster above stays {weaponTierMeta.updatedAt}. The Sword clip below was placed on this page on 2026-12-17.
+        </p>
+        {swordShowcase ? (
+          <div className="max-w-3xl space-y-2">
+            <LiteMp4Embed
+              src={swordShowcase.officialVideo}
+              title="Sword official showcase clip"
+              poster={swordShowcase.officialArt}
+            />
+            <p className="text-xs leading-5 text-slate-400">
+              Official Sword showcase clip on the publisher file host (yysls-build-na.fp.ps.easebar.com), the same URL the Sword detail page labels as the official showcase.{" "}
+              <a
+                href={swordShowcase.officialVideo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
+              >
+                Open the Sword showcase file ↗
+              </a>
+            </p>
+          </div>
+        ) : null}
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {weapons.map((weapon) => (
             <article
