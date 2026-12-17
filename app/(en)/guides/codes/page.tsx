@@ -3,9 +3,9 @@ import CodesGuidePage from "@/components/guides/CodesGuidePage";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Codes December 2026: WWM Redeem Codes & How to Redeem",
+  title: "Where Winds Meet Codes & Redeem Codes (December 2026)",
   description:
-    "Find the Hutuo anniversary code, check its official source and see how to redeem it. Includes reported codes, expired codes and in-game mail instructions.",
+    "Where Winds Meet codes and Where Winds Meet redeem codes for December 2026: the Hutuo anniversary code, its official source, how to redeem it, plus reported and expired codes.",
   alternates: buildHreflangAlternates("/guides/codes"),
 };
 

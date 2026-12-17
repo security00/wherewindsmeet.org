@@ -3,9 +3,9 @@ import CodesGuidePage from "@/components/guides/CodesGuidePage";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Codes December 2026: WWM Redeem-Codes & Einlösen",
+  title: "Where Winds Meet Codes & Redeem-Codes (Dezember 2026)",
   description:
-    "Der Hutuo-Jubiläumscode mit offizieller Quelle, Anleitung zum Einlösen und Hinweisen zum Postfach. Dazu gemeldete Codes und Hilfe bei abgelaufenen Codes.",
+    "Where Winds Meet Codes und Where Winds Meet Redeem-Codes für Dezember 2026: der Hutuo-Jubiläumscode, die offizielle Quelle, die Einlöseanleitung, plus gemeldete und abgelaufene Codes.",
   alternates: buildHreflangAlternates("/guides/codes", { canonicalLanguage: "de" }),
 };
 

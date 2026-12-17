@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FallbackImage from "@/components/FallbackImage";
+import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
 import { OfficialMediaFigure } from "@/components/guides/OfficialMediaFigure";
 import { InteractiveMapEmbed } from "@/components/InteractiveMapEmbed";
 import { buildHreflangAlternates } from "@/lib/hreflang";
-import { MediaPlaceholder } from "@/components/guides/MediaPlaceholder";
 import { devLetter1028Cover, qingzhouMountTai, qingzhouPenglai, steamLibraryHero } from "@/lib/officialQingzhouMedia";
 
 const baseUrl = "https://wherewindsmeet.org";
@@ -14,14 +15,14 @@ const sixFastUrl = "https://yysls-map.6fast.com/yysls/maps/qinghe?lang=en";
 const map17173Url = "https://map.17173.com/yysls/maps/qinchuan";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Map — Qingzhou, Penglai, Bosses & Collectibles",
+  title: "Where Winds Meet Interactive Map: Qingzhou, Penglai & Bosses",
   description:
-    "Use the official Where Winds Meet interactive map for Qingzhou and Penglai (open October 29 with Mount Tai Blizzard and sister experiences). Prefer the official layer; third-party pins can lag—verify in-game. Hutuo opened with Version 2.4 on November 13; this page has not yet checked the official map for a Hutuo layer.",
+    "Where Winds Meet interactive map for Qingzhou and Penglai (opened October 29 with Mount Tai Blizzard). Prefer the official layer; third-party pins can lag—verify in-game. Hutuo opened with Version 2.4 on November 13; this page has not checked the official map for a Hutuo layer.",
   alternates: buildHreflangAlternates("/tools/interactive-map"),
   openGraph: {
-    title: "Where Winds Meet Map — Qingzhou, Penglai, Bosses & Collectibles",
+    title: "Where Winds Meet Interactive Map: Qingzhou, Penglai & Bosses",
     description:
-      "Official Qingzhou and Penglai layers first. Third-party pins can lag the October 29 batch.",
+      "Where Winds Meet interactive map. Official Qingzhou and Penglai layers first. Third-party pins can lag the October 29 batch.",
     url: pageUrl,
     siteName: "Where Winds Meet Hub",
     type: "website",
@@ -29,8 +30,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Where Winds Meet Map — Qingzhou, Penglai, Bosses & Collectibles",
-    description: "Qingzhou and Penglai on the official interactive map. This hub does not claim pin totals.",
+    title: "Where Winds Meet Interactive Map: Qingzhou, Penglai & Bosses",
+    description: "Where Winds Meet interactive map for Qingzhou and Penglai. This hub does not claim pin totals.",
   },
 };
 
@@ -181,11 +182,11 @@ export default function InteractiveMapPage() {
       <header className="rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 shadow-2xl shadow-slate-950/40 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Tools</p>
         <h1 className="mt-2 text-balance text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-          Where is the Where Winds Meet interactive map for Qingzhou, Penglai, bosses, and collectibles?
+          Where Winds Meet Interactive Map
         </h1>
         <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-slate-300">
           <p>
-            <strong>Short answer:</strong> The fastest Where Winds Meet <strong>map</strong> landing is this page&apos;s interactive tools—not a separate thin article. Start with the <strong>official interactive map</strong> for the safest pins, use <strong>MapGenie</strong> for an English-first checklist of bosses, NPCs, chests, and teleport points, and keep a <strong>CN map</strong> alternative when you need a second source for dense routes. Coverage changes with patches; always verify important pins in-game before spending materials or time gates.
+            <strong>Short answer:</strong> Where is the Where Winds Meet interactive map for Qingzhou, Penglai, bosses, and collectibles? The fastest landing is this page&apos;s interactive tools—not a separate thin article. Start with the <strong>official interactive map</strong> for the safest pins, use <strong>MapGenie</strong> for an English-first checklist of bosses, NPCs, chests, and teleport points, and keep a <strong>CN map</strong> alternative when you need a second source for dense routes. Coverage changes with patches; always verify important pins in-game before spending materials or time gates.
           </p>
         </div>
       </header>
@@ -239,12 +240,48 @@ export default function InteractiveMapPage() {
             Landmarks named in official letters (orientation only—not a pin guarantee): Mount Tai / Eastern Peak, Wellspring Town, Crownleek Terrace, and Mount Penglai. Campaign and Legacy spaces may be Journal entries rather than overworld pins. Guides: <Link href="/guides/mount-tai-blizzard" className="text-emerald-300 hover:text-emerald-200">Mount Tai Blizzard</Link>, <Link href="/guides/cast-in-currents" className="text-emerald-300 hover:text-emerald-200">Cast in Currents</Link>, <Link href="/guides/spirit-of-the-grove" className="text-emerald-300 hover:text-emerald-200">Spirit of the Grove</Link>, <Link href="/guides/patch-notes" className="text-emerald-300 hover:text-emerald-200">patch notes</Link>.
           </p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <MediaPlaceholder
-              slot="M1 official map"
-              alt="Official Where Winds Meet interactive map — Qingzhou / Penglai layer selected."
-              expectation="Pending a capture from the official map after October 29. Do not paste a third-party map skin as official."
-            />
+            <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/80 shadow-lg shadow-slate-950/40">
+              <FallbackImage
+                src="https://www.wherewindsmeetgame.com/pc/zt/20260526175803/data/share/en/share.jpg"
+                alt="Official Where Winds Meet interactive map tool share image"
+                width={600}
+                height={315}
+                referrerPolicy="no-referrer"
+                className="h-auto w-full"
+              />
+              <figcaption className="space-y-1 border-t border-slate-800 px-4 py-3 text-xs leading-5 text-slate-400">
+                <span className="block text-slate-300">
+                  Official interactive map tool share image from wherewindsmeetgame.com, checked 2026-12-17. It names the publisher map. It is not a pin-layer capture, and this page still does not claim marker totals.
+                </span>
+                <a
+                  href={officialMapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex font-semibold text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
+                >
+                  Official interactive map ↗
+                </a>
+              </figcaption>
+            </figure>
             <OfficialMediaFigure item={qingzhouPenglai} aspectClassName="aspect-[16/10]" />
+          </div>
+          <div className="mt-4 space-y-2">
+            <LiteYouTubeEmbed
+              videoId="8wq9AddMIfk"
+              title="Qingzhou Announcement Trailer | Where Winds Meet"
+              poster="/background/bg4.webp"
+            />
+            <p className="text-xs leading-5 text-slate-400">
+              Official Qingzhou Announcement Trailer from the Where Winds Meet YouTube channel. It shows the Qingzhou region, not a walkthrough of the map tool. Reviewed 2026-12-17.{" "}
+              <a
+                href="https://www.youtube.com/watch?v=8wq9AddMIfk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
+              >
+                Where Winds Meet on YouTube ↗
+              </a>
+            </p>
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <OfficialMediaFigure item={devLetter1028Cover} aspectClassName="aspect-[16/10]" />
@@ -275,7 +312,7 @@ export default function InteractiveMapPage() {
           ))}
         </div>
         <div className="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/75">
-          <table className="w-full text-left text-sm">
+          <table className="w-full table-fixed break-words text-left text-sm">
             <thead className="bg-slate-900/90 text-xs uppercase tracking-wide text-slate-400">
               <tr>
                 <th className="px-4 py-3">Map</th>

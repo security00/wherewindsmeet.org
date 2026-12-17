@@ -9,14 +9,14 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 const freshness = getContentFreshness("/");
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Guide 2026 - Codes, Map, Tier List & Updates",
+  title: "Where Winds Meet: Codes, Redeem Codes & Guides",
   description:
-    "Where Winds Meet guide hub for 2026: codes, interactive map, tier list, builds, platforms, latest updates, patch notes, bosses, videos, and beginner routes.",
+    "Where Winds Meet is the free-to-play wuxia RPG. Where Winds Meet codes and Where Winds Meet redeem codes for December 2026, plus the map, NPC list, weapons, and news.",
   alternates: buildHreflangAlternates("/"),
   openGraph: {
-    title: "Where Winds Meet Guide 2026 - Codes, Map, Tier List & Updates",
+    title: "Where Winds Meet: Codes, Redeem Codes & Guides",
     description:
-      "Where Winds Meet guide hub for 2026: codes, interactive map, tier list, builds, platforms, latest updates, patch notes, bosses, videos, and beginner routes.",
+      "Where Winds Meet is the free-to-play wuxia RPG. Where Winds Meet codes and Where Winds Meet redeem codes for December 2026, plus the map, NPC list, weapons, and news.",
     url: "https://wherewindsmeet.org/",
     images: [
       {
