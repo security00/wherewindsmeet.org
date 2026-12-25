@@ -47,7 +47,7 @@ test("the news feed stays in manual array order instead of official-date order",
   assert.ok(newsItems[balance].date < newsItems[overview].date);
 });
 
-test("English news and patch notes use the 2026-11-26 Hutuo refresh", () => {
+test("English news copy can be newer than the verified Hutuo baseline", () => {
   assert.equal(LAST_VERIFIED, "2026-11-26");
   const newsPage = read("app/(en)/news/page.tsx");
   const patchNotes = read("app/(en)/guides/patch-notes/page.tsx");
@@ -55,12 +55,12 @@ test("English news and patch notes use the 2026-11-26 Hutuo refresh", () => {
   assert.doesNotMatch(newsPage, /latestNewsDate/);
   assert.match(newsPage, /Updated \$\{LAST_VERIFIED\}/);
   assert.match(newsPage, /Updated \{NEWS_COPY_MODIFIED\}/);
-  assert.match(newsPage, /const NEWS_COPY_MODIFIED = "2026-11-26"/);
+  assert.match(newsPage, /const NEWS_COPY_MODIFIED = "2026-12-07"/);
   assert.match(newsPage, /dateModified: NEWS_COPY_MODIFIED/);
   assert.doesNotMatch(newsPage, /dateModified: LAST_VERIFIED/);
   assert.match(patchNotes, /dateModified: PAGE_MODIFIED/);
   assert.match(patchNotes, /const PAGE_MODIFIED = "2026-11-26"/);
-  assert.equal(sitemapLastModifiedDay("/news", "2026-10-28"), "2026-11-26");
+  assert.equal(sitemapLastModifiedDay("/news", "2026-10-28"), "2026-12-07");
   assert.equal(sitemapLastModifiedDay("/guides/patch-notes", "2026-10-28"), "2026-11-26");
 });
 
@@ -97,20 +97,21 @@ test("translated and unrelated sitemap lastmods stay on their previous stamps", 
 });
 
 test("the 2026-11-26 refresh dates the pages it rewrote and leaves the 11-06 pages", () => {
-  for (const path of ["/", "/guides", "/guides/patch-notes", "/guides/martial-arts-weapons", "/guides/hutuo", "/news"]) {
+  for (const path of ["/", "/guides", "/guides/patch-notes", "/guides/martial-arts-weapons", "/guides/hutuo"]) {
     assert.equal(sitemapLastModifiedDay(path, "2026-10-28"), "2026-11-26", path);
   }
-  for (const path of ["/guides/bosses", "/guides/jiangnan-hangzhou"]) {
+  for (const path of ["/guides/bosses"]) {
     assert.equal(sitemapLastModifiedDay(path, "2026-10-28"), "2026-11-06", path);
   }
   for (const path of ["/guides/anniversary", "/guides/free-outfits", "/guides/mount-tai-blizzard", "/guides/inn-character-record", "/guides/codes"]) {
     assert.equal(sitemapLastModifiedDay(path), "2026-11-26");
   }
 
-  assert.equal(sitemapLastModifiedDay("/de/guides/jiangnan-hangzhou"), undefined);
-  assert.equal(sitemapLastModifiedDay("/vn/guides/jiangnan-hangzhou"), undefined);
+  for (const path of ["/guides/jiangnan-hangzhou", "/de/guides/jiangnan-hangzhou", "/vn/guides/jiangnan-hangzhou", "/news", "/tools/interactive-map"]) {
+    assert.equal(sitemapLastModifiedDay(path), "2026-12-07", path);
+  }
   assert.match(
     read("components/guides/JiangnanHangzhouGuidePage.tsx"),
-    /dateModified: locale === "en" \? JIANGNAN_PAGE_MODIFIED : \(freshness\?\.lastChecked \?\? "2026-08-23"\)/,
+    /dateModified: JIANGNAN_PAGE_MODIFIED/,
   );
 });

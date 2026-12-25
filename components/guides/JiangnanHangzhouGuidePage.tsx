@@ -4,9 +4,8 @@ import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import LiteMp4Embed from "@/components/LiteMp4Embed";
 import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
 import { buildLocalizedPath } from "@/i18n/routing.mjs";
-import { getContentFreshness } from "@/lib/contentFreshness";
 
-const JIANGNAN_PAGE_MODIFIED = "2026-11-06";
+const JIANGNAN_PAGE_MODIFIED = "2026-12-07";
 
 type Locale = "en" | "vi" | "de";
 
@@ -59,7 +58,7 @@ const baseUrl = "https://wherewindsmeet.org";
 const cnLaunchUrl = "https://www.yysls.cn/news/official/20260629/37780_1305936.html";
 const cnPreviewUrl = "https://www.yysls.cn/news/official/20260522/37780_1301228.html";
 const cnVideoUrl = "https://www.yysls.cn/news/official/20260630/37780_1306022.html";
-const globalNewsUrl = "https://www.wherewindsmeetgame.com/news/index.html";
+const globalNewsUrl = "https://news.xbox.com/en-us/2026/12/04/where-winds-meets-biggest-expansion-jiangnan-arrives-december-25/";
 const map17173Url = "https://map.17173.com/yysls/maps/qinchuan";
 const officialMapUrl = "https://www.wherewindsmeetgame.com/map/en/";
 const heroImage = `${baseUrl}/guides/jiangnan-hangzhou/hero-1440.webp`;
@@ -109,11 +108,11 @@ const copy = {
     eyebrow: "CN live · Global release watch · Global sources checked 2026-11-06",
     title: "Where Winds Meet Jiangnan & Hangzhou map: CN release and Global status",
     intro:
-      "Jiangnan is real and playable on the China server: its first region, Hangzhou, opened on June 26, 2026. A 2026-11-06 check of the Global English posts used for the Hutuo and Version 2.3 evidence pack did not find an official post confirming Jiangnan or Hangzhou as a live Global region. That is a statement about what those posts cover. Global play is already in the Version 2.3 Friends From Afar era (Qingzhou / Penglai). Jiangnan on Global is a separate question from that baseline.",
+      "The free Jiangnan expansion is scheduled to launch on Global on December 25, 2026 (UTC), starting with Hangzhou and the Blood and Silk campaign. Hangzhou has been playable on the China server since June 26, 2026.",
     statusTitle: "Is the Jiangnan map available now?",
     statuses: [
       ["China server", "Live", "Hangzhou opened June 26, 2026, with the Jiangnan story prologue and its first playable area."],
-      ["Global server", "Not confirmed in reviewed posts", "Through 2026-11-06, the Global English official posts reviewed for this edit do not confirm Jiangnan or Hangzhou as a live Global region. Re-check wherewindsmeetgame.com/news and @WhereWindsMeet_ before claiming a Global open date. This is coverage, not proof that no announcement exists outside that set."],
+      ["Global server", "Scheduled: December 25, 2026 (UTC)", "The free Global expansion starts with Hangzhou, Memories of Jiangnan, and Blood and Silk. The exact release time and entry requirements are not yet verified."],
       ["Hangzhou interactive map", "Not verified", "The supplied 17173 URL opens Qinchuan. Its current region selector does not list Jiangnan or Hangzhou."],
     ],
     evidenceTitle: "What the official Jiangnan announcement confirms",
@@ -143,12 +142,12 @@ const copy = {
     ],
     expectationTitle: "What Global players should expect—and what remains unknown",
     expectationBody:
-      "The CN release makes Jiangnan a credible future Global destination, but release order and timing can differ. A safe watchlist is Hangzhou, its story prologue, waterways and harbor districts, West Lake expansion, bosses, quests, collectibles, and any new progression systems. There is no responsible basis for publishing a specific Global date until it appears in official Global news or patch notes.",
+      "Hangzhou is the first stop on December 25 (UTC). The publisher lists the Into the Green campaign for January 14, 2027. Check the official patch notes for release time and entry requirements; do not use the China-server map as a Global pin list.",
     faqTitle: "Jiangnan and Hangzhou FAQ",
     faq: [
-      ["Is Jiangnan available in Where Winds Meet Global?", "As of 2026-11-06, this page’s reviewed Global English official sources do not confirm a Global Jiangnan/Hangzhou launch. China-server Hangzhou content is a different track. We will update when a Global official launch post is verified."],
+      ["Is Jiangnan available in Where Winds Meet Global?", "It is scheduled to arrive on December 25, 2026 (UTC); this is an announced date, not a live availability check. The June 26 launch applies to the China server."],
       ["Is Hangzhou the first Jiangnan map?", "Yes. Official CN announcements call Hangzhou the first region and the starting point of the Jiangnan chapter."],
-      ["When will Jiangnan release globally?", "Unknown. Community guesses are not a release date; wait for the official Global news feed or patch notes."],
+      ["When will Jiangnan release globally?", "The free expansion is scheduled for December 25, 2026 (UTC), starting with Hangzhou and Blood and Silk. The exact release time is not yet verified."],
       ["Does the 17173 link show Hangzhou?", "No. The linked route is /maps/qinchuan, and its current region selector does not list Hangzhou."],
     ],
     related: "Keep exploring",
@@ -164,7 +163,7 @@ const copy = {
     map17173Link: "Open 17173 Qinchuan map ↗",
     officialMapLink: "Open official Global map ↗",
     compareMapsLink: "Compare interactive maps →",
-    globalNewsLink: "Check official Global news ↗",
+    globalNewsLink: "Read the official Global announcement ↗",
     relatedHiddenMountain: "Hidden Mountain →",
     relatedQinchuan: "Qinchuan guide (English) →",
     relatedUpdates: "Update tracker →",
@@ -177,11 +176,11 @@ const copy = {
     eyebrow: "CN đã mở · Theo dõi Global · Kiểm tra 23/08/2026",
     title: "Bản đồ Jiangnan & Hangzhou trong Where Winds Meet: CN và trạng thái Global",
     intro:
-      "Jiangnan đã có thể chơi trên máy chủ Trung Quốc: khu vực đầu tiên là Hangzhou, mở ngày 26/06/2026. Global chưa công bố khu vực này. Trang theo dõi này tách rõ nội dung CN đã xác nhận và kỳ vọng Global để người chơi không nhầm trailer với ngày phát hành.",
+      "Bản mở rộng Jiangnan miễn phí dự kiến ra mắt trên máy chủ quốc tế ngày 25/12/2026 (UTC), bắt đầu với Hangzhou và chiến dịch Blood and Silk. Hangzhou đã mở trên máy chủ Trung Quốc từ ngày 26/06/2026.",
     statusTitle: "Bản đồ Jiangnan đã mở chưa?",
     statuses: [
       ["Máy chủ Trung Quốc", "Đã mở", "Hangzhou mở ngày 26/06/2026 cùng phần mở đầu cốt truyện Jiangnan."],
-      ["Máy chủ Global", "Chưa công bố", "Tin Global hiện tại vẫn ở Version 2.1 / Hidden Mountain; chưa có ngày Jiangnan."],
+      ["Máy chủ Global", "Dự kiến: 25/12/2026 (UTC)", "Bản mở rộng miễn phí bắt đầu với Hangzhou, Memories of Jiangnan và Blood and Silk. Chưa xác minh giờ mở và điều kiện vào khu vực."],
       ["Bản đồ tương tác Hangzhou", "Chưa xác minh", "Liên kết 17173 hiện mở Qinchuan và chưa liệt kê Jiangnan hoặc Hangzhou."],
     ],
     evidenceTitle: "Thông báo chính thức về Jiangnan xác nhận gì?",
@@ -211,12 +210,12 @@ const copy = {
     ],
     expectationTitle: "Người chơi Global có thể kỳ vọng gì?",
     expectationBody:
-      "Bản CN khiến Jiangnan trở thành điểm đến Global rất đáng kỳ vọng, nhưng thứ tự và thời gian phát hành có thể khác. Hãy theo dõi Hangzhou, phần mở đầu cốt truyện, kênh đào và bến cảng, Tây Hồ, boss, nhiệm vụ và vật phẩm sưu tầm. Chưa nên đưa ra ngày Global cụ thể trước khi có tin chính thức.",
+      "Hangzhou là điểm đến đầu tiên ngày 25/12 (UTC). Nhà phát hành thông báo chiến dịch Into the Green dự kiến ra mắt ngày 14/01/2027. Hãy xem ghi chú cập nhật chính thức để biết giờ mở và điều kiện vào khu vực.",
     faqTitle: "FAQ Jiangnan và Hangzhou",
     faq: [
-      ["Jiangnan đã có trên Global chưa?", "Chưa. Tính đến 23/08/2026, khu vực này chỉ được xác nhận đã mở trên máy chủ Trung Quốc."],
+      ["Jiangnan đã có trên Global chưa?", "Dự kiến ra mắt ngày 25/12/2026 (UTC). Đây là lịch công bố, chưa phải xác nhận đã mở. Mốc 26/06 là của máy chủ Trung Quốc."],
       ["Hangzhou có phải bản đồ Jiangnan đầu tiên?", "Có. Thông báo CN gọi Hangzhou là khu vực đầu tiên và điểm khởi đầu của chương Jiangnan."],
-      ["Bao giờ Jiangnan ra mắt Global?", "Chưa rõ. Dự đoán cộng đồng không phải ngày phát hành chính thức."],
+      ["Bao giờ Jiangnan ra mắt Global?", "Bản mở rộng miễn phí dự kiến ra mắt ngày 25/12/2026 (UTC), bắt đầu với Hangzhou và Blood and Silk. Giờ mở cụ thể chưa được xác minh."],
       ["Liên kết 17173 có phải bản đồ Hangzhou?", "Không. URL hiện là /maps/qinchuan và chưa có Hangzhou trong danh sách khu vực."],
     ],
     related: "Xem tiếp",
@@ -232,7 +231,7 @@ const copy = {
     map17173Link: "Mở bản đồ Qinchuan của 17173 ↗",
     officialMapLink: "Mở bản đồ Global chính thức ↗",
     compareMapsLink: "So sánh bản đồ tương tác →",
-    globalNewsLink: "Kiểm tra tin Global chính thức ↗",
+    globalNewsLink: "Đọc thông báo Global chính thức ↗",
     relatedHiddenMountain: "Hidden Mountain →",
     relatedQinchuan: "Hướng dẫn Qinchuan (tiếng Anh) →",
     relatedUpdates: "Theo dõi cập nhật →",
@@ -245,11 +244,11 @@ const copy = {
     eyebrow: "CN live · Global-Beobachtung · Geprüft am 23.08.2026",
     title: "Where Winds Meet Jiangnan- & Hangzhou-Karte: CN-Release und Global-Status",
     intro:
-      "Jiangnan ist auf dem chinesischen Server spielbar: Das erste Gebiet Hangzhou erschien am 26. Juni 2026. Für Global wurde die Region noch nicht angekündigt. Dieser Tracker trennt bestätigte CN-Inhalte von Global-Erwartungen.",
+      "Die kostenlose Jiangnan-Erweiterung ist weltweit für den 25. Dezember 2026 (UTC) angekündigt und beginnt mit Hangzhou und der Kampagne Blood and Silk. Auf dem chinesischen Server ist Hangzhou seit dem 26. Juni 2026 spielbar.",
     statusTitle: "Ist die Jiangnan-Karte bereits verfügbar?",
     statuses: [
       ["China-Server", "Live", "Hangzhou erschien am 26.06.2026 mit dem Prolog der Jiangnan-Handlung."],
-      ["Global-Server", "Nicht angekündigt", "Die aktuelle Global-Spur ist Version 2.1 / Hidden Mountain; ein Jiangnan-Termin fehlt."],
+      ["Global-Server", "Geplant: 25. Dezember 2026 (UTC)", "Die kostenlose Erweiterung startet mit Hangzhou, Memories of Jiangnan und Blood and Silk. Uhrzeit und Zugangsvoraussetzungen sind noch nicht verifiziert."],
       ["Hangzhou-Interaktivkarte", "Nicht bestätigt", "Der angegebene 17173-Link öffnet Qinchuan und listet Hangzhou derzeit nicht."],
     ],
     evidenceTitle: "Was die offizielle Jiangnan-Ankündigung bestätigt",
@@ -279,12 +278,12 @@ const copy = {
     ],
     expectationTitle: "Was Global-Spieler erwarten können – und was offen bleibt",
     expectationBody:
-      "Durch den CN-Release ist Jiangnan ein glaubwürdiges künftiges Global-Ziel, doch Reihenfolge und Termin können abweichen. Beobachte Hangzhou, Story-Prolog, Wasserwege, Hafenviertel, Westsee, Bosse, Quests und Sammelobjekte. Ein konkreter Global-Termin wäre ohne offizielle Global-News reine Spekulation.",
+      "Hangzhou ist der erste Schauplatz am 25. Dezember (UTC). Für den 14. Januar 2027 kündigt der Herausgeber die Kampagne Into the Green an. Prüfe die offiziellen Patchnotes für Uhrzeit und Zugangsvoraussetzungen.",
     faqTitle: "Jiangnan- und Hangzhou-FAQ",
     faq: [
-      ["Ist Jiangnan in Where Winds Meet Global verfügbar?", "Nein. Am 23.08.2026 ist nur der Release auf dem chinesischen Server bestätigt."],
+      ["Ist Jiangnan in Where Winds Meet Global verfügbar?", "Der Start ist für den 25. Dezember 2026 (UTC) angekündigt. Das ist kein Nachweis, dass die Region bereits spielbar ist. Der 26. Juni gilt für den chinesischen Server."],
       ["Ist Hangzhou die erste Jiangnan-Karte?", "Ja. Offizielle CN-Ankündigungen nennen Hangzhou das erste Gebiet und den Beginn des Jiangnan-Kapitels."],
-      ["Wann erscheint Jiangnan global?", "Unbekannt. Community-Schätzungen sind kein Veröffentlichungstermin."],
+      ["Wann erscheint Jiangnan global?", "Die kostenlose Erweiterung ist für den 25. Dezember 2026 (UTC) geplant und beginnt mit Hangzhou und Blood and Silk. Die genaue Uhrzeit ist noch nicht verifiziert."],
       ["Zeigt der 17173-Link Hangzhou?", "Nein. Die Route lautet /maps/qinchuan; Hangzhou fehlt derzeit in der Gebietsliste."],
     ],
     related: "Weiterführende Seiten",
@@ -300,7 +299,7 @@ const copy = {
     map17173Link: "17173-Qinchuan-Karte öffnen ↗",
     officialMapLink: "Offizielle Global-Karte öffnen ↗",
     compareMapsLink: "Interaktivkarten vergleichen →",
-    globalNewsLink: "Offizielle Global-News prüfen ↗",
+    globalNewsLink: "Offizielle Global-Ankündigung lesen ↗",
     relatedHiddenMountain: "Hidden Mountain →",
     relatedQinchuan: "Qinchuan-Guide (Englisch) →",
     relatedUpdates: "Update-Tracker →",
@@ -313,7 +312,6 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const localizedPath = (path: string) => buildLocalizedPath(path, locale) ?? path;
   const pageUrl = `${baseUrl}${localizedPath("/guides/jiangnan-hangzhou")}`;
-  const freshness = getContentFreshness("/guides/jiangnan-hangzhou", locale);
   const siteIdentity = {
     "@type": "Organization",
     "@id": `${baseUrl}/#organization`,
@@ -327,7 +325,7 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
       "@type": "Article",
       headline: t.title,
       datePublished: "2026-08-23",
-      dateModified: locale === "en" ? JIANGNAN_PAGE_MODIFIED : (freshness?.lastChecked ?? "2026-08-23"),
+      dateModified: JIANGNAN_PAGE_MODIFIED,
       mainEntityOfPage: pageUrl,
       image: [heroImage],
       author: siteIdentity,
