@@ -102,7 +102,7 @@ test("core update surfaces record the latest official Version 2.1 review", () =>
     const entry = byPath.get(path);
     assert.ok(entry, `missing freshness entry for ${path}`);
     if (version24Paths.has(path)) {
-      const expectedChecked = path === "/guides/codes" ? "2026-12-17" : "2026-11-26";
+      const expectedChecked = path === "/guides/codes" ? "2026-12-25" : "2026-11-26";
       assert.equal(entry.lastChecked, expectedChecked, `${path} review date`);
       assert.match(entry.gameVersion, /Version 2\.4/, `${path} game version`);
       if (path === "/" ) {
