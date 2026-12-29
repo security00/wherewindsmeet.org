@@ -240,3 +240,17 @@ test("authorized Mist-Shrouded Prison walkthrough images are attributed and defe
     assert.equal(shipped, true, `${asset} should be shipped (local or CDN)`);
   }
 });
+
+test("Hangzhou uses licensed, attributed embeds only after the visitor chooses a view", () => {
+  const source = read("components/HangzhouExplorer.tsx");
+  assert.match(source, /useState<[^>]+>\("sketch"\)/);
+  assert.match(source, /view === "sketch"[\s\S]*?<figure[\s\S]*?view === "trailer"[\s\S]*?youtube-nocookie\.com\/embed/);
+  assert.match(source, /The Hidden Gaming Lair/);
+  assert.match(source, /wherewindsmeet\.th\.gl/);
+  assert.match(source, /center=-5384\.48,3788\.5&zoom=2\.64&types=/);
+  assert.match(source, /referrerPolicy="no-referrer"/);
+  assert.match(source, /onClick=\{\(\) => setView\("sketch"\)\}/);
+  assert.doesNotMatch(source, /ytimg\.com|wherewindsmeetgame\.com\/map|dangerouslySetInnerHTML/);
+  const alternatives = read("components/InteractiveMapEmbed.tsx");
+  assert.match(alternatives, /setIsLoaded\(!deferLoad\);\s+setActiveId\(option\.id\)/);
+});

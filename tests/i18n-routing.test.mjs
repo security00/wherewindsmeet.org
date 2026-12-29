@@ -208,11 +208,13 @@ test("Jiangnan shared guide localizes visible chrome, schema language, and inter
   const copyBlock = source.slice(source.indexOf("const copy ="), source.indexOf("export function"));
   const rendered = source.slice(source.indexOf("  return ("));
 
+  const explorer = readFileSync(resolve(root, "components/HangzhouExplorer.tsx"), "utf8");
+  assert.match(source, /<HangzhouExplorer locale=\{locale\}/);
+  for (const key of ["openDiagram", "diagramAlt", "diagramCaption", "heading", "labels", "guide", "privacy", "video", "sketch", "full", "credit"]) {
+    assert.equal((explorer.match(new RegExp("^    " + key + ":", "gm")) ?? []).length, 3, key);
+  }
   assert.match(source, /satisfies Record<Locale, GuideCopy>/);
   for (const key of [
-    "openDiagram",
-    "diagramAlt",
-    "diagramCaption",
     "cnLaunchLink",
     "regionPreviewLink",
     "notice",

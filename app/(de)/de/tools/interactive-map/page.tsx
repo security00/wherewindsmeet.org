@@ -1,3 +1,4 @@
+import { HangzhouExplorer } from "@/components/HangzhouExplorer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InteractiveMapEmbed } from "@/components/InteractiveMapEmbed";
@@ -27,8 +28,9 @@ export default function InteractiveMapPage() {
         </p>
       </header>
 
-      <section id="jiangnan" className="scroll-mt-6 space-y-4 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-5 sm:p-7">
-        <h2 className="text-2xl font-bold text-slate-50">So findest du den Westsee auf der Jiangnan-Karte</h2>
+      <section id="jiangnan" className="scroll-mt-24 space-y-4 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-5 sm:p-7">
+        <h2 className="text-2xl font-bold text-slate-50">Jiangnan-Karte · Hangzhou und Westsee</h2>
+        <div className="-mx-5 sm:mx-0"><HangzhouExplorer locale="de" /></div>
         <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
           <a href={officialMapUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-emerald-300/60 px-4 py-2 text-emerald-100">Offizielle Karte öffnen (Englisch) ↗</a>
           <Link href="/de/guides/jiangnan-hangzhou#unlock" className="text-emerald-300 underline underline-offset-4">Jiangnan freischalten</Link>
@@ -44,8 +46,8 @@ export default function InteractiveMapPage() {
       <section className="space-y-4">
         <InteractiveMapEmbed
           deferLoad
-          loadingTitle="Interaktive Karte wird geladen…"
-          loadingDescription="Lade die Drittanbieter-Karte erst bei Bedarf, damit ihre Skripte und Anzeigen den ersten Seitenaufruf nicht verlangsamen."
+          loadingTitle="Weitere Karten"
+          loadingDescription="Erst beim Laden der Karte erhält der gewählte Anbieter deine IP-Adresse und kann Cookies verwenden."
           loadNowLabel="Karte jetzt laden"
           options={[
             {

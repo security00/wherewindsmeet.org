@@ -163,6 +163,17 @@ test("Jiangnan guides serve their own diagram, global sources and localized navi
     assert.ok(page.includes(label));
     assert.match(page, /alt="[^"]+Spring Breeze Lane[^"]+Chen Manor/);
     assert.doesNotMatch(page, /hero-(640|960|1440)\.webp|Global release watch|Global unannounced/i);
+    for (const path of [guide, prefix + "/tools/interactive-map"]) {
+      const surface = html(path);
+      assert.ok(surface.includes('data-hangzhou="sketch"'), path);
+      assert.ok(surface.includes('src="' + diagram + '"') && surface.includes(label), path);
+      assert.ok(surface.includes("https://www.youtube.com/watch?v=usQLGxswDps"), path);
+      assert.ok(surface.includes("The Hidden Gaming Lair"), path);
+      const route = prefix === "/vn" ? "/vi/maps/Trung%20Nguy%C3%AAn" : prefix === "/de" ? "/de/maps/Zentralebene" : "/maps/Central%20Plain";
+      assert.ok(surface.includes("https://wherewindsmeet.th.gl" + route + "?region=region_100501"), path);
+      assert.doesNotMatch(surface, /<iframe\b/i, path);
+      assert.ok(surface.includes("https://www.wherewindsmeetgame.com/map/en/"), path);
+    }
     for (const term of ["For Whom Does He Return", "A View Once Known", "Blood and Silk", "Jiangnan1225.html", "1229devletter.html"]) {
       assert.ok(page.includes(term), term);
     }
@@ -178,7 +189,10 @@ test("Jiangnan guides serve their own diagram, global sources and localized navi
       assert.doesNotMatch(content, /<meta[^>]+noindex/i);
       const entry = sitemap.split("<loc>" + url + "</loc>")[1]?.split("</url>")[0];
       const stamp = entry?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
-      assert.match(stamp, /^2026-12-29T(17|18):/);
+      const revised = path === guide || path.endsWith("/tools/interactive-map");
+      const home = prefix ? "18:10:46" : "18:03:45";
+      const expected = revised ? "19:25:29" : path === (prefix || "/") ? home : "17:59:41";
+      assert.equal(stamp, "2026-12-29T" + expected + ".000Z", path);
       assert.ok(Date.parse(stamp) <= Date.now(), path);
     }
     const patch = html(prefix + "/guides/patch-notes");

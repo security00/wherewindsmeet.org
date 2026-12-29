@@ -134,8 +134,8 @@ test("the Jiangnan edits retain their exact instants across UTC midnight", () =>
   for (const prefix of ["", "/vn", "/de"]) {
     for (const [path, utc] of [
       [prefix || "/", prefix ? "18:10:46" : "18:03:45"],
-      [prefix + "/guides/jiangnan-hangzhou", "18:10:46"],
-      [prefix + "/tools/interactive-map", "18:01:30"],
+      [prefix + "/guides/jiangnan-hangzhou", "19:25:29"],
+      [prefix + "/tools/interactive-map", "19:25:29"],
       [prefix + "/news", "17:59:41"],
       [prefix + "/guides/patch-notes", "17:59:41"],
     ]) {

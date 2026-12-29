@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { HangzhouExplorer } from "@/components/HangzhouExplorer";
 import Link from "next/link";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
@@ -32,9 +32,6 @@ type GuideCopy = {
   faq: [string, string][];
   related: string;
   sources: string;
-  openDiagram: string;
-  diagramAlt: string;
-  diagramCaption: string;
   cnLaunchLink: string;
   regionPreviewLink: string;
   communitySourceLink: (author: string) => string;
@@ -117,7 +114,7 @@ const copy = {
     communityVideosNote: "These are third-party gameplay videos, selected because they add map coverage rather than repeating the official trailer. Load only the view you need.",
     showcaseEyebrow: "Official version showcase · June 23, 2026",
     showcaseLink: "View the official source on Bilibili ↗",
-    mapTitle: "Where is the Jiangnan interactive map?",
+    mapTitle: "Jiangnan interactive map",
     mapBody: "Open the official English map, click the current region name above Exploration and select Jiangnan. The link can open on another region. Check for West Lake or Chen Manor before planning a route.",
     mapPoints: [
       "Travel: select Boundary Stone to plan a starting point near your destination.",
@@ -134,9 +131,6 @@ const copy = {
     ],
     related: "Keep exploring",
     sources: "Primary sources and map checks",
-    openDiagram: "Open full diagram",
-    diagramAlt: "On the Jiangnan map, West Lake lies left of Spring Breeze Lane. The lane is below Hundredfold Fair. Chen Manor sits lower, between the lake and the lane.",
-    diagramCaption: "Hangzhou landmark sketch · Not to scale",
     cnLaunchLink: "CN launch announcement ↗",
     regionPreviewLink: "Official region preview ↗",
     communitySourceLink: (author: string) => `Open ${author} source ↗`,
@@ -177,7 +171,7 @@ const copy = {
     communityVideosNote: "Đây là video gameplay bên thứ ba được chọn vì bổ sung góc nhìn bản đồ, không chỉ đăng lại trailer. Trình phát chỉ tải sau khi bạn nhấn.",
     showcaseEyebrow: "Video giới thiệu phiên bản chính thức · 23/06/2026",
     showcaseLink: "Xem nguồn chính thức trên Bilibili ↗",
-    mapTitle: "Bản đồ tương tác Giang Nam ở đâu?",
+    mapTitle: "Bản đồ tương tác Giang Nam",
     mapBody: "Mở bản đồ chính thức bằng tiếng Anh, nhấn tên vùng phía trên mục Exploration rồi chọn Jiangnan. Liên kết có thể mở một vùng khác. Hãy tìm West Lake (Tây Hồ) hoặc Chen Manor để kiểm tra.",
     mapPoints: [
       "Di chuyển: bật Boundary Stone để chọn điểm xuất phát gần nơi muốn đến.",
@@ -194,9 +188,6 @@ const copy = {
     ],
     related: "Xem tiếp",
     sources: "Nguồn chính thức và kiểm tra bản đồ",
-    openDiagram: "Mở sơ đồ kích thước đầy đủ",
-    diagramAlt: "Trên bản đồ Giang Nam, Tây Hồ (West Lake) nằm bên trái Spring Breeze Lane. Con phố này ở dưới Hundredfold Fair. Chen Manor nằm thấp hơn, giữa hồ và phố.",
-    diagramCaption: "Sơ đồ Hàng Châu · Không theo tỷ lệ",
     cnLaunchLink: "Thông báo mở CN ↗",
     regionPreviewLink: "Bản xem trước khu vực chính thức ↗",
     communitySourceLink: (author: string) => `Mở nguồn của ${author} ↗`,
@@ -237,7 +228,7 @@ const copy = {
     communityVideosNote: "Diese Drittanbieter-Gameplayvideos ergänzen die offizielle Vorschau um echte Kartenrundgänge. Der Player lädt erst nach dem Klick.",
     showcaseEyebrow: "Offizielle Versionsschau · 23. Juni 2026",
     showcaseLink: "Offizielle Quelle auf Bilibili ansehen ↗",
-    mapTitle: "Wo finde ich die interaktive Jiangnan-Karte?",
+    mapTitle: "Interaktive Jiangnan-Karte",
     mapBody: "Öffne die offizielle englische Karte. Klicke über Exploration auf den aktuellen Gebietsnamen und wähle Jiangnan. Der Link kann zunächst eine andere Region zeigen. Suche zur Orientierung nach West Lake oder Chen Manor.",
     mapPoints: [
       "Reise: Aktiviere Boundary Stone, um einen Startpunkt nahe deinem Ziel zu finden.",
@@ -254,9 +245,6 @@ const copy = {
     ],
     related: "Weiterführende Seiten",
     sources: "Primärquellen und Kartenprüfung",
-    openDiagram: "Skizze in voller Größe öffnen",
-    diagramAlt: "Auf der Jiangnan-Karte liegt der Westsee (West Lake) links von Spring Breeze Lane. Die Gasse liegt unterhalb von Hundredfold Fair. Chen Manor liegt weiter unten zwischen See und Gasse.",
-    diagramCaption: "Hangzhou im Überblick · Nicht maßstabsgetreu",
     cnLaunchLink: "CN-Startankündigung ↗",
     regionPreviewLink: "Offizielle Regionsvorschau ↗",
     communitySourceLink: (author: string) => `Quelle von ${author} öffnen ↗`,
@@ -347,7 +335,7 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
         </a>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+      <section>
         <div className="rounded-3xl border border-slate-800 bg-slate-950/75 p-6 sm:p-8">
           <h2 className="text-3xl font-bold text-slate-50">{t.evidenceTitle}</h2>
           <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-300">
@@ -355,22 +343,12 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
           </ul>
           <Link href={localizedPath("/guides/patch-notes") + "#version-2-5-2"} className="mt-5 inline-block font-semibold text-emerald-200 underline">{t.patch} →</Link>
         </div>
-        <figure className="min-w-0 overflow-hidden rounded-3xl border border-slate-800 bg-slate-950/75">
-          <Image unoptimized loading="eager" src={landmarks} width={760} height={552} alt={t.diagramAlt} className="h-auto w-full" decoding="async" />
-          <figcaption className="space-y-2 p-4 text-sm leading-6 text-slate-300">
-            <p className="font-semibold text-amber-100">{t.diagramCaption}</p>
-            <p aria-hidden="true">{t.diagramAlt}</p>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-emerald-200">
-              <a href={landmarks} className="underline">{t.openDiagram}</a>
-              <a href={officialMapUrl} className="underline">{t.officialMapLink}</a>
-            </div>
-          </figcaption>
-        </figure>
       </section>
 
       <section id="jiangnan-map" className="scroll-mt-24 rounded-3xl border border-violet-400/25 bg-violet-500/10 p-6 sm:p-8">
         <h2 className="text-3xl font-bold text-slate-50">{t.mapTitle}</h2>
-        <p className="mt-4 max-w-4xl leading-7 text-slate-300">{t.mapBody}</p>
+        <div className="-mx-6 mt-5 sm:mx-0"><HangzhouExplorer locale={locale} /></div>
+        <p className="mt-6 max-w-4xl leading-7 text-slate-300">{t.mapBody}</p>
         <p className="mt-3 text-xs text-slate-300">{t.mapCheck} · <time dateTime="2026-12-30">2026-12-30</time> (UTC+8)</p>
         <ul className="mt-5 grid gap-3 md:grid-cols-2">
           {t.mapPoints.map((item) => <li key={item} className="rounded-2xl border border-violet-300/20 bg-slate-950/65 p-4 text-sm leading-6 text-slate-300">{item}</li>)}

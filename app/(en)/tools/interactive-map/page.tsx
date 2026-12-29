@@ -1,3 +1,4 @@
+import { HangzhouExplorer } from "@/components/HangzhouExplorer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import FallbackImage from "@/components/FallbackImage";
@@ -183,12 +184,13 @@ export default function InteractiveMapPage() {
           Where Winds Meet interactive map
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-300">
-          Open the official map for Jiangnan, or jump to <a href="#qingzhou" className="text-emerald-300 underline">Qingzhou and Penglai</a>. Use MapGenie and 6Fast below to compare routes for bosses, NPCs and collectibles.
+          Explore Hangzhou on the TH.GL map below or jump to <a href="#qingzhou" className="text-emerald-300 underline">Qingzhou and Penglai</a>. Use MapGenie and 6Fast below to compare routes for bosses, NPCs and collectibles.
         </p>
       </header>
 
-      <section id="jiangnan" className="scroll-mt-6 space-y-4 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-5 sm:p-7">
-        <h2 className="text-2xl font-bold text-slate-50">How to find West Lake on the Jiangnan map</h2>
+      <section id="jiangnan" className="scroll-mt-24 space-y-4 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-5 sm:p-7">
+        <h2 className="text-2xl font-bold text-slate-50">Jiangnan map · Hangzhou and West Lake</h2>
+        <div className="-mx-5 sm:mx-0"><HangzhouExplorer locale="en" /></div>
         <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
           <a href={officialMapUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-emerald-300/60 px-4 py-2 text-emerald-100">Open official map ↗</a>
           <Link href="/guides/jiangnan-hangzhou#unlock" className="text-emerald-300 underline underline-offset-4">How to unlock Jiangnan</Link>
@@ -353,7 +355,7 @@ export default function InteractiveMapPage() {
           <div>
             <p className="font-semibold text-amber-100">The official map opens in a new tab</p>
             <p className="mt-1 text-xs leading-5 text-slate-300">
-              The official site sends X-Frame-Options: SAMEORIGIN, so browsers correctly refuse to display it inside this page. MapGenie is now the default embedded map.
+              For Hangzhou, select Jiangnan on the official map. The two alternatives below open outside the Hangzhou view.
             </p>
           </div>
           <a href={officialMapUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full border border-amber-300/60 px-4 py-2 text-center text-sm font-semibold text-amber-100 hover:border-amber-200">

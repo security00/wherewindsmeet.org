@@ -50,8 +50,8 @@ const revisions = new Map<string, string>([
 ]);
 for (const prefix of ["", "/de", "/vn"]) {
   revisions.set(prefix + "/guides/codes", "2026-12-30T01:34:36+08:00");
-  revisions.set(prefix + "/guides/jiangnan-hangzhou", "2026-12-30T02:10:46+08:00");
-  revisions.set(prefix + "/tools/interactive-map", "2026-12-30T02:01:30+08:00");
+  revisions.set(prefix + "/guides/jiangnan-hangzhou", "2026-12-30T03:25:29+08:00");
+  revisions.set(prefix + "/tools/interactive-map", "2026-12-30T03:25:29+08:00");
   revisions.set(prefix + "/news", "2026-12-30T01:59:41+08:00");
   revisions.set(prefix + "/guides/patch-notes", "2026-12-30T01:59:41+08:00");
 }
