@@ -79,6 +79,15 @@ const guideSections = [
     description: "Freischaltung, offizieller Trailer, Cloudstair, Wasserbahnen und neuer Entwicklerbrief.",
   },
   {
+    title: "Jiangnan und Hangzhou",
+    slug: "/de/guides/jiangnan-hangzhou",
+    label: "Global · Stufe 32",
+    icon: "🏞️",
+    color: "text-teal-300",
+    size: "medium",
+    description: "Schalte Hangzhou frei, finde Jiangnan auf der offiziellen Karte und wähle deinen Modus in Blood and Silk.",
+  },
+  {
     title: "Character-Creation-Codes",
     slug: "/de/guides/character-creation-codes",
     label: "Text + QR",
@@ -328,13 +337,13 @@ const guideSections = [
       "Flicker of Faces Shop-Appearance (Dez 2025): Vorschau, Preis-Referenz, Listing-Zeit und Voucher-Stacking (10% × bis zu 5).",
   },
   {
-    title: "Aktive Codes",
-    slug: "/guides/codes",
+    title: "WWM-Codes",
+    slug: "/de/guides/codes",
     label: "Gratis",
     icon: "🎁",
     color: "text-yellow-400",
     size: "small",
-    description: "Verpasse keine zeitlich begrenzten Belohnungen.",
+    description: "Quelle des Hutuo-Codes und Anleitung zum Einlösen im Spiel.",
   },
   {
     title: "Gratis-Outfits",
@@ -524,10 +533,10 @@ export default function GuidesPage() {
             News: Version 2.1, Balance-Evidenz und Update-Verlauf
           </Link>
           <Link
-            href="/guides/tier-list#arena-ranks"
+            href="/guides/pvp-tier-list#pvp-evidence"
             className="mt-3 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-400/60 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:border-emerald-300/80 hover:text-emerald-100"
           >
-            Version-2.1-PvP-Evidenz und Tierlisten-Prüfung
+            PvP-Waffenvergleich für Version 2.1 (Englisch)
           </Link>
         </div>
 
@@ -537,7 +546,7 @@ export default function GuidesPage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-6 sm:px-8 relative z-20 pb-8">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 auto-rows-[180px]">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 auto-rows-[minmax(180px,auto)]">
           {guideSections.map((section) => (
             <Link
               key={section.slug}

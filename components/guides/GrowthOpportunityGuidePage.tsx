@@ -184,7 +184,7 @@ export default function GrowthOpportunityGuidePage({ language, kind }: { languag
       </section>
       <section className="rounded-3xl border border-amber-400/30 bg-amber-500/10 p-6"><h2 className="text-2xl font-bold text-slate-50">{c.troubleshoot}</h2><ul className="mt-4 space-y-2 text-sm text-slate-200">{c.fixes.map(x => <li key={x}>• {x}</li>)}</ul></section>
       <Evidence label={ui.sourceNote} text={c.evidence} links={[{href:"https://www.wherewindsmeetgame.com/2026/yq/en/",label:"Official character-share format"},{href:"https://www.pcgamer.com/games/rpg/where-winds-meet-customization-codes/",label:"PC Gamer (November 2025 PC flow)"}]} />
-      <Related title={ui.related} links={[{href:"/guides/codes",label:"Reward / redeem codes"},{href:`${prefix}/guides/the-great-faceologist`,label:"Appearance gallery route"},{href:`${prefix}/guides/free-outfits`,label:"Free outfits"}]} />
+      <Related title={ui.related} links={[{href:`${prefix}/guides/codes`,label:"Reward / redeem codes"},{href:`${prefix}/guides/the-great-faceologist`,label:"Appearance gallery route"},{href:`${prefix}/guides/free-outfits`,label:"Free outfits"}]} />
     </GuideShell>;
   }
 

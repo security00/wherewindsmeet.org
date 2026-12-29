@@ -8,9 +8,9 @@ const sixFastUrl = "https://yysls-map.6fast.com/yysls/maps/qinghe?lang=en";
 const officialMapUrl = "https://www.wherewindsmeetgame.com/map/en/";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Interaktive Karte (MapGenie + CN-Alternative)",
+  title: "Where Winds Meet – Interaktive Karte für Jiangnan und Hutuo",
   description:
-    "Nutze eine interaktive Where Winds Meet Karte, um NPCs, Truhen, Sammelobjekte, Teleports und Farm-Routen zu finden. MapGenie + CN-Alternative inklusive kurzem FAQ.",
+    "Finde den Westsee auf der offiziellen Jiangnan-Karte, filtere nach Truhen und versteckten Wegen und vergleiche Routen mit MapGenie und 6Fast.",
   alternates: buildHreflangAlternates("/tools/interactive-map", { canonicalLanguage: "de" }),
 };
 
@@ -22,26 +22,26 @@ export default function InteractiveMapPage() {
         <h1 className="mt-2 text-balance text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
           Where Winds Meet <span className="text-ink-gold">Interaktive Karte</span>
         </h1>
-        <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-slate-300">
-          <p>
-            Wenn du einen NPC, eine Truhe, Sammelobjekte, Teleport-Punkte oder eine Aktivität schnell finden willst,
-            ist eine interaktive Karte oft schneller als ein langer Walkthrough.
-          </p>
-          <p>
-            Diese Seite bettet zwei beliebte Kartenoptionen ein und ergänzt ein kurzes FAQ, damit sie auch beim ersten
-            Google-Besuch direkt hilft.
-          </p>
-        </div>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-300">
+          Öffne die offizielle Karte für Jiangnan oder vergleiche die Routen zu Truhen, NPCs und Sammelobjekten auf den eingebetteten Karten von MapGenie und 6Fast.
+        </p>
       </header>
 
-      <section className="space-y-4">
-        <div className="flex flex-col gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-5 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-semibold text-amber-100">Die offizielle Karte öffnet in einem neuen Tab</p>
-            <p className="mt-1 text-xs leading-5 text-slate-300">Die offizielle Seite blockiert Iframes mit SAMEORIGIN. Deshalb ist MapGenie jetzt die eingebettete Standardkarte.</p>
-          </div>
-          <a href={officialMapUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full border border-amber-300/60 px-4 py-2 text-center text-sm font-semibold text-amber-100">Offizielle Karte öffnen ↗</a>
+      <section id="jiangnan" className="scroll-mt-6 space-y-4 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-5 sm:p-7">
+        <h2 className="text-2xl font-bold text-slate-50">So findest du den Westsee auf der Jiangnan-Karte</h2>
+        <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+          <a href={officialMapUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-emerald-300/60 px-4 py-2 text-emerald-100">Offizielle Karte öffnen (Englisch) ↗</a>
+          <Link href="/de/guides/jiangnan-hangzhou#unlock" className="text-emerald-300 underline underline-offset-4">Jiangnan freischalten</Link>
         </div>
+        <ol className="max-w-4xl list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-200">
+          <li>Öffne die offizielle Karte in einem neuen Tab. Falls du etwa in Kaifeng Imperial Palace landest, wähle in der Gebietsauswahl <strong>Jiangnan</strong>. Die Adresse bleibt gleich. Hutuo hat einen eigenen Eintrag.</li>
+          <li>Orientiere dich an den Namen <strong>West Lake</strong>, <strong>Chen Manor</strong> oder <strong>Spring Breeze Lane</strong>.</li>
+          <li>Blende mit <strong>Boundary Stone</strong> die Reisepunkte ein. Probiere dann einzeln die Filter <strong>Treasure Chest</strong> für Truhen, <strong>Oddity</strong> für Kuriositäten oder <strong>Hidden Path</strong> für versteckte Wege.</li>
+        </ol>
+        <p className="text-xs leading-5 text-slate-400">Englische Karte am 30.12.2026 (UTC+8) geprüft. Karten anderer Anbieter können abweichen. Prüfe den Zugang im Spiel.</p>
+      </section>
+
+      <section className="space-y-4">
         <InteractiveMapEmbed
           deferLoad
           loadingTitle="Interaktive Karte wird geladen…"

@@ -177,10 +177,10 @@ export default function BuildsDePage() {
               </h2>
             </div>
             <Link
-              href="/guides/tier-list#arena-ranks"
+              href="/guides/pvp-tier-list#arena-rank-checklist"
               className="rounded-full border border-emerald-300/50 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-100 hover:border-emerald-200/80"
             >
-              Arena rank notes
+              Arena-Build vor dem Reset prüfen (Englisch)
             </Link>
           </div>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">

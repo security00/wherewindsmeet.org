@@ -1,0 +1,29 @@
+<svg xml:lang="de" xmlns="http://www.w3.org/2000/svg" width="760" height="552" viewBox="0 0 760 552" role="img" aria-labelledby="title desc">
+  <title id="title">Jiangnan · Hangzhou</title>
+  <desc id="desc">Auf der Jiangnan-Karte liegt der Westsee (West Lake) links von Spring Breeze Lane. Die Gasse liegt unterhalb von Hundredfold Fair. Chen Manor liegt weiter unten zwischen See und Gasse. Nicht maßstabsgetreu.</desc>
+  <defs>
+    <linearGradient id="paper" x2="0.8" y2="1"><stop stop-color="#142a3c"/><stop offset="1" stop-color="#0a1627"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48V0H48" stroke="#9bcee4" opacity=".16" fill="none"/></pattern>
+    <pattern id="water" width="54" height="21" patternUnits="userSpaceOnUse"><path d="M0 10Q13 3 27 10T54 10" fill="none" stroke="#6ddaca" stroke-width="2" opacity=".36"/></pattern>
+    <g id="mark"><circle r="16" fill="#172733" stroke="#f1cc86" stroke-width="3"/><circle r="6" fill="#f1cc86"/></g>
+  </defs>
+  <rect width="760" height="552" fill="url(#paper)"/>
+  <rect width="760" height="552" fill="url(#grid)"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="34" y="56" font-size="34" fill="#c1d7e8" letter-spacing="2">JIANGNAN / HANGZHOU</text>
+    <path d="M34 82H726" stroke="#618491"/>
+    <ellipse cx="178" cy="235" rx="156" ry="113" fill="#104852"/>
+    <ellipse cx="178" cy="235" rx="156" ry="113" fill="url(#water)" stroke="#56bdad" stroke-width="2"/>
+    <g text-anchor="middle" fill="#f5f3eb" font-weight="600" font-size="42">
+      <text x="178" y="248" stroke="#104852" stroke-width="8" paint-order="stroke">Westsee</text>
+      <use href="#mark" x="528" y="141"/>
+      <text x="528" y="203" textLength="362" lengthAdjust="spacingAndGlyphs">Hundredfold Fair</text>
+      <use href="#mark" x="557" y="259"/>
+      <text x="557" y="321">Spring Breeze</text>
+      <text x="557" y="367">Lane</text>
+      <use href="#mark" x="380" y="408"/>
+      <text x="380" y="469">Chen Manor</text>
+    </g>
+    <text x="380" y="532" text-anchor="middle" font-size="34" fill="#f1cc86">Nicht maßstabsgetreu</text>
+  </g>
+</svg>

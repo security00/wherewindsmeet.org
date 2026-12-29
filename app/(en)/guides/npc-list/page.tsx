@@ -656,7 +656,7 @@ export default function NpcListPage() {
         </ul>
       </section>
 
-      <section className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-6 shadow-lg space-y-4">
+      <section id="non-interactable-npcs-no-ai-chat" className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-6 shadow-lg space-y-4">
         <div className="flex items-center gap-2">
           <span className="text-xl">🚫</span>
           <h3 className="text-2xl font-bold text-slate-50">Non-interactable NPCs (no AI Chat)</h3>

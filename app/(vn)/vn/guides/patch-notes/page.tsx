@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { JiangnanUpdate } from "@/components/JiangnanUpdate";
+import { JIANGNAN_UPDATE_DATE } from "@/lib/jiangnan-update";
 import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import Link from "next/link";
-import { getContentFreshness } from "@/lib/contentFreshness";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 const baseUrl = "https://wherewindsmeet.org";
-const freshness = getContentFreshness("/guides/patch-notes");
 
-const latestUpdateCards = [
+const archivedUpdateCards = [
   {
     title: "Patch notes Version 2.3 ngày 16/10",
     date: "2026-10-16",
@@ -52,7 +52,7 @@ const latestUpdateCards = [
     summary:
       "Bảo trì cuốn chiếu ngày 16/09 từ 5:00 đến 10:00 (UTC+8): danh sách Bang hội có thể chỉnh sửa và ghim thành viên, thống kê Guild War theo mùa, theo dõi boss talent cho cả hai boss, danh hiệu vinh dự, danh sách chặn Guild Base và hai bản sửa lỗi.",
     playerAction:
-      "Lối vào Reflection Temple tạm đóng và sẽ mở lại khi Jiangnan ra mắt; tiến độ được giữ nguyên. Với Nameless Sword, chỉ phần mô tả Sword Energy được sửa.",
+      "Thông báo tháng 9 dự kiến tạm đóng lối vào Reflection Temple đến khi Jiangnan ra mắt và giữ nguyên tiến độ. Với Nameless Sword, chỉ phần mô tả Sword Energy được sửa.",
   },
   {
     title: "Tổng quan bản cập nhật Version 2.2 [Perilous Eminence] ngày 16/09",
@@ -68,16 +68,16 @@ const latestUpdateCards = [
     date: "2026-08-26",
     source: "https://www.wherewindsmeetgame.com/news/official/827update.html",
     summary:
-      "Tổng quan cập nhật chính thức mới nhất đã được kiểm tra. Trang chính thức ghi thời điểm phát hành là ngày 27/08 và được đăng ngày 26/08.",
+      "Thông báo đăng ngày 26/08 ghi ngày phát hành là 27/08.",
     playerAction:
-      "Dùng tổng quan này làm mốc phát hành hiện tại, sau đó dùng patch notes ngày 20/08 cho danh sách bản sửa lỗi đã được xác nhận.",
+      "Đối chiếu bản tổng quan tháng 8 với danh sách sửa lỗi ngày 20/08.",
   },
   {
     title: "Patch notes Clouded Revelation Version 2.1 ngày 20/08",
     date: "2026-08-20",
     source: "https://www.wherewindsmeetgame.com/news/official/CloudedRevelationPatchNotes.html",
     summary:
-      "Đây là mốc patch notes Version 2.1 mới nhất đã được kiểm tra. Các thẻ cũ hơn bên dưới được giữ lại như lịch sử patch có ngày.",
+      "Bản ghi các lỗi đã sửa trong Version 2.1 vào tháng 8.",
     playerAction:
       "Thử lại các quest bị ảnh hưởng, Arena, Vernal Umbrella, Homestead và các bản sửa lỗi hình ảnh trước khi dùng giải pháp tạm thời cũ.",
   },
@@ -97,7 +97,7 @@ const latestUpdateCards = [
     summary:
       "Tổng quan Version 1.8 Companions Make Home mang tính lịch sử, được đăng trước Version 2.0 và Version 2.1.",
     playerAction:
-      "Dùng cho lịch sử Homestead và companion; các truy vấn về bản cập nhật hiện tại bắt đầu từ Version 2.1.",
+      "Xem lại các quy tắc ban đầu của Homestead và hệ thống đồng hành.",
   },
   {
     title: "Version 1.8 Dev Q&A: A Place to Call Home",
@@ -124,7 +124,7 @@ const latestUpdateCards = [
     summary:
       "Cùng trang chính thức còn lưu các bản sửa lỗi May 29: phần thưởng Soaring Record, Ghost Master trong Skyward Bond, bản đồ Palace trên mobile, Guild Hero's Realm, UI Guild, mô hình Kaifeng, chọn cửa hàng bằng tay cầm, bản dịch Jadeware và phần thưởng Palace Unveiled.",
     playerAction:
-      "Dùng May 29 làm mốc lịch sử cho lỗi khi Palace mới ra mắt và bắt đầu kiểm tra hiện tại từ Version 2.1.",
+      "Đối chiếu lỗi bạn gặp khi Palace ra mắt với danh sách sửa lỗi ngày 29/05.",
   },
   {
     title: "May 27 / May 28 live maintenance",
@@ -142,7 +142,7 @@ const latestUpdateCards = [
     summary:
       "Tổng quan chính thức mang tính lịch sử của Version 1.7 dành cho sự kiện Palace, roadmap cũ và người chơi quay lại.",
     playerAction:
-      "Chỉ dùng Version 1.7 làm mốc Palace có ngày; patch notes, boss và build hiện tại bắt đầu từ Version 2.1.",
+      "Xem lại các hoạt động có mặt khi The Imperial Palace ra mắt.",
   },
   {
     title: "Sandstorm Tavern và các bản sửa lỗi boss cũ",
@@ -151,16 +151,8 @@ const latestUpdateCards = [
     summary:
       "Sandstorm Tavern ra mắt trong thời gian sự kiện từ May 15 đến June 5 và vẫn mở vĩnh viễn sau đó. Cùng patch này đã sửa lỗi Lunar Eidolon ở Sunken City Lake không chuyển sang giai đoạn cuối.",
     playerAction:
-      "Xem Sandstorm Tavern là mục guide cần làm và làm mới lời khuyên cũ về Sunken City Lake.",
+      "Nếu trận đánh ở Sunken City Lake bị kẹt, hãy kiểm tra lỗi ở giai đoạn cuối đã nêu trong thông báo.",
   },
-];
-
-const impactChecklist = [
-  "Patch notes today / new update: bắt đầu với tổng quan 27/08, sau đó dùng patch notes 20/08 cho danh sách bản sửa lỗi đã được xác nhận.",
-  "Tìm kiếm boss và dungeon: nhắc đến Ghost Master, Hero's Realm, Sword Trial, Sandstorm Tavern, Sunken City Lake và Lunar Eidolon khi có liên quan.",
-  "Tìm kiếm build: nhắc chi phí Martial Art Reset và Inner Way Conversion thấp hơn trước khi khuyên respec.",
-  "Tìm kiếm tier list: nối khuyến nghị về vũ khí và Path với Path Balance ngày May 26 và đợt bảo trì May 27.",
-  "Tìm kiếm trên mobile và tay cầm: tải bản đồ Palace và chọn Season Shop bằng tay cầm là các bản sửa lỗi chính thức ngày May 29.",
 ];
 
 const upcomingNerfWatch = [
@@ -168,14 +160,16 @@ const upcomingNerfWatch = [
     topic: "Path Balance",
     status: "Mốc chính thức",
     action:
-      "Dùng thông báo Path Balance May 26 làm điểm bắt đầu trước khi gọi một build hay vũ khí là bị nerf.",
-    href: "/guides/tier-list#arena-ranks",
+      "Thông báo ngày 26/05 ghi lại thay đổi trước đây. Hãy đối chiếu với ghi chú mới hơn về vũ khí của bạn.",
+    href: "/vn/news#version-1-7-path-balance-adjustment-may-28",
+    // Native fragment navigation opens the archived news item and activates :target.
+    link: "a" as const,
   },
   {
     topic: "Arena và PVP ranks",
-    status: "Ý định tìm kiếm cao",
+    status: "PvP",
     action:
-      "Khi người chơi hỏi về upcoming nerfs, đưa họ tới arena ranks, PVP tier list và weapon tier list để so sánh tác động đến meta.",
+      "So sánh cặp vũ khí của bạn với đối thủ cùng hạng trước khi đổi build.",
     href: "/guides/pvp-tier-list",
   },
   {
@@ -194,23 +188,21 @@ const upcomingNerfWatch = [
   },
 ];
 
+const title = "Patch notes Where Winds Meet 2.5.2 | Jiangnan và các bản sửa lỗi";
+const description =
+  "Tóm tắt bản cập nhật 2.5.2 ngày 25/12/2026 cho máy chủ quốc tế, thay đổi lịch làm mới Shared Horizons và các lỗi được nhà phát triển ghi nhận.";
+
 export const metadata: Metadata = {
-  title: "Where Winds Meet Patch Notes Hôm Nay - Version 2.3 Friends from Afar",
-  description:
-    "Patch notes Where Winds Meet tiếng Việt cho Version 2.3 (15/10) và Version 2.2 (16/09), kèm lịch sử cập nhật có ngày từ Version 2.1.",
+  title,
+  description,
   alternates: buildHreflangAlternates("/guides/patch-notes", { canonicalLanguage: "vi" }),
   openGraph: {
-    title: "Where Winds Meet Patch Notes Hôm Nay - Version 2.3 Friends from Afar",
-    description:
-      "Patch notes Version 2.3 và Version 2.2, kèm lịch sử cập nhật có ngày từ Version 2.1.",
+    title,
+    description,
     url: `${baseUrl}/vn/guides/patch-notes`,
     locale: "vi_VN",
   },
-  twitter: {
-    title: "Where Winds Meet Patch Notes Hôm Nay - Version 2.3 Friends from Afar",
-    description:
-      "Patch notes Version 2.3 và Version 2.2, kèm lịch sử cập nhật có ngày từ Version 2.1.",
-  },
+  twitter: { title, description },
 };
 
 export default function PatchNotesViPage() {
@@ -221,7 +213,7 @@ export default function PatchNotesViPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/vn/guides/patch-notes`,
-      dateModified: freshness?.lastChecked ?? "2026-06-03",
+      dateModified: JIANGNAN_UPDATE_DATE,
     },
     {
       "@context": "https://schema.org",
@@ -254,29 +246,25 @@ export default function PatchNotesViPage() {
 
         <div className="relative">
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            Where Winds Meet patch notes hôm nay: Version 2.3, Version 2.2 và lịch sử cập nhật có ngày.
+            Ghi chú cập nhật Where Winds Meet 2.5.2
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Phiên bản hiện tại: 2.4 [Across Autumn Waters] (từ bản cập nhật ngày 13/11). Patch notes 2.4 xem ở trang tiếng Anh. Cập nhật {freshness?.lastChecked ?? "2026-10-17"}: mốc đã được kiểm tra là {freshness?.gameVersion ?? "Version 2.3 / 15/10"}. Tổng quan Version 2.3 ngày 15/10, patch notes và tổng quan Version 2.2 ngày 16/09, cùng Version 2.1 (tổng quan 27/08, mốc 2026-08-26, patch notes 20/08), Version 2.0, Version 1.8 và Palace được giữ lại như lịch sử có ngày.
+            Máy chủ quốc tế đã mở Jiangnan ngày 25/12/2026. Xem những thay đổi trong trò chơi và các lỗi mà nhà phát triển đã ghi nhận.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Trang này đánh dấu các điểm cần kiểm tra lại: codes, lỗi quest, Ghost Master, Hero&apos;s Realm, Sword Trial, Sandstorm Tavern, boss guides, builds và tier list.
-          </p>
+          <p className="mt-3 text-xs text-emerald-200">Cập nhật trang ngày <time dateTime={JIANGNAN_UPDATE_DATE}>{JIANGNAN_UPDATE_DATE.split("-").reverse().join("/")}</time></p>
         </div>
       </section>
 
+      <JiangnanUpdate locale="vi" patch />
+
       <section className="space-y-6 rounded-3xl border border-amber-400/30 bg-amber-500/10 p-6 shadow-lg shadow-amber-950/30">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">Danh sách cập nhật chính thức mới</p>
-          <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-            Patch notes mới nhất thay đổi điều gì?
-          </h2>
-          <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Nếu bạn tìm Where Winds Meet patch notes hôm nay, hãy bắt đầu từ đây. Các điểm này nên được dùng để cập nhật guide và liên kết nội bộ.
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">Lưu trữ · Tháng 5 đến tháng 10/2026</p>
+          <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">Ghi chú các bản cập nhật trước</h2>
+          <p className="text-sm leading-relaxed text-slate-200 sm:text-base">Mỗi thẻ ghi lại thay đổi vào ngày được nêu. Với sự kiện có thời hạn, xem ngày kết thúc trong thông báo gốc.</p>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
-          {latestUpdateCards.map((item) => (
+          {archivedUpdateCards.map((item) => (
             <article key={item.title} className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-semibold text-amber-100">
@@ -322,7 +310,7 @@ export default function PatchNotesViPage() {
       </section>
 
       <section id="version-2-2" className="space-y-4 rounded-3xl border border-sky-400/30 bg-sky-500/10 p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-sky-200">Phiên bản trước – 16/09/2026</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-sky-200">Lưu trữ – 16/09/2026</p>
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">Version 2.2 [Perilous Eminence] và patch notes ngày 16/09</h2>
         <p className="text-sm leading-relaxed text-slate-200">Bảo trì cuốn chiếu ngày 16/09/2026, 5:00–10:00 (UTC+8). Nguồn: <a href="https://store.steampowered.com/news/app/3564740/view/1843481262704696" target="_blank" rel="noreferrer" className="underline underline-offset-4">patch notes chính thức</a> và <a href="https://store.steampowered.com/news/app/3564740/view/1843481262704691" target="_blank" rel="noreferrer" className="underline underline-offset-4">tổng quan chính thức</a>.</p>
         <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-200">
@@ -330,7 +318,7 @@ export default function PatchNotesViPage() {
           <li>Guild War có thống kê cá nhân và bang hội theo mùa (từ mùa mới trở đi).</li>
           <li>Theo dõi boss talent ghi nhận phần thưởng cho cả hai boss sau khi hoàn thành Guild Hero&apos;s Realm.</li>
           <li>Danh hiệu vinh dự cho người chơi nổi bật trong sự kiện Bang hội; danh sách chặn cho Guild Base (từng người chơi hoặc cả bang hội).</li>
-          <li>Lối vào Reflection Temple tạm đóng và sẽ mở lại khi Jiangnan ra mắt; toàn bộ tiến độ được giữ nguyên.</li>
+          <li>Theo thông báo tháng 9, lối vào Reflection Temple tạm đóng và người chơi được giữ nguyên tiến độ.</li>
           <li>Sửa lỗi trang phục [Hidden Scent] hiển thị sai trong một số hoạt ảnh kết quả.</li>
           <li>[Nameless Sword]: sửa mô tả – mỗi tầng Sword Energy tăng 10% Damage Boost lên đơn vị không phải người chơi, không cần trạng thái Exhausted. Chỉ là lỗi mô tả; hiệu ứng vốn đã hoạt động đúng.</li>
           <li>Tổng quan: chương chính Hidden Mountain [Bringer of Embers] với A Bitter Winter và Sea of Sunfire, chiến dịch Skyward City Ruins, world boss Golden Colossus Taicu và Goshawk, chế độ extraction Transdust Ruins từ 23/09/2026 06:00.</li>
@@ -339,18 +327,17 @@ export default function PatchNotesViPage() {
 
       <section id="upcoming-nerfs" className="space-y-5 rounded-3xl border border-red-400/30 bg-red-500/10 p-6 shadow-lg shadow-red-950/30">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-red-200">Search intent: upcoming nerf wwm</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-red-200">Vũ khí và Đấu trường</p>
           <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-            Upcoming nerfs và theo dõi cân bằng.
+            Vũ khí của tôi có bị giảm sức mạnh không?
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Người chơi tìm upcoming nerfs thường muốn biết có nên tạm dừng nâng cấp, reset build hay đổi vũ khí trước lần đẩy Arena tiếp theo.
-            Hãy dùng patch notes chính thức làm nguồn chuẩn, rồi mở các guide dưới đây để kiểm tra tác động.
+            Trước khi nâng cấp, hãy xem thông báo có nêu đúng kỹ năng và chế độ chơi của bạn không. Việc sửa lỗi hiển thị chưa đủ để kết luận sát thương đã thay đổi.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          {upcomingNerfWatch.map((item) => (
-            <Link
+          {upcomingNerfWatch.map(({ link: WatchLink = Link, ...item }) => (
+            <WatchLink
               key={item.topic}
               href={item.href}
               className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-red-300/60"
@@ -362,7 +349,7 @@ export default function PatchNotesViPage() {
                 </span>
               </div>
               <p className="mt-2 text-xs leading-5 text-slate-300">{item.action}</p>
-            </Link>
+            </WatchLink>
           ))}
         </div>
         <p className="text-xs leading-5 text-red-100/80">
@@ -375,14 +362,14 @@ export default function PatchNotesViPage() {
           Lịch sử Version 1.7 cho người chơi quay lại: nên kiểm tra gì?
         </h2>
         <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-          Version 1.7 ở đây chỉ là mốc Palace có ngày. Hãy bắt đầu từ Version 2.1, sau đó kiểm tra lại sự kiện Palace, Skyward Bond, Hero&apos;s Realm, Sword Trial, Sandstorm Tavern, chi phí build và khuyến nghị tier list.
+          Nếu bạn nghỉ chơi từ khi The Imperial Palace ra mắt, hãy xem lại thời hạn sự kiện và chi phí đổi build trong trò chơi.
         </p>
         <div className="grid gap-3 md:grid-cols-2">
           <Link
             href="/vn/guides/bosses"
             className="rounded-2xl border border-emerald-400/40 bg-slate-950/60 p-4 transition hover:border-emerald-300/70"
           >
-            <p className="text-sm font-semibold text-slate-50">Hàng đợi guide về boss và dungeon</p>
+            <p className="text-sm font-semibold text-slate-50">Hướng dẫn đánh boss và vượt phụ bản</p>
             <p className="mt-1 text-xs leading-relaxed text-slate-300">
               Ghost Master, Hero&apos;s Realm, Sword Trial, Sandstorm Tavern, Sunken City Lake và các trang cần ghi chú theo patch.
             </p>
@@ -393,27 +380,10 @@ export default function PatchNotesViPage() {
           >
             <p className="text-sm font-semibold text-slate-50">Reset build và kiểm tra meta</p>
             <p className="mt-1 text-xs leading-relaxed text-slate-300">
-              Các thay đổi reset và conversion trong lịch sử giúp giải thích build Version 1.7 cũ; khuyến nghị hiện tại cần được kiểm tra lại theo Version 2.1.
+              So sánh chi phí đặt lại và chuyển đổi hiện tại với mức phí trong hướng dẫn cũ.
             </p>
           </Link>
         </div>
-      </section>
-
-      <section className="space-y-5 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
-        <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-          Checklist SEO cho guide từ Version 1.7 đến Version 2.1.
-        </h2>
-        <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-          Trang cập nhật tốt không chỉ nói rằng nội dung mới. Trang còn phải trả lời đúng các truy vấn người chơi tìm ngay sau patch.
-        </p>
-        <ul className="space-y-2 text-sm leading-relaxed text-slate-200">
-          {impactChecklist.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
       </section>
     </article>
   );

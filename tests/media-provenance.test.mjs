@@ -167,15 +167,17 @@ test("deferred YouTube cards use local neutral posters and expose source attribu
   assert.match(chapters, /youtube\.com\/watch\?v=\$\{videoId\}/);
 });
 
-test("Jiangnan evidence artwork is served locally while remote video stays click-to-load", () => {
-  const jiangnan = read("components/guides/JiangnanHangzhouGuidePage.tsx");
-
-  assert.match(jiangnan, /const harborImage = "\/guides\/jiangnan-hangzhou\/hero-1440\.webp"/);
-  assert.doesNotMatch(jiangnan, /const harborImage = "https?:\/\//);
-  assert.doesNotMatch(jiangnan, /https:\/\/nie\.res\.netease\.com/);
-  assert.doesNotMatch(jiangnan, /https:\/\/i2\.hdslb\.com/);
-  assert.match(jiangnan, /thumbnailUrl:\s*\[heroImage\]/);
-  assert.match(jiangnan, /<LiteMp4Embed/);
+test("Jiangnan uses local landmark diagrams and click-to-load community videos", () => {
+  const guide = read("components/guides/JiangnanHangzhouGuidePage.tsx");
+  assert.doesNotMatch(guide, /hero-(640|960|1440)\.webp|nie\.res\.netease\.com|i2\.hdslb\.com|<iframe/);
+  assert.match(guide, /<LiteYouTubeEmbed/);
+  for (const [lang, label] of [["en", "Not to scale"], ["vi", "Không theo tỷ lệ"], ["de", "Nicht maßstabsgetreu"]]) {
+    const suffix = lang === "en" ? "" : "-" + lang;
+    const svg = read("public/guides/jiangnan-hangzhou/landmarks" + suffix + ".svg");
+    assert.ok(svg.includes(label), lang);
+    assert.ok(svg.includes('xml:lang="' + lang + '"'), lang);
+    assert.doesNotMatch(svg, /<script|<image|href="(?!#)/i);
+  }
 });
 
 test("third-party maps default to no-referrer and disclose post-click data transfer", () => {

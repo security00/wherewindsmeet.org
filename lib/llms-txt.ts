@@ -7,13 +7,13 @@ export const llmsTxt = `# Where Winds Meet Guides Hub
 
 > Independent, unofficial fan hub for Where Winds Meet, an open-world wuxia action RPG. English guides, codes, an interactive map, tier-list evidence, builds, patch notes, and news. This site is not owned, operated, or endorsed by the publisher or developers, and it is not affiliated with NetEase or Everstone.
 
-The homepage describes Where Winds Meet as an open-world wuxia action RPG set in a turbulent era of ancient China: players roam a living Jianghu, practice martial arts, light-foot movement, and inner cultivation, and choose a path among wandering hero, court intrigue, and free exploration. The English homepage labels the current refresh Version 2.4, and its freshness record reads "Version 2.4 / Across Autumn Waters (Hutuo, November 13)" (last checked 2026-11-26).
+The homepage describes Where Winds Meet as an open-world wuxia action RPG set in a turbulent era of ancient China: players roam a living Jianghu, practice martial arts, light-foot movement, and inner cultivation, and choose a path among wandering hero, court intrigue, and free exploration. The home page links to the Jiangnan unlock guide for the December 25, 2026 global update.
 
 Canonical site: https://wherewindsmeet.org/
 Primary language: English
 Reviewed locales: German at https://wherewindsmeet.org/de and Vietnamese at https://wherewindsmeet.org/vn, only for pages that have a reviewed translation. The sitemap is the complete URL list. Locale URLs with no reviewed translation redirect to the English page.
 Contact: support@wherewindsmeet.org
-Last reviewed: 2026-11-26
+Jiangnan and update links reviewed: 2026-12-30 (UTC+8)
 Full URL list: https://wherewindsmeet.org/sitemap.xml
 Crawler rules: https://wherewindsmeet.org/robots.txt
 
@@ -32,12 +32,12 @@ A fan-made guides hub. It collects guides, builds, patch-note summaries, videos,
 
 ## Primary pages
 
-- [Home](https://wherewindsmeet.org/): Version 2.4 guides hub (Hutuo opened November 13). Entry points for platforms, news, codes, tier lists, builds, the interactive map, patch notes, bosses, and videos.
+- [Home](https://wherewindsmeet.org/): Guide hub with a Jiangnan entry checklist for Version 2.5.2. Entry points for platforms, news, codes, tier lists, builds, the interactive map, patch notes, bosses, and videos.
 - [Guides](https://wherewindsmeet.org/guides): Index of beginner routes, platforms, evidence reviews, patch notes, regions, and quest pages.
-- [News](https://wherewindsmeet.org/news): Version 2.4 [Across Autumn Waters] news from official posts. Hutuo opened after the November 13 update (18:00:00–22:59:59 UTC+8). The November 22 overview added weapon appearances. NVIDIA DLSS 5 support is out on PC (the DLSS post gives November 23; the November 26 overview says November 24, 10:00 UTC+8). The November 26 update (05:00–10:00 UTC+8) adds Jianghu Tactics and the dual spear Path [Bellstrike - Bolt]. Version 2.3 entries stay as history. Appearance prices are on the anniversary guide.
+- [News](https://wherewindsmeet.org/news): Global Jiangnan launch on December 25, the December 29 Blood and Silk developer article, and the January roadmap.
 - [Videos](https://wherewindsmeet.org/videos): Click-to-load gallery. The page describes videos for Version 2.1.3, Heaven's Threshold, Drunken Fist, Hidden Mountain, Xbox gameplay, and current guide checks.
-- [German home](https://wherewindsmeet.org/de): Reviewed German homepage. Its title says Version 2.4. Use the English page, or the sitemap, when a German URL is missing.
-- [Vietnamese home](https://wherewindsmeet.org/vn): Reviewed Vietnamese homepage. Its title says Version 2.4. Use the English page, or the sitemap, when a Vietnamese URL is missing.
+- [German home](https://wherewindsmeet.org/de): Reviewed German homepage. Use the English page, or the sitemap, when a German URL is missing.
+- [Vietnamese home](https://wherewindsmeet.org/vn): Reviewed Vietnamese homepage. Use the English page, or the sitemap, when a Vietnamese URL is missing.
 - [Privacy Policy](https://wherewindsmeet.org/privacy): Unofficial fan site. No account is required to read guides. The page describes analytics and advertising. Contact support@wherewindsmeet.org.
 - [Terms of Use](https://wherewindsmeet.org/terms): Unofficial status, content use, and the rule that rankings are not official statements.
 
@@ -46,11 +46,11 @@ A fan-made guides hub. It collects guides, builds, patch-note summaries, videos,
 - [Codes](https://wherewindsmeet.org/guides/codes): Official Hutuo anniversary code, reported codes and in-game redemption steps.
 - [Character creation codes](https://wherewindsmeet.org/guides/character-creation-codes): Text or QR character presets, with a version-aware PC workflow and UI verification limits.
 - [Free outfits](https://wherewindsmeet.org/guides/free-outfits): Free outfits, sets, cosmetics, and hairstyles, and where the page says each one comes from.
-- [Interactive map](https://wherewindsmeet.org/tools/interactive-map): Official Where Winds Meet map for Qingzhou and Penglai (layers opened October 29). Hutuo opened with Version 2.4; this page has not yet checked the official map for a Hutuo layer. Prefer the official layer.
+- [Interactive map](https://wherewindsmeet.org/tools/interactive-map): Choose Jiangnan in the publisher map to locate West Lake and Chen Manor. The guide also covers Qingzhou, Penglai and alternative maps.
 - [Tools](https://wherewindsmeet.org/tools): Interactive map, reset timer, and checklist.
 - [Reset timer](https://wherewindsmeet.org/tools/reset-timer): Daily and weekly reset countdown with a time-zone display.
 - [Checklist](https://wherewindsmeet.org/tools/checklist): Custom daily and weekly checklist saved locally.
-- [Patch notes](https://wherewindsmeet.org/guides/patch-notes): Version 2.4 [Across Autumn Waters] patch notes from official posts: the November 13 update and Path Balance, the November 22 overview, DLSS 5, and the November 26 update (05:00–10:00 UTC+8) with Jianghu Tactics and the dual spear Path [Bellstrike - Bolt]. Version 2.3 Friends From Afar and older are kept as dated history.
+- [Patch notes](https://wherewindsmeet.org/guides/patch-notes): Global Version 2.5.2, Jiangnan and Hangzhou, Game of Fates requirements, appearance draws and the December 25 fixes. Older updates are dated separately.
 
 ## Qingzhou and regions
 
@@ -63,7 +63,7 @@ A fan-made guides hub. It collects guides, builds, patch-note summaries, videos,
 - [Cast in Currents](https://wherewindsmeet.org/guides/cast-in-currents): Jianghu Legacy dreamscape with Zheng Sheng. The guides index says this is not Spirits of the Lake.
 - [Spirit of the Grove](https://wherewindsmeet.org/guides/spirit-of-the-grove): Exploration page for a light-horror Inkbound hall with looping corridors and a bronze mirror. The guides index says this is not Spirits of the Lake.
 - [Qinchuan](https://wherewindsmeet.org/guides/qinchuan): Qinchuan Path hub for unlocks, Sunken City Lake, Travel Permit, To Friends to the End, and exploration priorities.
-- [Jiangnan and Hangzhou](https://wherewindsmeet.org/guides/jiangnan-hangzhou): The page says Jiangnan is live in China with Hangzhou first (June 26 CN release). Its English FAQ says that, as of 2026-11-06, the reviewed Global English official sources do not confirm a Global Jiangnan/Hangzhou launch. Global play is described as the Version 2.3 Friends From Afar era. China-server Hangzhou is a different track.
+- [Jiangnan and Hangzhou](https://wherewindsmeet.org/guides/jiangnan-hangzhou): Global entry requires level 32 and For Whom Does He Return in Qinghe. Follow A View Once Known. Includes map filters, two side quests and a spoiler-light Blood and Silk mode comparison.
 
 ## Builds, weapons, bosses, and getting started
 

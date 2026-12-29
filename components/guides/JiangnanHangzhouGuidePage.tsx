@@ -1,12 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
-import FallbackImage from "@/components/FallbackImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
-import LiteMp4Embed from "@/components/LiteMp4Embed";
 import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
 import { buildLocalizedPath } from "@/i18n/routing.mjs";
-import { getContentFreshness } from "@/lib/contentFreshness";
-
-const JIANGNAN_PAGE_MODIFIED = "2026-11-06";
+import { JIANGNAN_UPDATE_DATE, jiangnanSources } from "@/lib/jiangnan-update";
 
 type Locale = "en" | "vi" | "de";
 
@@ -20,8 +17,6 @@ type GuideCopy = {
   statuses: [string, string, string][];
   evidenceTitle: string;
   evidence: string[];
-  videoTitle: string;
-  videoNote: string;
   showcaseTitle: string;
   showcaseNote: string;
   communityVideosTitle: string;
@@ -31,21 +26,22 @@ type GuideCopy = {
   mapTitle: string;
   mapBody: string;
   mapPoints: string[];
-  expectationTitle: string;
-  expectationBody: string;
+  campaignTitle: string;
+  campaignBody: string;
   faqTitle: string;
   faq: [string, string][];
   related: string;
   sources: string;
-  heroAlt: string;
-  harborAlt: string;
-  harborCaption: string;
+  openDiagram: string;
+  diagramAlt: string;
+  diagramCaption: string;
   cnLaunchLink: string;
   regionPreviewLink: string;
-  showcaseMirrorLink: string;
   communitySourceLink: (author: string) => string;
   officialPostLink: string;
-  map17173Link: string;
+  patch: string;
+  notice: string;
+  mapCheck: string;
   officialMapLink: string;
   compareMapsLink: string;
   globalNewsLink: string;
@@ -59,16 +55,9 @@ const baseUrl = "https://wherewindsmeet.org";
 const cnLaunchUrl = "https://www.yysls.cn/news/official/20260629/37780_1305936.html";
 const cnPreviewUrl = "https://www.yysls.cn/news/official/20260522/37780_1301228.html";
 const cnVideoUrl = "https://www.yysls.cn/news/official/20260630/37780_1306022.html";
-const globalNewsUrl = "https://www.wherewindsmeetgame.com/news/index.html";
-const map17173Url = "https://map.17173.com/yysls/maps/qinchuan";
 const officialMapUrl = "https://www.wherewindsmeetgame.com/map/en/";
-const heroImage = `${baseUrl}/guides/jiangnan-hangzhou/hero-1440.webp`;
-const harborImage = "/guides/jiangnan-hangzhou/hero-1440.webp";
-const officialVideo = "https://yysls.fp.ps.netease.com/file/6a43374e41c0861366f00c667Sy2C1bg07.mp4";
 const showcaseBvid = "BV1RP7g6wEYt";
 const showcaseUrl = `https://www.bilibili.com/video/${showcaseBvid}/`;
-const showcaseYoutubeId = "f_-Zg835Zxw";
-const showcaseYoutubeUrl = `https://www.youtube.com/watch?v=${showcaseYoutubeId}`;
 const communityVideos = [
   {
     videoId: "0eiyH697f8M",
@@ -106,214 +95,190 @@ const copy = {
   en: {
     language: "en",
     inLanguage: "en-US",
-    eyebrow: "CN live · Global release watch · Global sources checked 2026-11-06",
-    title: "Where Winds Meet Jiangnan & Hangzhou map: CN release and Global status",
-    intro:
-      "Jiangnan is real and playable on the China server: its first region, Hangzhou, opened on June 26, 2026. A 2026-11-06 check of the Global English posts used for the Hutuo and Version 2.3 evidence pack did not find an official post confirming Jiangnan or Hangzhou as a live Global region. That is a statement about what those posts cover. Global play is already in the Version 2.3 Friends From Afar era (Qingzhou / Penglai). Jiangnan on Global is a separate question from that baseline.",
-    statusTitle: "Is the Jiangnan map available now?",
+    eyebrow: "Where Winds Meet · Global 2.5.2 · December 25, 2026",
+    title: "How to unlock Jiangnan and find Hangzhou on the map",
+    intro: "Start in Qinghe. At level 32, check your main story progress before looking for a boat or a map marker. The quest that takes you to Hangzhou is A View Once Known.",
+    statusTitle: "How do I get to Jiangnan?",
     statuses: [
-      ["China server", "Live", "Hangzhou opened June 26, 2026, with the Jiangnan story prologue and its first playable area."],
-      ["Global server", "Not confirmed in reviewed posts", "Through 2026-11-06, the Global English official posts reviewed for this edit do not confirm Jiangnan or Hangzhou as a live Global region. Re-check wherewindsmeetgame.com/news and @WhereWindsMeet_ before claiming a Global open date. This is coverage, not proof that no announcement exists outside that set."],
-      ["Hangzhou interactive map", "Not verified", "The supplied 17173 URL opens Qinchuan. Its current region selector does not list Jiangnan or Hangzhou."],
+      ["1 · Character", "Reach level 32", "Check your character level first. The region also has a story requirement."],
+      ["2 · Qinghe", "For Whom Does He Return", "Finish this Qinghe main chapter. If the prologue is missing, check whether this chapter is complete."],
+      ["3 · Memories of Jiangnan", "A View Once Known", "Accept this prologue and follow its objectives into Jiangnan. Finishing it also rewards the Spring’s Bounty accessory."],
     ],
-    evidenceTitle: "What the official Jiangnan announcement confirms",
+    evidenceTitle: "What to do after arriving in Hangzhou",
     evidence: [
-      "Hangzhou is the first region of the wider Jiangnan chapter.",
-      "The CN preview described Hangzhou as a city covering more than one million square metres.",
-      "The June 26 launch opened the story prologue and the first playable Hangzhou content.",
-      "Future updates are planned to expand city streets, harbor markets, West Lake, the East China Sea coast, and other large subregions.",
+      "Finish A View Once Known to open these two side quests. Your choices can change their endings.",
+      "A Case Most Curious — search Lord Yushan’s residence in Hangzhou.",
+      "Beneath the Same Moon — start at the bridgehead on Spring Breeze Lane.",
+      "Chen Zixi — follow the questline to Chen Manor after unlocking Hangzhou for the world boss encounter.",
     ],
-    videoTitle: "Official Jiangnan / Hangzhou preview",
-    videoNote: "Official CN promotional video. It shows the visual direction of Jiangnan; it is not evidence of a Global release date.",
     showcaseTitle: "Wind and Water Rise: the official Jiangnan version showcase",
-    showcaseNote:
-      "Published by the official Where Winds Meet Bilibili account on June 23, this 3-minute showcase presents Hangzhou, the new region, story direction, and gameplay upgrades ahead of the June 26 CN launch. The YouTube player is a matching mirror from a third-party channel, not an official Global upload; the official Bilibili source remains linked below.",
+    showcaseNote: "The June 23 preview shows the China server release. For global entry requirements, use the December update above.",
     communityVideosTitle: "Jiangnan map tours from players",
     communityVideosNote: "These are third-party gameplay videos, selected because they add map coverage rather than repeating the official trailer. Load only the view you need.",
     showcaseEyebrow: "Official version showcase · June 23, 2026",
     showcaseLink: "View the official source on Bilibili ↗",
-    mapTitle: "Can you use a Hangzhou interactive map yet?",
-    mapBody:
-      "Not reliably. The 17173 page linked by players is a useful China-server map reference, but this exact URL is the Qinchuan map. We found no Hangzhou entry in its current region list. Use it for its existing regions only, and avoid calling it a Jiangnan map until the provider adds and labels Hangzhou.",
+    mapTitle: "Where is the Jiangnan interactive map?",
+    mapBody: "Open the official English map, click the current region name above Exploration and select Jiangnan. The link can open on another region. Check for West Lake or Chen Manor before planning a route.",
     mapPoints: [
-      "Use the official Global map for regions already live on Global.",
-      "Treat 17173 as an external CN reference, not as our own map or point database.",
-      "Do not copy its tiles, marker coordinates, icons, screenshots, or private APIs without permission.",
-      "This page will link a verified Hangzhou map once an official or clearly licensed provider publishes one.",
+      "Travel: select Boundary Stone to plan a starting point near your destination.",
+      "Exploration: try Treasure Chest or Oddity separately to reduce clutter. Use Hidden Path to look for other ways through.",
     ],
-    expectationTitle: "What Global players should expect—and what remains unknown",
-    expectationBody:
-      "The CN release makes Jiangnan a credible future Global destination, but release order and timing can differ. A safe watchlist is Hangzhou, its story prologue, waterways and harbor districts, West Lake expansion, bosses, quests, collectibles, and any new progression systems. There is no responsible basis for publishing a specific Global date until it appears in official Global news or patch notes.",
-    faqTitle: "Jiangnan and Hangzhou FAQ",
+    campaignTitle: "Blood and Silk — which mode should I choose?",
+    campaignBody: "This campaign follows young Chen Zixi across six connected areas around West Lake. Choose Guided Mode for clear milestones and more forgiving fights. You can still leave the route for hidden rewards. Pick Trailblazing Mode if you prefer finding your own way. The update overview calls the options Guidance and Exploration.",
+    faqTitle: "Jiangnan FAQ",
     faq: [
-      ["Is Jiangnan available in Where Winds Meet Global?", "As of 2026-11-06, this page’s reviewed Global English official sources do not confirm a Global Jiangnan/Hangzhou launch. China-server Hangzhou content is a different track. We will update when a Global official launch post is verified."],
-      ["Is Hangzhou the first Jiangnan map?", "Yes. Official CN announcements call Hangzhou the first region and the starting point of the Jiangnan chapter."],
-      ["When will Jiangnan release globally?", "Unknown. Community guesses are not a release date; wait for the official Global news feed or patch notes."],
-      ["Does the 17173 link show Hangzhou?", "No. The linked route is /maps/qinchuan, and its current region selector does not list Hangzhou."],
+      ["Is Blood and Silk required to reach Hangzhou?", "The official regional requirements list level 32 and the Qinghe chapter. A View Once Known takes you there. Blood and Silk is a separate campaign."],
+      ["Is all of Jiangnan open?", "Hangzhou opened first on Global on December 25, 2026. The publisher plans to expand the region in stages. A marker on a map alone does not establish that an area is accessible."],
+      ["Why do some guides say June 26?", "June 26, 2026 was the China server opening. The June showcase covers that release."],
+      ["How long is Blood and Silk?", "The developers estimate roughly 15 hours. Optional paths and combat pace can change your time."],
     ],
     related: "Keep exploring",
     sources: "Primary sources and map checks",
-    heroAlt: "Official Where Winds Meet Jiangnan and Hangzhou announcement artwork",
-    harborAlt: "Official Where Winds Meet Jiangnan and Hangzhou announcement artwork",
-    harborCaption: "A local, responsive copy of the official Jiangnan announcement artwork; the linked CN sources provide the region details.",
+    openDiagram: "Open full diagram",
+    diagramAlt: "On the Jiangnan map, West Lake lies left of Spring Breeze Lane. The lane is below Hundredfold Fair. Chen Manor sits lower, between the lake and the lane.",
+    diagramCaption: "Hangzhou landmark sketch · Not to scale",
     cnLaunchLink: "CN launch announcement ↗",
     regionPreviewLink: "Official region preview ↗",
-    showcaseMirrorLink: "YouTube mirror source ↗",
     communitySourceLink: (author: string) => `Open ${author} source ↗`,
     officialPostLink: "View the original official post ↗",
-    map17173Link: "Open 17173 Qinchuan map ↗",
+    patch: "Jiangnan events and patch notes",
+    notice: "Official global update",
+    mapCheck: "English map checked",
     officialMapLink: "Open official Global map ↗",
     compareMapsLink: "Compare interactive maps →",
-    globalNewsLink: "Check official Global news ↗",
+    globalNewsLink: "Developer article (story spoilers)",
     relatedHiddenMountain: "Hidden Mountain →",
     relatedQinchuan: "Qinchuan guide (English) →",
     relatedUpdates: "Update tracker →",
-    sourcesNote:
-      "CN launch and region details are sourced from official yysls.cn announcements. The Global status sentence was checked on 2026-11-06 against the Global English posts in the Hutuo / Version 2.3 evidence pack, plus https://www.wherewindsmeetgame.com/news/. The 17173 map status was checked directly on August 23, 2026.",
+    sourcesNote: "The global instructions use the English publisher notes and map. The June videos and announcements cover the China server.",
   },
   vi: {
     language: "vi",
     inLanguage: "vi-VN",
-    eyebrow: "CN đã mở · Theo dõi Global · Kiểm tra 23/08/2026",
-    title: "Bản đồ Jiangnan & Hangzhou trong Where Winds Meet: CN và trạng thái Global",
-    intro:
-      "Jiangnan đã có thể chơi trên máy chủ Trung Quốc: khu vực đầu tiên là Hangzhou, mở ngày 26/06/2026. Global chưa công bố khu vực này. Trang theo dõi này tách rõ nội dung CN đã xác nhận và kỳ vọng Global để người chơi không nhầm trailer với ngày phát hành.",
-    statusTitle: "Bản đồ Jiangnan đã mở chưa?",
+    eyebrow: "Where Winds Meet · Bản quốc tế 2.5.2 · 25/12/2026",
+    title: "Cách mở Giang Nam và tìm Hàng Châu trên bản đồ",
+    intro: "Để vào Hàng Châu (Hangzhou), hãy kiểm tra tiến độ cốt truyện ở Thanh Hà khi đạt cấp 32. Nhiệm vụ dẫn bạn đến Giang Nam (Jiangnan) là A View Once Known. Tên nhiệm vụ dưới đây theo bản tiếng Anh.",
+    statusTitle: "Mở Giang Nam bằng cách nào?",
     statuses: [
-      ["Máy chủ Trung Quốc", "Đã mở", "Hangzhou mở ngày 26/06/2026 cùng phần mở đầu cốt truyện Jiangnan."],
-      ["Máy chủ Global", "Chưa công bố", "Tin Global hiện tại vẫn ở Version 2.1 / Hidden Mountain; chưa có ngày Jiangnan."],
-      ["Bản đồ tương tác Hangzhou", "Chưa xác minh", "Liên kết 17173 hiện mở Qinchuan và chưa liệt kê Jiangnan hoặc Hangzhou."],
+      ["1 · Nhân vật", "Đạt cấp 32", "Ngoài cấp nhân vật, bạn còn cần hoàn thành một chương cốt truyện."],
+      ["2 · Thanh Hà (Qinghe)", "For Whom Does He Return", "Hoàn thành chương chính này ở Thanh Hà. Nếu chưa thấy phần mở đầu của Giang Nam, hãy kiểm tra lại tiến độ chương này."],
+      ["3 · Memories of Jiangnan", "A View Once Known", "Nhận nhiệm vụ mở đầu này và đi theo chỉ dẫn để vào Giang Nam. Hoàn thành nhiệm vụ để nhận phụ kiện Spring’s Bounty."],
     ],
-    evidenceTitle: "Thông báo chính thức về Jiangnan xác nhận gì?",
+    evidenceTitle: "Đến Hàng Châu rồi nên làm gì?",
     evidence: [
-      "Hangzhou là khu vực đầu tiên của chương Jiangnan.",
-      "Bản xem trước CN mô tả thành Hangzhou rộng hơn một triệu mét vuông.",
-      "Bản cập nhật 26/06 mở phần mở đầu cốt truyện và nội dung Hangzhou đầu tiên.",
-      "Các bản sau sẽ mở rộng phố xá, chợ cảng, Tây Hồ, bờ Đông Hải và những tiểu vùng lớn khác.",
+      "Hoàn thành A View Once Known để mở hai nhiệm vụ phụ. Lựa chọn của bạn có thể thay đổi kết cục.",
+      "A Case Most Curious — tìm manh mối tại dinh thự của Lord Yushan ở Hàng Châu.",
+      "Beneath the Same Moon — đến đầu cầu ở Spring Breeze Lane.",
+      "Chen Zixi — sau khi mở Hàng Châu, theo tuyến nhiệm vụ đến Chen Manor để gặp boss thế giới.",
     ],
-    videoTitle: "Video chính thức Jiangnan / Hangzhou",
-    videoNote: "Video quảng bá chính thức của CN; không phải xác nhận ngày phát hành Global.",
     showcaseTitle: "Phong sinh thủy khởi: video giới thiệu phiên bản Jiangnan chính thức",
-    showcaseNote:
-      "Được tài khoản Bilibili chính thức đăng ngày 23/06, video dài hơn 3 phút giới thiệu Hangzhou, khu vực mới, hướng cốt truyện và nâng cấp gameplay trước ngày mở CN 26/06. Trình phát YouTube là bản sao tương ứng từ một kênh bên thứ ba, không phải bản đăng Global chính thức; liên kết nguồn Bilibili chính thức vẫn được giữ bên dưới.",
+    showcaseNote: "Video ngày 23/06 giới thiệu bản Trung Quốc. Điều kiện mở vùng trên bản quốc tế nằm trong thông báo tháng 12 ở trên.",
     communityVideosTitle: "Video khám phá bản đồ Jiangnan từ người chơi",
     communityVideosNote: "Đây là video gameplay bên thứ ba được chọn vì bổ sung góc nhìn bản đồ, không chỉ đăng lại trailer. Trình phát chỉ tải sau khi bạn nhấn.",
     showcaseEyebrow: "Video giới thiệu phiên bản chính thức · 23/06/2026",
     showcaseLink: "Xem nguồn chính thức trên Bilibili ↗",
-    mapTitle: "Đã có thể dùng bản đồ tương tác Hangzhou chưa?",
-    mapBody:
-      "Chưa thể tin cậy. Trang 17173 là nguồn tham khảo CN hữu ích, nhưng URL này là bản đồ Qinchuan. Danh sách khu vực hiện chưa có Hangzhou. Chỉ dùng nó cho các khu vực đang được ghi nhãn và không gọi đây là bản đồ Jiangnan.",
+    mapTitle: "Bản đồ tương tác Giang Nam ở đâu?",
+    mapBody: "Mở bản đồ chính thức bằng tiếng Anh, nhấn tên vùng phía trên mục Exploration rồi chọn Jiangnan. Liên kết có thể mở một vùng khác. Hãy tìm West Lake (Tây Hồ) hoặc Chen Manor để kiểm tra.",
     mapPoints: [
-      "Dùng bản đồ Global chính thức cho nội dung đã mở trên Global.",
-      "Xem 17173 như nguồn CN bên ngoài, không phải dữ liệu bản đồ của chúng tôi.",
-      "Không sao chép tile, tọa độ marker, icon, ảnh chụp hoặc API riêng khi chưa được phép.",
-      "Trang này sẽ thêm liên kết Hangzhou sau khi có nguồn chính thức hoặc giấy phép rõ ràng.",
+      "Di chuyển: bật Boundary Stone để chọn điểm xuất phát gần nơi muốn đến.",
+      "Khám phá: bật từng bộ lọc Treasure Chest hoặc Oddity để dễ nhìn. Dùng Hidden Path để tìm lối đi ẩn.",
     ],
-    expectationTitle: "Người chơi Global có thể kỳ vọng gì?",
-    expectationBody:
-      "Bản CN khiến Jiangnan trở thành điểm đến Global rất đáng kỳ vọng, nhưng thứ tự và thời gian phát hành có thể khác. Hãy theo dõi Hangzhou, phần mở đầu cốt truyện, kênh đào và bến cảng, Tây Hồ, boss, nhiệm vụ và vật phẩm sưu tầm. Chưa nên đưa ra ngày Global cụ thể trước khi có tin chính thức.",
-    faqTitle: "FAQ Jiangnan và Hangzhou",
+    campaignTitle: "Nên chọn chế độ nào trong Blood and Silk?",
+    campaignBody: "Bạn sẽ vào vai Chen Zixi thời trẻ qua sáu khu vực nối liền quanh Tây Hồ. Chọn Guided Mode nếu muốn có chỉ dẫn và các trận đánh dễ hơn. Bạn vẫn có thể đi đường vòng để tìm phần thưởng ẩn. Chọn Trailblazing Mode nếu thích tự tìm đường. Bản tổng quan cập nhật gọi hai chế độ là Guidance và Exploration.",
+    faqTitle: "Câu hỏi thường gặp về Giang Nam",
     faq: [
-      ["Jiangnan đã có trên Global chưa?", "Chưa. Tính đến 23/08/2026, khu vực này chỉ được xác nhận đã mở trên máy chủ Trung Quốc."],
-      ["Hangzhou có phải bản đồ Jiangnan đầu tiên?", "Có. Thông báo CN gọi Hangzhou là khu vực đầu tiên và điểm khởi đầu của chương Jiangnan."],
-      ["Bao giờ Jiangnan ra mắt Global?", "Chưa rõ. Dự đoán cộng đồng không phải ngày phát hành chính thức."],
-      ["Liên kết 17173 có phải bản đồ Hangzhou?", "Không. URL hiện là /maps/qinchuan và chưa có Hangzhou trong danh sách khu vực."],
+      ["Có cần hoàn thành Blood and Silk để vào Hàng Châu không?", "Điều kiện chính thức để mở vùng là cấp 32 và chương chính ở Thanh Hà. A View Once Known đưa bạn vào vùng mới. Blood and Silk là chiến dịch riêng."],
+      ["Giang Nam đã mở toàn bộ chưa?", "Hàng Châu là khu vực đầu tiên mở trên bản quốc tế ngày 25/12/2026. Các khu vực khác sẽ mở dần. Có dấu trên bản đồ chưa chắc đã vào được."],
+      ["Vì sao có hướng dẫn ghi ngày 26/6?", "Ngày 26/06/2026 là thời điểm mở trên máy chủ Trung Quốc. Video giới thiệu tháng 6 thuộc đợt ra mắt đó."],
+      ["Chơi Blood and Silk mất bao lâu?", "Nhà phát triển ước tính khoảng 15 giờ. Thời lượng thực tế tùy vào nhịp chiến đấu và các lối đi phụ bạn khám phá."],
     ],
     related: "Xem tiếp",
     sources: "Nguồn chính thức và kiểm tra bản đồ",
-    heroAlt: "Ảnh công bố chính thức Jiangnan và Hangzhou của Where Winds Meet",
-    harborAlt: "Ảnh công bố chính thức Jiangnan và Hangzhou của Where Winds Meet",
-    harborCaption: "Bản sao cục bộ, tối ưu theo màn hình của ảnh công bố Jiangnan chính thức; các nguồn CN được liên kết cung cấp chi tiết về khu vực.",
+    openDiagram: "Mở sơ đồ kích thước đầy đủ",
+    diagramAlt: "Trên bản đồ Giang Nam, Tây Hồ (West Lake) nằm bên trái Spring Breeze Lane. Con phố này ở dưới Hundredfold Fair. Chen Manor nằm thấp hơn, giữa hồ và phố.",
+    diagramCaption: "Sơ đồ Hàng Châu · Không theo tỷ lệ",
     cnLaunchLink: "Thông báo mở CN ↗",
     regionPreviewLink: "Bản xem trước khu vực chính thức ↗",
-    showcaseMirrorLink: "Nguồn bản sao YouTube ↗",
     communitySourceLink: (author: string) => `Mở nguồn của ${author} ↗`,
     officialPostLink: "Xem bài đăng chính thức gốc ↗",
-    map17173Link: "Mở bản đồ Qinchuan của 17173 ↗",
+    patch: "Sự kiện và ghi chú cập nhật Giang Nam",
+    notice: "Thông báo bản quốc tế",
+    mapCheck: "Ngày kiểm tra bản đồ tiếng Anh",
     officialMapLink: "Mở bản đồ Global chính thức ↗",
     compareMapsLink: "So sánh bản đồ tương tác →",
-    globalNewsLink: "Kiểm tra tin Global chính thức ↗",
+    globalNewsLink: "Bài viết của đội phát triển (có tiết lộ cốt truyện)",
     relatedHiddenMountain: "Hidden Mountain →",
     relatedQinchuan: "Hướng dẫn Qinchuan (tiếng Anh) →",
     relatedUpdates: "Theo dõi cập nhật →",
-    sourcesNote:
-      "Thông tin mở máy chủ CN và khu vực được lấy từ các thông báo chính thức trên yysls.cn. Trạng thái Global được đối chiếu với nguồn tin Global chính thức. Trạng thái bản đồ 17173 được kiểm tra trực tiếp ngày 23/08/2026.",
+    sourcesNote: "Hướng dẫn dựa trên thông báo và bản đồ tiếng Anh của nhà phát hành. Video và tin tháng 6 thuộc máy chủ Trung Quốc.",
   },
   de: {
     language: "de",
     inLanguage: "de-DE",
-    eyebrow: "CN live · Global-Beobachtung · Geprüft am 23.08.2026",
-    title: "Where Winds Meet Jiangnan- & Hangzhou-Karte: CN-Release und Global-Status",
-    intro:
-      "Jiangnan ist auf dem chinesischen Server spielbar: Das erste Gebiet Hangzhou erschien am 26. Juni 2026. Für Global wurde die Region noch nicht angekündigt. Dieser Tracker trennt bestätigte CN-Inhalte von Global-Erwartungen.",
-    statusTitle: "Ist die Jiangnan-Karte bereits verfügbar?",
+    eyebrow: "Where Winds Meet · Globale Version 2.5.2 · 25. Dezember 2026",
+    title: "Jiangnan freischalten und Hangzhou auf der Karte finden",
+    intro: "Prüfe ab Stufe 32 zuerst deinen Fortschritt in Qinghe. Die Quest A View Once Known führt dich nach Hangzhou. Die folgenden Namen entsprechen der englischen Spielversion.",
+    statusTitle: "Wie komme ich nach Jiangnan?",
     statuses: [
-      ["China-Server", "Live", "Hangzhou erschien am 26.06.2026 mit dem Prolog der Jiangnan-Handlung."],
-      ["Global-Server", "Nicht angekündigt", "Die aktuelle Global-Spur ist Version 2.1 / Hidden Mountain; ein Jiangnan-Termin fehlt."],
-      ["Hangzhou-Interaktivkarte", "Nicht bestätigt", "Der angegebene 17173-Link öffnet Qinchuan und listet Hangzhou derzeit nicht."],
+      ["1 · Charakter", "Stufe 32 erreichen", "Neben der Charakterstufe zählt auch der Fortschritt in der Hauptgeschichte."],
+      ["2 · Qinghe", "For Whom Does He Return", "Schließe dieses Hauptkapitel in Qinghe ab. Fehlt der Prolog, prüfe zuerst, ob das Kapitel abgeschlossen ist."],
+      ["3 · Memories of Jiangnan", "A View Once Known", "Nimm den Prolog an und folge den Questzielen nach Jiangnan. Zum Abschluss erhältst du das Accessoire Spring’s Bounty."],
     ],
-    evidenceTitle: "Was die offizielle Jiangnan-Ankündigung bestätigt",
+    evidenceTitle: "Was lohnt sich nach der Ankunft in Hangzhou?",
     evidence: [
-      "Hangzhou ist das erste Gebiet des größeren Jiangnan-Kapitels.",
-      "Die CN-Vorschau beschreibt Hangzhou mit mehr als einer Million Quadratmetern.",
-      "Am 26. Juni wurden der Story-Prolog und die ersten spielbaren Hangzhou-Inhalte freigeschaltet.",
-      "Spätere Updates sollen Stadtviertel, Hafenmärkte, Westsee, Ostmeerküste und weitere Teilgebiete ergänzen.",
+      "Schließe A View Once Known ab, um zwei Nebenquests freizuschalten. Deine Entscheidungen können den Ausgang verändern.",
+      "A Case Most Curious — durchsuche das Anwesen von Lord Yushan in Hangzhou.",
+      "Beneath the Same Moon — gehe zum Brückenkopf in der Spring Breeze Lane.",
+      "Chen Zixi — folge nach der Freischaltung von Hangzhou der Questreihe zum Chen Manor, um den Weltboss herauszufordern.",
     ],
-    videoTitle: "Offizielle Jiangnan-/Hangzhou-Vorschau",
-    videoNote: "Offizielles CN-Werbevideo; es bestätigt keinen Global-Termin.",
     showcaseTitle: "Wind und Wasser steigen: offizielle Jiangnan-Versionsschau",
-    showcaseNote:
-      "Das offizielle Bilibili-Konto veröffentlichte diese gut dreiminütige Vorschau am 23. Juni. Sie zeigt Hangzhou, Regions-, Story- und Gameplay-Inhalte vor dem CN-Start am 26. Juni. Der YouTube-Player ist ein inhaltlich entsprechender Mirror eines Drittanbieterkanals und kein offizieller Global-Upload; die offizielle Bilibili-Quelle bleibt unten verlinkt.",
+    showcaseNote: "Die Vorschau vom 23. Juni zeigt die chinesische Version. Die Bedingungen für den globalen Start stehen in der Dezember-Ankündigung oben.",
     communityVideosTitle: "Jiangnan-Kartentouren von Spielern",
     communityVideosNote: "Diese Drittanbieter-Gameplayvideos ergänzen die offizielle Vorschau um echte Kartenrundgänge. Der Player lädt erst nach dem Klick.",
     showcaseEyebrow: "Offizielle Versionsschau · 23. Juni 2026",
     showcaseLink: "Offizielle Quelle auf Bilibili ansehen ↗",
-    mapTitle: "Gibt es schon eine nutzbare Hangzhou-Interaktivkarte?",
-    mapBody:
-      "Noch nicht verlässlich. 17173 ist eine nützliche CN-Referenz, doch diese URL führt zur Qinchuan-Karte. In der aktuellen Gebietsauswahl fehlt Hangzhou. Nutze sie nur für bereits gekennzeichnete Regionen.",
+    mapTitle: "Wo finde ich die interaktive Jiangnan-Karte?",
+    mapBody: "Öffne die offizielle englische Karte. Klicke über Exploration auf den aktuellen Gebietsnamen und wähle Jiangnan. Der Link kann zunächst eine andere Region zeigen. Suche zur Orientierung nach West Lake oder Chen Manor.",
     mapPoints: [
-      "Nutze die offizielle Global-Karte für bereits veröffentlichte Global-Regionen.",
-      "17173 bleibt eine externe CN-Referenz und ist nicht unsere Punktdatenbank.",
-      "Kopiere ohne Erlaubnis keine Tiles, Marker-Koordinaten, Icons, Screenshots oder privaten APIs.",
-      "Diese Seite verlinkt eine bestätigte Hangzhou-Karte, sobald eine offizielle oder klar lizenzierte Quelle vorliegt.",
+      "Reise: Aktiviere Boundary Stone, um einen Startpunkt nahe deinem Ziel zu finden.",
+      "Erkundung: Blende Treasure Chest und Oddity einzeln ein, damit die Karte übersichtlich bleibt. Hidden Path zeigt versteckte Wege.",
     ],
-    expectationTitle: "Was Global-Spieler erwarten können – und was offen bleibt",
-    expectationBody:
-      "Durch den CN-Release ist Jiangnan ein glaubwürdiges künftiges Global-Ziel, doch Reihenfolge und Termin können abweichen. Beobachte Hangzhou, Story-Prolog, Wasserwege, Hafenviertel, Westsee, Bosse, Quests und Sammelobjekte. Ein konkreter Global-Termin wäre ohne offizielle Global-News reine Spekulation.",
-    faqTitle: "Jiangnan- und Hangzhou-FAQ",
+    campaignTitle: "Welcher Modus passt zu mir in Blood and Silk?",
+    campaignBody: "Als junger Chen Zixi erkundest du sechs verbundene Gebiete am Westsee. Der Guided Mode bietet Wegpunkte und einfachere Kämpfe. Du kannst jederzeit vom Weg abweichen und versteckte Belohnungen suchen. Im Trailblazing Mode findest du selbst deinen Weg. Die Update-Übersicht nennt die Optionen Guidance und Exploration.",
+    faqTitle: "Häufige Fragen zu Jiangnan",
     faq: [
-      ["Ist Jiangnan in Where Winds Meet Global verfügbar?", "Nein. Am 23.08.2026 ist nur der Release auf dem chinesischen Server bestätigt."],
-      ["Ist Hangzhou die erste Jiangnan-Karte?", "Ja. Offizielle CN-Ankündigungen nennen Hangzhou das erste Gebiet und den Beginn des Jiangnan-Kapitels."],
-      ["Wann erscheint Jiangnan global?", "Unbekannt. Community-Schätzungen sind kein Veröffentlichungstermin."],
-      ["Zeigt der 17173-Link Hangzhou?", "Nein. Die Route lautet /maps/qinchuan; Hangzhou fehlt derzeit in der Gebietsliste."],
+      ["Muss ich vor Hangzhou Blood and Silk spielen?", "Für die Region nennt der Anbieter Stufe 32 und das Hauptkapitel in Qinghe. A View Once Known führt dich dorthin. Blood and Silk ist eine eigene Kampagne."],
+      ["Ist ganz Jiangnan zugänglich?", "Hangzhou öffnete weltweit am 25. Dezember 2026 als erstes Teilgebiet. Der Ausbau erfolgt schrittweise. Eine Kartenmarkierung allein garantiert keinen Zugang."],
+      ["Warum nennen ältere Guides den 26. Juni?", "Der 26. Juni 2026 gilt für den chinesischen Server. Das Video vom Juni zeigt diesen Stand."],
+      ["Wie lange dauert Blood and Silk?", "Das Team schätzt die Spielzeit auf rund 15 Stunden. Abstecher und das Kampftempo beeinflussen die tatsächliche Dauer."],
     ],
     related: "Weiterführende Seiten",
     sources: "Primärquellen und Kartenprüfung",
-    heroAlt: "Offizielles Ankündigungsbild zu Jiangnan und Hangzhou in Where Winds Meet",
-    harborAlt: "Offizielles Ankündigungsbild zu Jiangnan und Hangzhou in Where Winds Meet",
-    harborCaption: "Eine lokale, responsive Kopie des offiziellen Jiangnan-Ankündigungsbilds; die verlinkten CN-Quellen enthalten die Regionsdetails.",
+    openDiagram: "Skizze in voller Größe öffnen",
+    diagramAlt: "Auf der Jiangnan-Karte liegt der Westsee (West Lake) links von Spring Breeze Lane. Die Gasse liegt unterhalb von Hundredfold Fair. Chen Manor liegt weiter unten zwischen See und Gasse.",
+    diagramCaption: "Hangzhou im Überblick · Nicht maßstabsgetreu",
     cnLaunchLink: "CN-Startankündigung ↗",
     regionPreviewLink: "Offizielle Regionsvorschau ↗",
-    showcaseMirrorLink: "Quelle des YouTube-Mirrors ↗",
     communitySourceLink: (author: string) => `Quelle von ${author} öffnen ↗`,
     officialPostLink: "Ursprünglichen offiziellen Beitrag ansehen ↗",
-    map17173Link: "17173-Qinchuan-Karte öffnen ↗",
+    patch: "Events und Patchnotes für Jiangnan",
+    notice: "Offizielle globale Patchnotes",
+    mapCheck: "Englische Karte geprüft am",
     officialMapLink: "Offizielle Global-Karte öffnen ↗",
     compareMapsLink: "Interaktivkarten vergleichen →",
-    globalNewsLink: "Offizielle Global-News prüfen ↗",
+    globalNewsLink: "Entwicklerbericht (enthält Spoiler)",
     relatedHiddenMountain: "Hidden Mountain →",
     relatedQinchuan: "Qinchuan-Guide (Englisch) →",
     relatedUpdates: "Update-Tracker →",
-    sourcesNote:
-      "Angaben zum CN-Start und zur Region stammen aus offiziellen Ankündigungen auf yysls.cn. Der Global-Status wird mit dem offiziellen Global-Newsfeed abgeglichen. Der Status der 17173-Karte wurde am 23.08.2026 direkt geprüft.",
+    sourcesNote: "Die Anleitung folgt den englischen Mitteilungen und der offiziellen Karte. Die Videos und Meldungen vom Juni betreffen den chinesischen Server.",
   },
 } satisfies Record<Locale, GuideCopy>;
 
 export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
+  const landmarks = `/guides/jiangnan-hangzhou/landmarks${locale === "en" ? "" : "-" + locale}.svg`;
   const localizedPath = (path: string) => buildLocalizedPath(path, locale) ?? path;
   const pageUrl = `${baseUrl}${localizedPath("/guides/jiangnan-hangzhou")}`;
-  const freshness = getContentFreshness("/guides/jiangnan-hangzhou", locale);
   const siteIdentity = {
     "@type": "Organization",
     "@id": `${baseUrl}/#organization`,
@@ -327,9 +292,9 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
       "@type": "Article",
       headline: t.title,
       datePublished: "2026-08-23",
-      dateModified: locale === "en" ? JIANGNAN_PAGE_MODIFIED : (freshness?.lastChecked ?? "2026-08-23"),
+      dateModified: JIANGNAN_UPDATE_DATE,
       mainEntityOfPage: pageUrl,
-      image: [heroImage],
+      image: [baseUrl + landmarks],
       author: siteIdentity,
       publisher: siteIdentity,
       inLanguage: t.inLanguage,
@@ -344,18 +309,6 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
       })),
       inLanguage: t.inLanguage,
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "VideoObject",
-      name: t.showcaseTitle,
-      description: t.showcaseNote,
-      thumbnailUrl: [heroImage],
-      uploadDate: "2026-06-23",
-      embedUrl: `https://www.youtube-nocookie.com/embed/${showcaseYoutubeId}`,
-      url: showcaseUrl,
-      sameAs: showcaseYoutubeUrl,
-      inLanguage: t.inLanguage,
-    },
   ];
 
   return (
@@ -364,36 +317,23 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
       <HomeHubBacklink language={t.language} />
 
       <header className="overflow-hidden rounded-3xl border border-emerald-400/30 bg-slate-950/85 shadow-2xl shadow-emerald-950/30">
-        <div className="relative aspect-video min-h-[360px]">
-          <picture>
-            <source
-              type="image/webp"
-              srcSet="/guides/jiangnan-hangzhou/hero-640.webp 640w, /guides/jiangnan-hangzhou/hero-960.webp 960w, /guides/jiangnan-hangzhou/hero-1440.webp 1440w"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 1280px"
-            />
-            {/* The local responsive source avoids a 2.9 MB cross-origin PNG in the LCP path. */}
-            <img
-              src="/guides/jiangnan-hangzhou/hero-960.webp"
-              alt={t.heroAlt}
-              width={1920}
-              height={1080}
-              fetchPriority="high"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </picture>
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/10" />
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+        <div className="bg-gradient-to-br from-emerald-900/40 via-slate-950 to-slate-900">
+          <div className="relative p-5 sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">{t.eyebrow}</p>
-            <h1 className="mt-3 max-w-5xl text-balance text-4xl font-bold text-white sm:text-5xl">{t.title}</h1>
+            <h1 className="mt-3 max-w-5xl text-balance text-3xl font-bold text-white sm:text-5xl">{t.title}</h1>
             <p className="mt-5 max-w-4xl leading-7 text-slate-200">{t.intro}</p>
           </div>
         </div>
+        <nav aria-label={t.title} className="flex flex-wrap gap-x-5 gap-y-3 px-5 py-4 text-sm font-semibold text-emerald-200 sm:px-10">
+          <a className="underline" href="#unlock">{t.statusTitle}</a>
+          <a className="underline" href="#jiangnan-map">{t.mapTitle}</a>
+          <a className="underline" href="#blood-and-silk">Blood and Silk</a>
+        </nav>
       </header>
 
-      <section className="rounded-3xl border border-amber-400/30 bg-amber-500/10 p-6 sm:p-8">
+      <section id="unlock" className="scroll-mt-24 rounded-3xl border border-amber-400/30 bg-amber-500/10 p-6 sm:p-8">
         <h2 className="text-3xl font-bold text-slate-50">{t.statusTitle}</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
           {t.statuses.map(([name, status, detail], index) => (
             <div key={name} className="rounded-2xl border border-slate-700/80 bg-slate-950/75 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{name}</p>
@@ -402,6 +342,9 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
             </div>
           ))}
         </div>
+        <a href={jiangnanSources.overview} className="mt-5 inline-block text-sm text-emerald-200 underline">
+          {t.notice} · 2.5.2 · <time dateTime="2026-12-25">2026-12-25</time> (EN)
+        </a>
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
@@ -410,32 +353,60 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
           <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-300">
             {t.evidence.map((item) => <li key={item} className="flex gap-3"><span className="text-emerald-300">◆</span><span>{item}</span></li>)}
           </ul>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href={cnLaunchUrl} target="_blank" rel="noreferrer" className="rounded-full border border-emerald-400/60 px-4 py-2 text-sm font-semibold text-emerald-100">{t.cnLaunchLink}</a>
-            <a href={cnPreviewUrl} target="_blank" rel="noreferrer" className="rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-200">{t.regionPreviewLink}</a>
-          </div>
+          <Link href={localizedPath("/guides/patch-notes") + "#version-2-5-2"} className="mt-5 inline-block font-semibold text-emerald-200 underline">{t.patch} →</Link>
         </div>
-        <figure className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-950/75">
-          <div className="relative aspect-[2.28/1]">
-            <FallbackImage src={harborImage} alt={t.harborAlt} referrerPolicy="no-referrer" fill sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover" />
-          </div>
-          <figcaption className="p-4 text-xs leading-5 text-slate-400">{t.harborCaption}</figcaption>
+        <figure className="min-w-0 overflow-hidden rounded-3xl border border-slate-800 bg-slate-950/75">
+          <Image unoptimized loading="eager" src={landmarks} width={760} height={552} alt={t.diagramAlt} className="h-auto w-full" decoding="async" />
+          <figcaption className="space-y-2 p-4 text-sm leading-6 text-slate-300">
+            <p className="font-semibold text-amber-100">{t.diagramCaption}</p>
+            <p aria-hidden="true">{t.diagramAlt}</p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-emerald-200">
+              <a href={landmarks} className="underline">{t.openDiagram}</a>
+              <a href={officialMapUrl} className="underline">{t.officialMapLink}</a>
+            </div>
+          </figcaption>
         </figure>
+      </section>
+
+      <section id="jiangnan-map" className="scroll-mt-24 rounded-3xl border border-violet-400/25 bg-violet-500/10 p-6 sm:p-8">
+        <h2 className="text-3xl font-bold text-slate-50">{t.mapTitle}</h2>
+        <p className="mt-4 max-w-4xl leading-7 text-slate-300">{t.mapBody}</p>
+        <p className="mt-3 text-xs text-slate-300">{t.mapCheck} · <time dateTime="2026-12-30">2026-12-30</time> (UTC+8)</p>
+        <ul className="mt-5 grid gap-3 md:grid-cols-2">
+          {t.mapPoints.map((item) => <li key={item} className="rounded-2xl border border-violet-300/20 bg-slate-950/65 p-4 text-sm leading-6 text-slate-300">{item}</li>)}
+        </ul>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={officialMapUrl} target="_blank" rel="noreferrer" className="rounded-full border border-emerald-400/60 px-4 py-2 text-sm font-semibold text-emerald-100">{t.officialMapLink}</a>
+          <Link href={localizedPath("/tools/interactive-map") + "#jiangnan"} className="rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-200">{t.compareMapsLink}</Link>
+        </div>
+      </section>
+
+      <section id="blood-and-silk" className="scroll-mt-24 rounded-3xl border border-slate-800 bg-slate-950/75 p-6 sm:p-8">
+        <h2 className="text-3xl font-bold text-slate-50">{t.campaignTitle}</h2>
+        <p className="mt-4 max-w-4xl leading-7 text-slate-300">{t.campaignBody}</p>
+        <a href={jiangnanSources.campaign} target="_blank" rel="noreferrer" className="mt-5 inline-flex rounded-full border border-sky-400/60 px-4 py-2 text-sm font-semibold text-sky-100">{t.globalNewsLink} · 2026-12-29 (EN)</a>
+      </section>
+
+      <section className="rounded-3xl border border-slate-800 bg-slate-950/75 p-6 sm:p-8">
+        <h2 className="text-3xl font-bold text-slate-50">{t.faqTitle}</h2>
+        <div className="mt-5 space-y-4">
+          {t.faq.map(([question, answer], index) => (
+            <details key={question} open={index === 0} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100">{question}</summary>
+              <p className="mt-3 text-sm leading-6 text-slate-300">{answer}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <section className="rounded-3xl border border-sky-400/30 bg-sky-500/10 p-5 sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-wide text-sky-200">{t.showcaseEyebrow}</p>
         <h2 className="mt-2 text-2xl font-bold text-slate-50">{t.showcaseTitle}</h2>
         <p className="mt-3 text-sm leading-6 text-slate-300">{t.showcaseNote}</p>
-        <div className="mt-5">
-          <LiteYouTubeEmbed
-            videoId={showcaseYoutubeId}
-            title={t.showcaseTitle}
-            poster="/background/bg4.webp"
-            analytics={{ eventName: "jiangnan_showcase_video_play", params: { locale, source: "youtube_mirror" } }}
-          />
+        <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-sky-200">
+          <a href={showcaseUrl} className="underline">{t.showcaseLink}</a>
+          <a href={cnVideoUrl} className="underline">{t.officialPostLink}</a>
         </div>
-        <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-sky-200"><a href={showcaseUrl} target="_blank" rel="noreferrer" className="hover:text-sky-100">{t.showcaseLink}</a><a href={showcaseYoutubeUrl} target="_blank" rel="noreferrer" className="hover:text-sky-100">{t.showcaseMirrorLink}</a></div>
       </section>
 
       <section className="rounded-3xl border border-slate-700 bg-slate-950/80 p-5 sm:p-7">
@@ -459,46 +430,6 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-slate-950/80 p-5 sm:p-7">
-        <h2 className="text-2xl font-bold text-slate-50">{t.videoTitle}</h2>
-        <p className="mt-2 text-sm leading-6 text-slate-300">{t.videoNote}</p>
-        <div className="mt-5">
-          <LiteMp4Embed src={officialVideo} poster={heroImage} posterReferrerPolicy="no-referrer" title={t.videoTitle} analytics={{ eventName: "jiangnan_official_video_play", params: { locale } }} />
-        </div>
-        <a href={cnVideoUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex text-xs font-semibold text-sky-200 hover:text-sky-100">{t.officialPostLink}</a>
-      </section>
-
-      <section className="rounded-3xl border border-violet-400/25 bg-violet-500/10 p-6 sm:p-8">
-        <h2 className="text-3xl font-bold text-slate-50">{t.mapTitle}</h2>
-        <p className="mt-4 max-w-4xl leading-7 text-slate-300">{t.mapBody}</p>
-        <ul className="mt-5 grid gap-3 md:grid-cols-2">
-          {t.mapPoints.map((item) => <li key={item} className="rounded-2xl border border-violet-300/20 bg-slate-950/65 p-4 text-sm leading-6 text-slate-300">{item}</li>)}
-        </ul>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href={map17173Url} target="_blank" rel="noreferrer" className="rounded-full border border-violet-300/60 px-4 py-2 text-sm font-semibold text-violet-100">{t.map17173Link}</a>
-          <a href={officialMapUrl} target="_blank" rel="noreferrer" className="rounded-full border border-emerald-400/60 px-4 py-2 text-sm font-semibold text-emerald-100">{t.officialMapLink}</a>
-          <Link href={localizedPath("/tools/interactive-map")} className="rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-200">{t.compareMapsLink}</Link>
-        </div>
-      </section>
-
-      <section className="rounded-3xl border border-slate-800 bg-slate-950/75 p-6 sm:p-8">
-        <h2 className="text-3xl font-bold text-slate-50">{t.expectationTitle}</h2>
-        <p className="mt-4 max-w-4xl leading-7 text-slate-300">{t.expectationBody}</p>
-        <a href={globalNewsUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex rounded-full border border-sky-400/60 px-4 py-2 text-sm font-semibold text-sky-100">{t.globalNewsLink}</a>
-      </section>
-
-      <section className="rounded-3xl border border-slate-800 bg-slate-950/75 p-6 sm:p-8">
-        <h2 className="text-3xl font-bold text-slate-50">{t.faqTitle}</h2>
-        <div className="mt-5 space-y-4">
-          {t.faq.map(([question, answer], index) => (
-            <details key={question} open={index === 0} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-              <summary className="cursor-pointer font-semibold text-slate-100">{question}</summary>
-              <p className="mt-3 text-sm leading-6 text-slate-300">{answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
       <section className="grid gap-4 md:grid-cols-2">
         <div className="rounded-3xl border border-slate-800 bg-slate-950/75 p-6">
           <h2 className="text-xl font-bold text-slate-50">{t.related}</h2>
@@ -511,6 +442,10 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
         <div className="rounded-3xl border border-slate-800 bg-slate-950/75 p-6">
           <h2 className="text-xl font-bold text-slate-50">{t.sources}</h2>
           <p className="mt-3 text-xs leading-5 text-slate-400">{t.sourcesNote}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={cnLaunchUrl} target="_blank" rel="noreferrer" className="rounded-full border border-emerald-400/60 px-4 py-2 text-sm font-semibold text-emerald-100">{t.cnLaunchLink}</a>
+            <a href={cnPreviewUrl} target="_blank" rel="noreferrer" className="rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-200">{t.regionPreviewLink}</a>
+          </div>
         </div>
       </section>
     </article>

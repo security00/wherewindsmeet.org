@@ -4,6 +4,8 @@ import type { ContentLanguage } from "@/lib/contentFreshness";
 import { getContentFreshness } from "@/lib/contentFreshness";
 
 const baseUrl = "https://wherewindsmeet.org";
+const blossomsOverview = "https://www.wherewindsmeetgame.com/news/official/BlossomsinBloom.html";
+const blossomsFixes = "https://www.wherewindsmeetgame.com/news/official/BlossomsinBloomPatchNotes.html";
 
 type HomeLink = {
   href: string;
@@ -40,9 +42,9 @@ const content: Record<ContentLanguage, HomeContent> = {
     eyebrow: "Main Where Winds Meet hub",
     h1: "Where Winds Meet",
     subtitle:
-      "The updated Where Winds Meet guide hub for the open-world wuxia RPG, also searched as Where the Winds Meet: Version 2.4 Across Autumn Waters, Hutuo, Hidden Mountain, codes, patch notes, tier lists, builds, bosses, interactive map routes, videos, and platform help for Xbox, PC, PS5, iOS, and Android players.",
-    updateLabel: "Version 2.4 / Across Autumn Waters (November 13)",
-    quickFacts: ["Free-to-play wuxia action RPG", "Xbox, PC, PS5, iOS, and Android", "Guides reviewed for Version 2.4"],
+      "Plan your next quest, find boss locations on the interactive map and compare builds for PvE or Arena duels.",
+    updateLabel: "Version 2.5.2 / Blossoms in Bloom (Jiangnan)",
+    quickFacts: ["Free-to-play wuxia action RPG", "Xbox, PC, PS5, iOS, and Android", "Jiangnan unlock guide"],
     ctas: [
       { href: "/news", label: "Latest News" },
       { href: "/guides/patch-notes", label: "Patch Notes" },
@@ -64,19 +66,20 @@ const content: Record<ContentLanguage, HomeContent> = {
         ],
       },
       {
-        title: "Latest update",
+        title: "Version 2.5.2 · Jiangnan",
         body:
-          "The current Where Winds Meet content pass tracks Version 2.4 Across Autumn Waters: Hutuo opened after the November 13 update, and the November 26 update (05:00–10:00 UTC+8) brings the dual spear Path [Bellstrike - Bolt] and Jianghu Tactics. Version 2.3 Friends from Afar (October 15) is the previous version and stays as history.",
+          "Jiangnan opened on December 25, 2026. Reach level 32, finish For Whom Does He Return in Qinghe, then follow A View Once Known to Hangzhou.",
         links: [
-          { href: "/news#next-update", label: "News watch" },
-          { href: "/guides/patch-notes#upcoming-nerfs", label: "Balance watch" },
+          { href: "/guides/jiangnan-hangzhou", label: "Jiangnan map and quests" },
+          { href: blossomsOverview, label: "Official 2.5 overview" },
+          { href: blossomsFixes, label: "December 25 fixes" },
           { href: "/guides/hutuo", label: "How to unlock Hutuo" },
         ],
       },
       {
         title: "Start here",
         body:
-          "If you searched for where winds meet, where the winds meet, or where winds meet game, use these core guides first: codes, tier list, builds, bosses, and the interactive map.",
+          "Start with the beginner guide to learn the controls. For a tougher fight, compare weapon roles and choose a build before spending upgrade materials.",
         links: [
           { href: "/guides/codes", label: "Codes" },
           { href: "/guides/tier-list", label: "Tier list" },
@@ -110,14 +113,14 @@ const content: Record<ContentLanguage, HomeContent> = {
           "Yes. Where Winds Meet is available across Xbox Series X|S, Xbox on PC, Xbox Cloud, PC, PlayStation 5, iOS, and Android, with platform-specific store and account-linking details that players should check before purchasing or redeeming rewards.",
       },
       {
-        question: "What is the latest Where Winds Meet update?",
+        question: "When did Where Winds Meet Version 2.5 launch?",
         answer:
-          "The current version is Version 2.4 Across Autumn Waters, which started with the November 13, 2026 update and opened the Hutuo region of Hidden Mountain. The latest official overview is for the November 26 update (05:00–10:00 UTC+8), which adds the dual spear Path [Bellstrike - Bolt] and the board mode Jianghu Tactics. The previous version was Version 2.3 Friends from Afar, live from October 15, 2026.",
+          "Blossoms in Bloom launched on December 10, 2026. The Hutuo region and the November 26 introduction of dual spears belong to Version 2.4.",
       },
       {
         question: "Where can I find Where Winds Meet codes?",
         answer:
-          "Use the codes guide for reported Palace-era codes, older Qinchuan and Hexi code candidates, redemption notes, and warnings about leaked or disabled exchange codes.",
+          "The reward code guide links to the Hutuo anniversary roadmap, dated community reports and redemption steps. Import appearance presets in the character editor.",
       },
       {
         question: "Where is the best Where Winds Meet tier list?",
@@ -132,7 +135,7 @@ const content: Record<ContentLanguage, HomeContent> = {
       {
         question: "Why do some people search Where the Winds Meet?",
         answer:
-          "Where the Winds Meet is a common search variation for Where Winds Meet. This page uses both phrases naturally so players who remember the title slightly differently still land on the right Where Winds Meet guides, videos, news, and tools.",
+          "The official English title is Where Winds Meet. Use that spelling when looking for the game in a platform store.",
       },
     ],
   },
@@ -142,9 +145,9 @@ const content: Record<ContentLanguage, HomeContent> = {
     eyebrow: "Hub chính cho Where Winds Meet",
     h1: "Where Winds Meet",
     subtitle:
-      "Hub hướng dẫn Where Winds Meet cho game wuxia open-world RPG: Version 2.4, Across Autumn Waters, Hutuo, Hidden Mountain, code, patch notes, tier list, build, boss, bản đồ tương tác và thông tin nền tảng cho Xbox, PC, PS5, iOS, Android.",
-    updateLabel: "Version 2.4 / Across Autumn Waters (13/11)",
-    quickFacts: ["Wuxia action RPG miễn phí", "Xbox, PC, PS5, iOS, Android", "Guide đã được rà soát cho Version 2.4"],
+      "Khám phá Hàng Châu, tra bản đồ tương tác và chọn vũ khí phù hợp với từng trận đấu trong Where Winds Meet.",
+    updateLabel: "Version 2.5.2 / Blossoms in Bloom (Jiangnan)",
+    quickFacts: ["Wuxia action RPG miễn phí", "Xbox, PC, PS5, iOS, Android", "Hướng dẫn mở Giang Nam"],
     ctas: [
       { href: "/news", label: "Tin mới" },
       { href: "/guides/patch-notes", label: "Patch Notes" },
@@ -165,11 +168,13 @@ const content: Record<ContentLanguage, HomeContent> = {
         ],
       },
       {
-        title: "Cập nhật mới nhất",
+        title: "Phiên bản 2.5.2 · Giang Nam",
         body:
-          "Nội dung hiện theo Version 2.4 Across Autumn Waters: Hutuo mở sau bản cập nhật ngày 13/11. Version 2.3 trở về trước được giữ làm lịch sử.",
+          "Giang Nam mở ngày 25/12/2026. Đạt cấp 32, hoàn thành For Whom Does He Return ở Thanh Hà rồi theo A View Once Known đến Hàng Châu.",
         links: [
-          { href: "/news#next-update", label: "Theo dõi tin mới" },
+          { href: "/guides/jiangnan-hangzhou", label: "Bản đồ và nhiệm vụ Giang Nam" },
+          { href: blossomsOverview, label: "Thông báo 2.5 (tiếng Anh)" },
+          { href: blossomsFixes, label: "Bản sửa lỗi 25/12 (tiếng Anh)" },
           { href: "/guides/patch-notes#upcoming-nerfs", label: "Theo dõi cân bằng" },
         ],
       },
@@ -199,14 +204,14 @@ const content: Record<ContentLanguage, HomeContent> = {
           "Có. Where Winds Meet có trên Xbox Series X|S, Xbox on PC, Xbox Cloud, PC, PlayStation 5, iOS và Android. Người chơi nên kiểm tra store và liên kết tài khoản trước khi mua vật phẩm hoặc đổi thưởng.",
       },
       {
-        question: "Cập nhật mới nhất của Where Winds Meet là gì?",
+        question: "Phiên bản 2.5 của Where Winds Meet ra mắt khi nào?",
         answer:
-          "Hub này đã được kiểm tra theo Version 2.4 / Across Autumn Waters: Hutuo mở sau bản cập nhật ngày 13/11. Các phiên bản cũ hơn được giữ làm lịch sử.",
+          "Blossoms in Bloom ra mắt ngày 10/12/2026. Khu vực Hutuo đã mở từ phiên bản 2.4 vào ngày 13/11/2026.",
       },
       {
         question: "Tìm Where Winds Meet codes ở đâu?",
         answer:
-          "Dùng trang codes để xem code Palace được báo cáo, code Qinchuan/Hexi cũ hơn, cách redeem và cảnh báo về code leak hoặc đã bị disable.",
+          "Xem mã Hutuo trên lộ trình kỷ niệm, các mã do cộng đồng chia sẻ và cách nhận quà qua thư trong hướng dẫn nhập mã.",
       },
       {
         question: "Where Winds Meet tier list nên xem trang nào?",
@@ -226,9 +231,9 @@ const content: Record<ContentLanguage, HomeContent> = {
     eyebrow: "Zentraler Where Winds Meet Hub",
     h1: "Where Winds Meet",
     subtitle:
-      "Der aktualisierte Where Winds Meet Guide-Hub zum Open-World-Wuxia-RPG: Version 2.4, Across Autumn Waters, Hutuo, Hidden Mountain, Codes, Patch Notes, Tierlisten, Builds, Bosse, interaktive Karte und Plattformhilfe fuer Xbox, PC, PS5, iOS und Android.",
-    updateLabel: "Version 2.4 / Across Autumn Waters (13. November)",
-    quickFacts: ["Free-to-play Wuxia Action-RPG", "Xbox, PC, PS5, iOS und Android", "Guides fuer Version 2.4 geprueft"],
+      "Erkunde Hangzhou, plane deine Route auf der interaktiven Karte und vergleiche Waffen für deine nächsten Kämpfe in Where Winds Meet.",
+    updateLabel: "Version 2.5.2 / Blossoms in Bloom (Jiangnan)",
+    quickFacts: ["Free-to-play Wuxia Action-RPG", "Xbox, PC, PS5, iOS und Android", "Jiangnan freischalten"],
     ctas: [
       { href: "/news", label: "Aktuelle News" },
       { href: "/guides/patch-notes", label: "Patch Notes" },
@@ -249,11 +254,13 @@ const content: Record<ContentLanguage, HomeContent> = {
         ],
       },
       {
-        title: "Neuestes Update",
+        title: "Version 2.5.2 · Jiangnan",
         body:
-          "Der aktuelle Inhaltsstand folgt Version 2.4 Across Autumn Waters: Hutuo ist seit dem Update am 13. November offen. Version 2.3 und älter bleiben als Historie erhalten.",
+          "Jiangnan öffnete am 25. Dezember 2026. Schließe ab Stufe 32 For Whom Does He Return in Qinghe ab. A View Once Known führt dich nach Hangzhou.",
         links: [
-          { href: "/news#next-update", label: "News beobachten" },
+          { href: "/guides/jiangnan-hangzhou", label: "Jiangnan-Karte und Quests" },
+          { href: blossomsOverview, label: "Übersicht zu 2.5 (Englisch)" },
+          { href: blossomsFixes, label: "Korrekturen vom 25.12. (Englisch)" },
           { href: "/guides/patch-notes#upcoming-nerfs", label: "Balance beobachten" },
         ],
       },
@@ -283,14 +290,14 @@ const content: Record<ContentLanguage, HomeContent> = {
           "Ja. Where Winds Meet ist fuer Xbox Series X|S, Xbox on PC, Xbox Cloud, PC, PlayStation 5, iOS und Android verfuegbar. Pruefe Store- und Account-Linking-Details, bevor du Kaeufe taetigst oder Belohnungen einloest.",
       },
       {
-        question: "Was ist das neueste Where Winds Meet Update?",
+        question: "Wann erschien Version 2.5 von Where Winds Meet?",
         answer:
-          "Dieser Hub ist auf Version 2.4 / Across Autumn Waters geprueft: Hutuo ist seit dem Update am 13. November offen. Aeltere Versionen bleiben als Historie erhalten.",
+          "Blossoms in Bloom erschien am 10. Dezember 2026. Das Gebiet Hutuo öffnete bereits mit Version 2.4 am 13. November 2026.",
       },
       {
         question: "Wo finde ich Where Winds Meet Codes?",
         answer:
-          "Nutze den Codes-Guide für gemeldete Palace-Codes, ältere Qinchuan- und Hexi-Code-Kandidaten, Einlösehinweise und Warnungen zu geleakten oder deaktivierten Exchange-Codes.",
+          "Im Codes-Guide findest du den Hutuo-Code aus der Jubiläums-Roadmap, datierte Community-Meldungen und die Schritte zum Einlösen.",
       },
       {
         question: "Welche Where Winds Meet Tierliste sollte ich lesen?",
@@ -307,7 +314,7 @@ const content: Record<ContentLanguage, HomeContent> = {
 };
 
 function localizedHref(language: ContentLanguage, href: string) {
-  if (language === "en") return href;
+  if (language === "en" || href.startsWith("https://")) return href;
   const locale = language === "vi" ? "vi" : "de";
   return buildLocalizedPath(href, locale) ?? href;
 }
@@ -421,11 +428,11 @@ export function HomeMainKeywordSections({ language }: { language: ContentLanguag
 
           <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 shadow-inner shadow-slate-950/50">
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">
-              Current status
+              {language === "en" ? "Guide coverage" : language === "vi" ? "Phiên bản trong hướng dẫn" : "Stand der Guides"}
             </p>
             <p className="mt-2 text-2xl font-bold text-slate-50">{updateLabel}</p>
             <p className="mt-1 text-xs text-slate-400">
-              Checked {freshness?.lastChecked ?? "2026-06-04"}
+              {language === "en" ? "Reviewed" : language === "vi" ? "Đã kiểm tra" : "Geprüft am"} {freshness?.lastChecked ?? "2026-06-04"}
             </p>
             <div className="mt-4 grid gap-3">
               {entry.quickFacts.map((fact) => (
@@ -461,7 +468,7 @@ export function HomeMainKeywordSections({ language }: { language: ContentLanguag
       <section id="where-winds-meet-faq" className="rounded-3xl border border-slate-800/80 bg-slate-950/85 p-6 shadow-2xl shadow-slate-950/40 sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-wide text-emerald-300">Main keyword FAQ</p>
+            <p className="text-xs uppercase tracking-wide text-emerald-300">FAQ</p>
             <h2 className="mt-1 text-2xl font-bold text-slate-50 sm:text-3xl">{entry.faqHeading}</h2>
           </div>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-300">{entry.faqIntro}</p>

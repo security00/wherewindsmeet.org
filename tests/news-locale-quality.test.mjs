@@ -52,7 +52,7 @@ test("localized news feeds preserve official records without presenting English 
   }
 });
 
-test("localized news pages label official English titles and share the current Version 2.3 boundary", () => {
+test("localized news pages label official English titles and show 2.5.2 and keep earlier updates dated", () => {
   const germanPage = read("app/(de)/de/news/page.tsx");
   const vietnamesePage = read("app/(vn)/vn/news/page.tsx");
 
@@ -63,7 +63,8 @@ test("localized news pages label official English titles and share the current V
     ["de", germanPage, /15\. Oktober/],
     ["vi", vietnamesePage, /15\/10/],
   ]) {
-    assert.match(source, /Version 2\.3/, `${locale} current version`);
+    assert.match(source, /2\.5\.2/, `${locale} current version`);
+    assert.match(source, /Version 2\.3/, `${locale} October version`);
     assert.match(source, /Version 2\.2/, `${locale} previous version`);
     assert.match(source, /1846651706675921/, `${locale} official Version 2.3 source`);
     assert.match(source, dateBoundary, `${locale} September boundary`);

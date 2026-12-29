@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { bosses } from "@/lib/bosses";
-import { PRIOR_SHARED_LAST_MODIFIED, sitemapLastModifiedDay } from "@/lib/sitemap-lastmod";
+import { PRIOR_SHARED_LAST_MODIFIED, sitemapLastModified } from "@/lib/sitemap-lastmod";
 import { weapons } from "@/lib/weapons";
 import { getAvailableLocales } from "@/i18n/routing.mjs";
 
@@ -224,12 +224,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const url = `${baseUrl}${entry.path}`;
     if (seen.has(url)) return [];
     seen.add(url);
-    const inheritedDay =
-      entry.lastModified instanceof Date && !Number.isNaN(entry.lastModified.getTime())
-        ? entry.lastModified.toISOString().slice(0, 10)
-        : undefined;
-    const revisedDay = sitemapLastModifiedDay(entry.path, inheritedDay);
-    const lastModified = revisedDay ? new Date(revisedDay) : undefined;
+    const lastModified = sitemapLastModified(entry.path, entry.lastModified);
     return [
       {
         url,

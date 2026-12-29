@@ -250,11 +250,11 @@ const guideSections = [
   {
     title: "Jiangnan & Hangzhou Map",
     slug: "/guides/jiangnan-hangzhou",
-    label: "CN Live · Global Watch",
+    label: "Global · Level 32",
     icon: "🌧️",
     color: "text-cyan-300",
     size: "large",
-    description: "Hangzhou is live as Jiangnan's first CN region. Track the Global release, official footage, future areas, and verified interactive-map coverage.",
+    description: "Unlock Hangzhou, switch the official map to Jiangnan and choose a Blood and Silk campaign mode.",
   },
   {
     title: "Imperial Decree",
@@ -478,11 +478,11 @@ const guideSections = [
   {
     title: "Reflection Temple",
     slug: "/guides/reflection-temple",
-    label: "Live Event",
+    label: "Event guide",
     icon: "🕯️",
     color: "text-violet-300",
     size: "medium",
-    description: "Ghost Month stage: taboos, offerings, and status (entrance closed until Jiangnan arrives, progress kept).",
+    description: "Ghost Month stage guide with taboos, offerings and the September closure notice. Check current access in the game.",
   },
   {
     title: "Mystic Arts Unlock List",
@@ -595,13 +595,13 @@ const guideSections = [
       "September 3 Drunken Fist and Reflection Temple on top of the August 20 quest, umbrella, Arena, and Homestead fixes.",
   },
   {
-    title: "Active Codes",
+    title: "WWM redeem codes",
     slug: "/guides/codes",
     label: "Free Rewards",
     icon: "🎁",
     color: "text-yellow-400",
     size: "small",
-    description: "Don't miss out on limited-time loot.",
+    description: "Find the Hutuo code, check its source and see how to redeem it.",
   },
   {
     title: "Free Outfits",

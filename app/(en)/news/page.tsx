@@ -14,18 +14,20 @@ import {
   qingzhouPenglai,
   spiritOfTheGroveHall,
 } from "@/lib/officialQingzhouMedia";
-import { LAST_VERIFIED } from "@/lib/globalAnnouncements";
-
-const NEWS_COPY_MODIFIED = "2026-11-26";
+import { JiangnanUpdate } from "@/components/JiangnanUpdate";
+import { JIANGNAN_UPDATE_DATE as NEWS_COPY_MODIFIED } from "@/lib/jiangnan-update";
 import { newsItems } from "@/lib/news";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 const baseUrl = "https://wherewindsmeet.org";
 const freshness = getContentFreshness("/news");
 
-const newsTitle = "Where Winds Meet News & Latest Update (Version 2.4)";
+const newsTitle = "Where Winds Meet News | Jiangnan, Blood and Silk & Roadmap";
 const newsDescription =
-  "Where Winds Meet is on Version 2.4 [Across Autumn Waters]. Hutuo opened after the November 13 update. The November 26 update (05:00–10:00 UTC+8) adds Jianghu Tactics and the dual spear Path [Bellstrike - Bolt]. Official sources are linked for every item.";
+  "Catch up on the global 2.5.2 update, how to reach Hangzhou, the December 29 Blood and Silk developer letter and the announced January plans.";
+const updateQuestion = "What is the latest Where Winds Meet update?";
+const updateAnswer =
+  "Version 2.5.2 opened Jiangnan on December 25, 2026. Hangzhou is the first stop. The December 29 developer letter explains the two exploration modes in Blood and Silk, the first Jiangnan campaign.";
 
 export const metadata: Metadata = {
   title: newsTitle,
@@ -46,7 +48,7 @@ const steamVersion23Url = "https://store.steampowered.com/news/app/3564740/view/
 const steamVersion22PatchUrl = "https://store.steampowered.com/news/app/3564740/view/1843481262704696";
 const steamVersion22OverviewUrl = "https://store.steampowered.com/news/app/3564740/view/1843481262704691";
 
-const todayStatusCards = [
+const earlierUpdates = [
   {
     title: "Previous: Version 2.3 Friends from Afar (October 15 overview)",
     detail:
@@ -76,25 +78,25 @@ const todayStatusCards = [
     label: "Version 2.3 patch-note summary",
   },
   {
-    title: "What's in Version 2.4 so far",
+    title: "Version 2.4 in November",
     detail:
-      "Version 2.4 [Across Autumn Waters] started with the November 13 update, which opened Hutuo (unlock: Lv. 32 → [New Arrival in Kaifeng] → [Hutuo Memories]). The November 22 overview added new weapon appearances. The November 26 update (05:00–10:00 UTC+8) brings [Jianghu Tactics] and the dual spear Path [Bellstrike - Bolt]. Season S5: Ever Aflame Phase 2 of [Taiping Mausoleum - Path Trial] starts November 26 at 05:00:00.",
+      "Version 2.4 [Across Autumn Waters] started with the November 13 update, which opened Hutuo (unlock: Lv. 32 → [New Arrival in Kaifeng] → [Hutuo Memories]). The November 22 overview added new weapon appearances. The November 26 update (05:00–10:00 UTC+8) added [Jianghu Tactics] and the dual spear Path [Bellstrike - Bolt]. Season S5: Ever Aflame Phase 2 of [Taiping Mausoleum - Path Trial] started November 26 at 05:00:00.",
     href: "https://www.wherewindsmeetgame.com/news/official/1126update.html",
     label: "Official Version 2.4 overview (November 26)",
   },
   {
-    title: "Reflection Temple status",
+    title: "Reflection Temple in Versions 2.1 and 2.2",
     detail:
-      "Since the September 16 Version 2.2 patch, the Reflection Temple entrance is temporarily closed. It reopens when Jiangnan arrives, and stage progress is preserved. Version 2.1 history (September 5 fixes, September 3 overview) stays on the official Clouded Revelation patch page.",
+      "September 5 fixes covered quest progress. The September 16 notes later announced a temporary closure with stage progress saved. Check the in-game event menu for availability.",
     href: "https://www.wherewindsmeetgame.com/news/official/CloudedRevelationPatchNotes.html",
     label: "Version 2.1 patch history",
   },
   {
-    title: "Jiangnan / Hangzhou watch",
+    title: "Hutuo or Hangzhou?",
     detail:
-      "Jiangnan launched on the China server with Hangzhou as its first region on June 26. It is not yet announced as live on Global, so the new visual guide separates confirmed CN content from Global expectations.",
+      "Hutuo opened in November with Hutuo Memories. For Hangzhou, finish For Whom Does He Return in Qinghe and reach level 32 to start A View Once Known.",
     href: "/guides/jiangnan-hangzhou",
-    label: "Jiangnan & Hangzhou status",
+    label: "How to unlock Jiangnan",
   },
 ];
 
@@ -121,7 +123,7 @@ const searchIntentWatchlist = [
     title: "Future draw preview and reward previews",
     query: "wwm future draw preview",
     action:
-      "Check the official news list first, then route players into cosmetics, free outfits, codes, and event reward pages when the draw is confirmed.",
+      "Check the event dates and the currency required before you spend.",
     href: "/guides/cosmetics",
     cta: "Cosmetics hub",
   },
@@ -129,23 +131,23 @@ const searchIntentWatchlist = [
     title: "Arena ranks and tier-list checks",
     query: "wwm arena ranks",
     action:
-      "Keep the main tier list, PVP tier list, weapon tier list, and patch notes linked together so rank climbers can move from search to build decisions quickly.",
-    href: "/guides/tier-list#arena-ranks",
-    cta: "Arena rank notes",
+      "Compare duels in the same rank band. Check your opponent’s weapon pair and your latency before changing your build.",
+    href: "/guides/pvp-tier-list#arena-rank-checklist",
+    cta: "Check your Arena results",
   },
   {
     title: "Upcoming nerfs and balance watch",
     query: "upcoming nerf wwm",
     action:
-      "Do not call a change confirmed until it appears in official notes. Use August 20 for the targeted Version 2.1 umbrella and combat changes, then July 23 for the wider Path Balance baseline.",
+      "Check the date and game mode in the official balance notes before changing a build.",
     href: "/guides/patch-notes#upcoming-nerfs",
     cta: "Balance watch",
   },
   {
-    title: "Mistveil / Mist-Shrouded Prison aliases",
+    title: "Mist-Shrouded Prison chests",
     query: "mistveil prison",
     action:
-      "Treat Mistveil Prison as an alias intent for Mist-Shrouded Prison and send players to the chest route, loop markers, and final treasure steps.",
+      "Follow the loop markers to the final chest in Mist-Shrouded Prison.",
     href: "/guides/mist-shrouded-prison#mistveil-prison",
     cta: "Prison route",
   },
@@ -158,7 +160,7 @@ export default function NewsPage() {
   const older2026News = olderNews.filter((item) => item.date.startsWith("2026"));
   const archive2025News = olderNews.filter((item) => item.date.startsWith("2025"));
 
-  const lastUpdatedLabel = `Updated ${LAST_VERIFIED}`;
+  const lastUpdatedLabel = `Updated ${NEWS_COPY_MODIFIED}`;
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -192,10 +194,10 @@ export default function NewsPage() {
       mainEntity: [
         {
           "@type": "Question",
-          name: "What is the latest Where Winds Meet update today?",
+          name: updateQuestion,
           acceptedAnswer: {
             "@type": "Answer",
-            text: "The current version is Version 2.4 [Across Autumn Waters]. Hutuo opened after the November 13 update. The latest official overview is for the November 26 live update, 05:00–10:00 (UTC+8). It adds the board mode [Jianghu Tactics] and the dual spear Path [Bellstrike - Bolt] ([Trialedge Spear] + [Peakwane Spear]). NVIDIA DLSS 5 support is out on PC: the DLSS post gives November 23, and the November 26 overview says it launched globally on November 24 at 10:00 (UTC+8). This page checks official posts, not the game client. Hutuo unlock steps are at /guides/hutuo, anniversary rewards at /guides/anniversary, and every 2.4 patch at /guides/patch-notes.",
+            text: updateAnswer,
           },
         },
       ],
@@ -203,17 +205,17 @@ export default function NewsPage() {
   ];
 
   const roadmapBlock = {
-    title: "Where Winds Meet roadmap / upcoming update tracker",
+    title: "Where Winds Meet roadmap and earlier updates",
     summary:
-      "Use this as the broad WWM roadmap and upcoming update hub. It tracks official news first, then routes players to patch notes, codes, tier lists, builds, bosses, and event pages when a new update changes guide advice.",
+      "Choose the guide for the part of Jiangnan you want to play, or look back at the older releases below.",
     updated: lastUpdatedLabel,
     links: [
-      { href: "/guides/tier-list", label: "China tier list & balance notes" },
+      { href: "/guides/tier-list", label: "Tier list by playstyle" },
       { href: "/guides/patch-notes#version-2-3", label: "Version 2.3 patch notes" },
       { href: "/guides/hutuo", label: "How to unlock Hutuo" },
       { href: "/guides/anniversary", label: "Anniversary rewards" },
       { href: "/guides/clouded-revelation", label: "Version 2.1 Clouded Revelation" },
-      { href: "/guides/jiangnan-hangzhou", label: "Jiangnan / Hangzhou Global watch" },
+      { href: "/guides/jiangnan-hangzhou", label: "Jiangnan and Hangzhou unlock guide" },
       { href: "/guides/bosses", label: "Boss list & changes" },
       { href: "/guides/unholy-prophecy", label: "An Unholy Prophecy (quest fixes)" },
       { href: "/guides/woven-with-malice", label: "Woven with Malice (time gates)" },
@@ -251,50 +253,57 @@ export default function NewsPage() {
 
         <div className="relative space-y-6 z-10 max-w-3xl">
           <h1 className="text-balance text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl font-serif">
-            Where Winds Meet News & Latest Update
+            Where Winds Meet news and Jiangnan roadmap
           </h1>
-          <div className="space-y-4 text-slate-200/90 font-sans text-lg leading-relaxed">
-            <p>
-              What is the latest Where Winds Meet update? These entries summarize recent official Where Winds Meet
-              announcements, roadmap beats, launch guides, system instructions, and
-              beta notices.
-              Each card links back to the original news source so you can
-              double-check details and read the full context when needed.
-            </p>
-            <p>
-              When you simply want to skim{" "}
-              <span className="font-semibold text-emerald-400">Where Winds Meet patch notes</span>{" "}
-              or track the latest{" "}
-              <span className="font-semibold text-emerald-400">Where Winds Meet roadmap</span>{" "}
-              updates without reading every bullet, start here.
-            </p>
+          <div id="update-today" className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-xl font-bold text-slate-50">{updateQuestion}</h2>
+              <time dateTime={NEWS_COPY_MODIFIED} className="text-xs font-semibold text-cyan-200">
+                Updated {NEWS_COPY_MODIFIED}
+              </time>
+            </div>
+            <p className="leading-7 text-slate-200">{updateAnswer}</p>
           </div>
 
-          <PinnedAnnouncements />
+          <JiangnanUpdate locale="en" />
 
           <div
-            id="update-today"
-            className="rounded-2xl border border-cyan-400/40 bg-cyan-500/10 p-4 text-sm text-cyan-50 shadow-inner shadow-cyan-950/40"
+            id="next-update"
+            className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-50 shadow-inner shadow-emerald-900/40"
           >
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-cyan-200">Answer first: update today</p>
-                <h2 className="mt-1 text-xl font-bold text-slate-50">What is the latest Where Winds Meet update today?</h2>
-              </div>
-              <span className="rounded-full bg-cyan-500/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-cyan-100">
-                Updated {NEWS_COPY_MODIFIED}
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-semibold">What is planned for January?</p>
+              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-100">
+                {lastUpdatedLabel}
               </span>
             </div>
-            <p className="mt-3 leading-6 text-cyan-50/90">
-              The current version is Version 2.4 [Across Autumn Waters]. Hutuo opened after the November 13 update. The latest official overview is for the November 26 live update, 05:00–10:00 (UTC+8). It adds the board mode [Jianghu Tactics] and the dual spear Path [Bellstrike - Bolt] ([Trialedge Spear] + [Peakwane Spear]). NVIDIA DLSS 5 support is out on PC: the DLSS post gives November 23, and the November 26 overview says it launched globally on November 24 at 10:00 (UTC+8). This page checks official posts, not the game client. Hutuo unlock steps are at{" "}
-              <Link href="/guides/hutuo" className="font-semibold text-cyan-100 underline underline-offset-4">/guides/hutuo</Link>
-              , anniversary rewards at{" "}
-              <Link href="/guides/anniversary" className="font-semibold text-cyan-100 underline underline-offset-4">/guides/anniversary</Link>
-              , and every 2.4 patch at{" "}
-              <Link href="/guides/patch-notes" className="font-semibold text-cyan-100 underline underline-offset-4">/guides/patch-notes</Link>.
+            <p className="mt-2 text-emerald-100/90">
+              The publisher announced the Panlong Staff and the Into the Green campaign for January 14, 2027.
+              Check the release notes before planning a build around the new weapon.{" "}
+              <a className="underline underline-offset-4" href="https://news.xbox.com/en-us/2026/12/04/where-winds-meets-biggest-expansion-jiangnan-arrives-december-25/">
+                December 4 roadmap on Xbox Wire
+              </a>
             </p>
+            <div className="mt-3 flex flex-wrap gap-2 text-xs">
+              <Link href="/guides/tier-list" className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80">
+                Tier list by playstyle
+              </Link>
+              <Link href="/guides/bosses" className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80">
+                Boss changes
+              </Link>
+              <Link href="/guides/codes" className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80">
+                Redeem codes
+              </Link>
+            </div>
+          </div>
+
+          <h2 className="text-xl font-bold text-slate-50">November 2026 announcement archive</h2>
+          <PinnedAnnouncements />
+
+          <div className="rounded-2xl border border-cyan-400/40 bg-cyan-500/10 p-4 text-sm text-cyan-50">
+            <h2 className="text-xl font-bold text-slate-50">Earlier patches and unlock requirements</h2>
             <div className="mt-4 grid gap-3 md:grid-cols-3">
-              {todayStatusCards.map((card) => (
+              {earlierUpdates.map((card) => (
                 <Link
                   key={card.title}
                   href={card.href}
@@ -365,32 +374,6 @@ export default function NewsPage() {
           </div>
 
           <div
-            id="next-update"
-            className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-50 shadow-inner shadow-emerald-900/40"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <p className="font-semibold">Next update tracker (refreshes as news drops)</p>
-              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-100">
-                {lastUpdatedLabel}
-              </span>
-            </div>
-            <p className="mt-2 text-emerald-100/90">
-              Latest official-news pass: {freshness?.gameVersion ?? "Version 2.4 [Across Autumn Waters]"}, including Qingzhou, the Waist Drum, the Inkbound Order, the Version 2.2 Guild changes, and the Reflection Temple closure until Jiangnan. The list below follows the current official news trail.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2 text-xs">
-              <Link href="/guides/tier-list" className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80">
-                Tier list (China perspective)
-              </Link>
-              <Link href="/guides/bosses" className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80">
-                Boss changes
-              </Link>
-              <Link href="/guides/codes" className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80">
-                Latest codes
-              </Link>
-            </div>
-          </div>
-
-          <div
             id="hidden-mountain-watch"
             className="rounded-2xl border border-violet-400/40 bg-violet-500/10 p-4 text-sm text-violet-50 shadow-inner shadow-violet-950/40"
           >
@@ -452,16 +435,16 @@ export default function NewsPage() {
             <p className="mt-2 text-slate-300">{roadmapBlock.summary}</p>
             <div className="mt-3 grid gap-2 text-xs text-slate-300 sm:grid-cols-3">
               <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
-                <p className="font-semibold text-slate-100">Current update</p>
-                <p className="mt-1">The current update is Version 2.4 [Across Autumn Waters]. The October 15 Version 2.3 overview, the September 16 Version 2.2 patch notes and overview, Version 2.1 Clouded Revelation (September 5 and August 20 sections), and Version 2.0 notes remain earlier version context.</p>
+                <p className="font-semibold text-slate-100">Global release</p>
+                <p className="mt-1">{freshness?.gameVersion ?? "Version 2.5.2"} brought Hangzhou to the global game on December 25.</p>
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
-                <p className="font-semibold text-slate-100">Next watch</p>
-                <p className="mt-1">Watch official news before changing codes, tier lists, builds, boss notes, or event reward pages.</p>
+                <p className="font-semibold text-slate-100">Main story</p>
+                <p className="mt-1">Look for A View Once Known to begin Memories of Jiangnan.</p>
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
-                <p className="font-semibold text-slate-100">Player impact</p>
-                <p className="mt-1">Prioritize platform, patch-note, code, PVE/PVP tier-list, and roadmap queries over quiet quest tails.</p>
+                <p className="font-semibold text-slate-100">Campaign</p>
+                <p className="mt-1">Blood and Silk follows the young Chen Zixi. Choose Guided Mode if you want directions and easier combat.</p>
               </div>
             </div>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
@@ -476,12 +459,12 @@ export default function NewsPage() {
               ))}
             </div>
             <div className="mt-3 rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-xs text-slate-300">
-              <p className="font-semibold text-slate-200">New hot searches to watch</p>
+              <p className="font-semibold text-slate-200">Reward codes, guides and earlier notices</p>
               <ul className="mt-2 space-y-1">
                 <li>
-                  Where Winds Meet codes August 2026 - reported Palace-era entries plus older Qinchuan/Hexi codes and the disabled leaked-code warning:
+                  For reward codes, check the source and reporting date before you try them.
                   <Link href="/guides/codes" className="ml-1 text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
-                    active codes page
+                    See codes and redemption steps
                   </Link>
                 </li>
                 <li>
@@ -517,16 +500,11 @@ export default function NewsPage() {
             className="rounded-2xl border border-blue-400/30 bg-blue-500/10 p-4 text-sm text-blue-50 shadow-inner shadow-blue-950/40"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold">Trending player questions</p>
+              <p className="font-semibold">Related guides</p>
               <span className="rounded-full bg-blue-500/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-blue-100">
-                Current watch
+                Quick links
               </span>
             </div>
-            <p className="mt-2 text-blue-100/90">
-              Players are currently looking for future draw previews, arena ranks, patch-note nerfs, codes,
-              Qinchuan routes, NPCs, map help, and Mist-Shrouded Prison answers. Use this section as a quick router
-              before digging through the full news archive.
-            </p>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
               {searchIntentWatchlist.map((item) => (
                 <Link
@@ -544,6 +522,7 @@ export default function NewsPage() {
           </div>
 
           <div className="mt-8 space-y-4">
+            <h2 className="text-xl font-bold text-slate-50">Earlier official announcements</h2>
             {latestNews.map(renderNewsCard)}
 
             {older2026News.length > 0 && (

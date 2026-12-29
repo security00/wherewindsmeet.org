@@ -180,7 +180,10 @@ test("existing English pages carry the correction pack and not the old lead", ()
 
   const englishJiangnan = jiangnan.slice(0, jiangnan.indexOf("vi: {"));
   assert.doesNotMatch(englishJiangnan, /Version 2\.1 \/ Hidden Mountain/);
-  assert.match(englishJiangnan, /2026-11-06/);
+  assert.match(englishJiangnan, /December 25, 2026/);
+  assert.match(englishJiangnan, /For Whom Does He Return/);
+  assert.match(englishJiangnan, /A View Once Known/);
+  assert.doesNotMatch(englishJiangnan, /Global release watch|Not confirmed in reviewed posts/i);
   assert.match(englishJiangnan, /June 26, 2026/);
 });
 

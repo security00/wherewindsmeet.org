@@ -1,63 +1,59 @@
 import type { Metadata } from "next";
+import { JiangnanUpdate } from "@/components/JiangnanUpdate";
+import { JIANGNAN_UPDATE_DATE } from "@/lib/jiangnan-update";
 import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import Link from "next/link";
 import type { NewsType } from "@/lib/news";
-import { latestNewsDate, newsItems } from "@/lib/news.vi";
+import { newsItems } from "@/lib/news.vi";
 import { OfficialNewsCard } from "@/components/news/OfficialNewsCard";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 const baseUrl = "https://wherewindsmeet.org";
 
+const title = "Tin tức Where Winds Meet | Jiangnan và Blood and Silk";
+const description =
+  "Đọc chia sẻ ngày 29/12 của đội ngũ phát triển về Blood and Silk, thời điểm mở Jiangnan trên máy chủ quốc tế và các thông báo trước đó.";
+
 export const metadata: Metadata = {
-  title: "Tin tức Where Winds Meet, roadmap & patch notes",
-  description:
-    "Danh mục tin Where Winds Meet có ngày, loại tin và liên kết nguồn; tiêu đề tiếng Anh chính thức được giữ nguyên và ghi nhãn rõ ràng.",
+  title,
+  description,
   alternates: buildHreflangAlternates("/news", { canonicalLanguage: "vi" }),
   openGraph: {
-    title: "Tin tức Where Winds Meet, roadmap & patch notes",
-    description:
-      "Danh mục roadmap, cân bằng và patch notes với tiêu đề tiếng Anh chính thức, ngày đăng và liên kết nguồn rõ ràng.",
+    title,
+    description,
     url: `${baseUrl}/vn/news`,
     locale: "vi_VN",
   },
-  twitter: {
-    title: "Tin tức Where Winds Meet, roadmap & patch notes",
-    description:
-      "Danh mục tin Where Winds Meet với tiêu đề tiếng Anh chính thức, ngày đăng và liên kết nguồn rõ ràng.",
-  },
+  twitter: { title, description },
 };
 
-const searchIntentWatchlist = [
+const relatedGuides = [
   {
     title: "Xem trước lượt quay và phần thưởng sắp tới",
-    query: "wwm future draw preview",
     action:
-      "Kiểm tra tin chính thức trước, sau đó dẫn người chơi tới mỹ phẩm, trang phục miễn phí, code và phần thưởng sự kiện khi lượt quay được xác nhận.",
+      "Trước khi quay, hãy kiểm tra thời hạn và loại tiền cần dùng trong thông báo chính thức.",
     href: "/vn/guides/cosmetics",
-    cta: "Trung tâm mỹ phẩm",
+    cta: "Xem vật phẩm ngoại hình",
   },
   {
     title: "Xếp hạng Đấu trường và kiểm tra tier list",
-    query: "wwm arena ranks",
     action:
-      "Liên kết tier list chính, PvP tier list, weapon tier list và patch notes để người leo hạng đưa ra quyết định nhanh.",
-    href: "/guides/tier-list#arena-ranks",
-    cta: "Ghi chú xếp hạng Đấu trường",
+      "So sánh các trận đấu cùng bậc xếp hạng. Kiểm tra cặp vũ khí của đối thủ và độ trễ mạng trước khi đổi build.",
+    href: "/guides/pvp-tier-list#arena-rank-checklist",
+    cta: "Đánh giá kết quả Đấu trường (tiếng Anh)",
   },
   {
     title: "Theo dõi cân bằng và các đợt giảm sức mạnh sắp tới",
-    query: "upcoming nerf wwm",
     action:
-      "Dùng ghi chú chính thức làm nguồn chuẩn. Phần này dẫn người chơi tới Path Balance, bảo trì mới và các thẻ tác động trong patch notes.",
+      "Trước khi đổi vũ khí, hãy xem ghi chú chính thức có đề cập đến thay đổi kỹ năng của bạn hay không.",
     href: "/vn/guides/patch-notes#upcoming-nerfs",
     cta: "Theo dõi cân bằng",
   },
   {
     title: "Tên gọi Mistveil / Mist-Shrouded Prison",
-    query: "mistveil prison",
     action:
-      "Xem Mistveil Prison là một ý định tìm kiếm của Mist-Shrouded Prison và dẫn người chơi tới lộ trình 6 rương, điểm vòng lặp và kho báu cuối.",
+      "Theo lộ trình tìm rương trong ngục và chú ý các dấu mốc để tránh đi vòng.",
     href: "/vn/guides/mist-shrouded-prison#mistveil-prison",
     cta: "Lộ trình nhà ngục",
   },
@@ -81,7 +77,7 @@ export default function NewsPage() {
 
   const sortedNews = newsItems;
 
-  const lastUpdatedLabel = `Cập nhật: ${formatDateVi(latestNewsDate)}`;
+  const lastUpdatedLabel = `Cập nhật: ${formatDateVi(JIANGNAN_UPDATE_DATE)}`;
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -89,7 +85,7 @@ export default function NewsPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/vn/news`,
-      dateModified: latestNewsDate,
+      dateModified: JIANGNAN_UPDATE_DATE,
     },
     {
       "@context": "https://schema.org",
@@ -108,7 +104,7 @@ export default function NewsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <HomeHubBacklink language="vi" />
-      <section className="relative overflow-hidden rounded-3xl border border-slate-800/60 bg-slate-950/40 p-8 shadow-2xl backdrop-blur-md bg-texture-noise">
+      <section className="relative overflow-hidden rounded-3xl border border-slate-800/60 bg-slate-950/40 p-4 sm:p-8 shadow-2xl backdrop-blur-md bg-texture-noise">
         <div className="pointer-events-none absolute inset-0">
           <CdnImage
             src="/background/6.webp"
@@ -125,48 +121,35 @@ export default function NewsPage() {
 
         <div className="relative space-y-6 z-10 max-w-3xl">
           <h1 className="text-balance text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl font-serif">
-            Tin tức <span className="text-ink-gold">Where Winds Meet</span> mới nhất.
+            Tin tức <span className="text-ink-gold">Where Winds Meet</span> về Jiangnan
           </h1>
-          <div className="space-y-4 text-slate-200/90 font-sans text-lg leading-relaxed">
-            <p>
-              Đây là danh mục thông báo chính thức, roadmap, hướng dẫn ra mắt, patch notes và ghi chú beta. Tiêu đề tiếng Anh gốc được giữ nguyên và mỗi thẻ liên kết về nguồn chính thức.
-            </p>
-            <p>
-              Phần mô tả tiếng Việt chỉ nêu ngôn ngữ và nguồn của bài, không giả định là bản dịch đầy đủ. Hãy mở nguồn gốc để kiểm tra chi tiết về{" "}
-              <span className="font-semibold text-emerald-400">patch notes</span> hoặc <span className="font-semibold text-emerald-400">roadmap</span>.
-            </p>
+          <p className="text-base leading-relaxed text-slate-200">
+            Thư của nhà phát triển ngày 29/12 kể về chiến dịch đầu tiên ở Jiangnan. Để xem các thay đổi trong trò chơi, đọc{" "}
+            <Link href="/vn/guides/patch-notes#version-2-5-2" className="text-emerald-300 underline underline-offset-4">
+              ghi chú cập nhật phiên bản 2.5.2
+            </Link>.
+          </p>
+          <p className="text-xs font-semibold text-emerald-200">{lastUpdatedLabel}</p>
+          <div id="next-update">
+            <JiangnanUpdate locale="vi" />
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-emerald-100">
-              {lastUpdatedLabel}
-            </span>
-          </div>
-
-          <div
-            id="next-update"
-            className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-50 shadow-inner shadow-emerald-900/40"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <p className="font-semibold">Phiên bản hiện tại: 2.4 [Across Autumn Waters]</p>
-              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-100">
-                {lastUpdatedLabel}
-              </span>
-            </div>
+          <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-50 shadow-inner shadow-emerald-900/40">
+            <h2 className="font-semibold">Lịch sử cập nhật từ phiên bản 2.1 đến 2.4 · 2026</h2>
             <p className="mt-2 text-emerald-100/90">
-              Phiên bản hiện tại: 2.4 [Across Autumn Waters]. Hutuo mở sau bản cập nhật ngày 13/11. Chi tiết và nguồn chính thức xem trang News tiếng Anh.
+              Hutuo mở ngày 13/11 trong phiên bản 2.4 [Across Autumn Waters].
             </p>
             <p className="mt-2 text-emerald-100/90">
-              Phiên bản trước:{' '}
+              Tháng 9/2026 ·{' '}
               <a href="https://store.steampowered.com/news/app/3564740/view/1843481262704696" target="_blank" rel="noopener noreferrer" className="underline">patch notes Version 2.2 ngày 16/09</a>
-              {' '}(cải tiến Bang hội, sửa lỗi; lối vào Reflection Temple tạm đóng và sẽ mở lại khi Jiangnan ra mắt, tiến độ được giữ nguyên) và{' '}
+              {' '}(cải tiến Bang hội, sửa lỗi và thông báo tạm đóng lối vào Reflection Temple lúc đó, giữ nguyên tiến độ) và{' '}
               <a href="https://store.steampowered.com/news/app/3564740/view/1843481262704691" target="_blank" rel="noopener noreferrer" className="underline">tổng quan Version 2.2 [Perilous Eminence]</a>
               {' '}với chương chính Hidden Mountain Bringer of Embers và chế độ extraction Transdust Ruins từ 23/09.
               Version 2.1 với{' '}
               <a href="https://www.wherewindsmeetgame.com/news/official/CloudedRevelationPatchNotes.html" target="_blank" rel="noopener noreferrer" className="underline">patch notes 05/09</a>
               {' '}và{' '}
               <a href="https://www.wherewindsmeetgame.com/news/official/903update.html" target="_blank" rel="noopener noreferrer" className="underline">tổng quan 03/09</a>
-              {' '}cùng các phiên bản cũ hơn vẫn nằm bên dưới dưới dạng nội dung lịch sử có ngày.
+              {' '}cùng các phiên bản cũ hơn được lưu theo ngày ở bên dưới.
             </p>
             <p className="mt-2 text-emerald-100/90">
               Lịch sử Version 2.3:{' '}
@@ -184,7 +167,7 @@ export default function NewsPage() {
                 href="/guides/tier-list"
                 className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80"
               >
-                Tier list (góc nhìn CN)
+                Bảng xếp hạng (tiếng Anh)
               </Link>
               <Link
                 href="/vn/guides/bosses"
@@ -193,36 +176,40 @@ export default function NewsPage() {
                 Thay đổi boss
               </Link>
               <Link
-                href="/guides/codes"
+                href="/vn/guides/codes"
                 className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80"
               >
-                Code mới nhất
+                Code WWM
               </Link>
             </div>
           </div>
+
+          <section id="roadmap" className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 text-sm text-slate-100">
+            <h2 className="font-semibold">Lộ trình cập nhật Where Winds Meet</h2>
+            <p className="mt-2 leading-relaxed text-slate-300">
+              Xem ngày phát hành và thời gian bảo trì của bản cập nhật tiếp theo trong{" "}
+              <a href="https://www.wherewindsmeetgame.com/news/" className="text-emerald-300 underline underline-offset-4">
+                thông báo chính thức (tiếng Anh)
+              </a>
+              . Để kiểm tra những thay đổi đã áp dụng, xem{" "}
+              <Link href="/vn/guides/patch-notes" className="text-emerald-300 underline underline-offset-4">
+                ghi chú cập nhật bằng tiếng Việt
+              </Link>.
+            </p>
+          </section>
 
           <div
             id="organic-search-watch"
             className="rounded-2xl border border-blue-400/30 bg-blue-500/10 p-4 text-sm text-blue-50 shadow-inner shadow-blue-950/40"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold">Câu hỏi người chơi đang tìm</p>
-              <span className="rounded-full bg-blue-500/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-blue-100">
-                Đang theo dõi
-              </span>
-            </div>
-            <p className="mt-2 text-blue-100/90">
-              Người chơi đang tìm thông tin về lượt quay sắp tới, xếp hạng Đấu trường, giảm sức mạnh trong patch notes, code, lộ trình Qinchuan, NPC, trợ giúp bản đồ và lời giải Mist-Shrouded Prison.
-              Dùng phần này như lối tắt trước khi đọc toàn bộ kho tin.
-            </p>
+            <h2 className="font-semibold">Hướng dẫn liên quan đến bản cập nhật</h2>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {searchIntentWatchlist.map((item) => (
+              {relatedGuides.map((item) => (
                 <Link
-                  key={item.query}
+                  key={item.href}
                   href={item.href}
                   className="rounded-xl border border-blue-300/30 bg-slate-950/70 p-3 transition hover:border-blue-200/70"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-blue-200">{item.query}</p>
                   <p className="mt-1 text-sm font-semibold text-slate-50">{item.title}</p>
                   <p className="mt-1 text-xs leading-5 text-slate-300">{item.action}</p>
                   <p className="mt-2 text-xs font-semibold text-emerald-300">{item.cta}</p>
@@ -232,6 +219,7 @@ export default function NewsPage() {
           </div>
 
           <div className="mt-8 space-y-4">
+            <h2 className="text-xl font-semibold text-slate-50">Kho thông báo chính thức bằng tiếng Anh</h2>
             {sortedNews.map((item) => (
               <OfficialNewsCard
                 key={item.id}
@@ -247,7 +235,7 @@ export default function NewsPage() {
 
       <section className="rounded-3xl border border-slate-800/60 bg-slate-950/40 p-8 shadow-lg backdrop-blur-sm bg-texture-noise">
         <h2 className="text-balance text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl font-serif border-brush inline-block pb-2 mb-4">
-          Trang này kết nối với phần còn lại của hub
+          Nguồn tin và bản dịch
         </h2>
         <div className="space-y-4 text-slate-300 font-sans leading-relaxed">
           <p>
@@ -257,7 +245,7 @@ export default function NewsPage() {
             Phần mô tả cho biết bài gốc dùng tiếng Anh và dẫn thẳng tới nguồn. Nội dung, phạm vi thay đổi và điều kiện sự kiện phải được kiểm tra trên trang chính thức.
           </p>
           <p>
-            Các trang hướng dẫn liên quan chỉ được cập nhật sau khi thông tin có thể đối chiếu với nguồn chính thức; mốc hiện tại của trang tin là Version 2.4 [Across Autumn Waters] (Hutuo từ 13/11). Version 2.3 (15/10) và Version 2.2 (16/09) là lịch sử; Version 2.1 với patch notes 05/09 và tổng quan 03/09 cũng là lịch sử.
+            Khi xem một sự kiện cũ, hãy đối chiếu thời hạn trong thông báo gốc với lịch trong trò chơi.
           </p>
         </div>
       </section>

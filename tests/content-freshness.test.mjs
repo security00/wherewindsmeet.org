@@ -90,39 +90,28 @@ test("the freshness updater can advance a page that is still labelled Version 1.
   assert.equal(updated.gameVersion, "Version 2.1 / August 27");
 });
 
-test("core update surfaces record the latest official Version 2.1 review", () => {
+test("Jiangnan surfaces cite 2.5.2 while code verification and boss reviews retain their own dates", () => {
   const registry = JSON.parse(
     readFileSync(new URL("../lib/contentFreshness.json", import.meta.url), "utf8"),
   );
   const byPath = new Map(registry.map((entry) => [entry.basePath, entry]));
   const officialUpdateUrl = "https://www.wherewindsmeetgame.com/news/official/CloudedRevelationPatchNotes.html";
 
-  const version24Paths = new Set(["/", "/news", "/guides/patch-notes", "/guides/codes"]);
-  for (const path of ["/", "/news", "/guides/patch-notes", "/guides/codes", "/guides/bosses"]) {
+  for (const path of ["/", "/news", "/guides/patch-notes", "/guides/jiangnan-hangzhou", "/tools/interactive-map"]) {
     const entry = byPath.get(path);
-    assert.ok(entry, `missing freshness entry for ${path}`);
-    if (version24Paths.has(path)) {
-      const expectedChecked = path === "/guides/codes" ? "2026-12-29" : "2026-11-26";
-      assert.equal(entry.lastChecked, expectedChecked, `${path} review date`);
-      assert.match(entry.gameVersion, /Version 2\.4/, `${path} game version`);
-      if (path === "/" ) {
-        assert.equal(entry.gameVersion, "Version 2.4 / Across Autumn Waters (Hutuo, November 13)");
-      }
-      if (path === "/news" || path === "/guides/patch-notes") {
-        assert.equal(entry.gameVersion, "Version 2.4 / Across Autumn Waters (November 26 overview)");
-        assert.ok(
-          entry.sourceUrls.includes("https://www.wherewindsmeetgame.com/news/official/1126update.html"),
-          `${path} should cite the November 26 overview`,
-        );
-      }
-    } else {
-      assert.equal(entry.lastChecked, "2026-09-13", `${path} review date`);
-      assert.match(entry.gameVersion, /Version 2\.1/, `${path} game version`);
-    }
-    if (path !== "/guides/codes") {
-      assert.ok(entry.sourceUrls.includes(officialUpdateUrl), `${path} should cite the current official update`);
+    assert.equal(entry.lastChecked, "2026-12-30", path);
+    assert.match(entry.gameVersion, /Version 2\.5\.2/, path);
+    assert.ok(entry.sourceUrls.includes("https://www.wherewindsmeetgame.com/news/official/Jiangnan1225.html"), path);
+    if (path === "/news" || path === "/guides/patch-notes") {
+      assert.ok(entry.sourceUrls.includes("https://www.wherewindsmeetgame.com/news/official/1126update.html"));
+      assert.ok(entry.sourceUrls.includes(officialUpdateUrl));
     }
   }
+  assert.equal(byPath.get("/guides/codes").lastChecked, "2026-12-29");
+  assert.match(byPath.get("/guides/codes").gameVersion, /Version 2\.4/);
+  assert.equal(byPath.get("/guides/bosses").lastChecked, "2026-09-13");
+  assert.match(byPath.get("/guides/bosses").gameVersion, /Version 2\.1/);
+  assert.ok(byPath.get("/guides/bosses").sourceUrls.includes(officialUpdateUrl));
 });
 
 test("the freshness CLI accepts the positive locale manifest as its language contract", () => {
@@ -202,7 +191,7 @@ test("German and Vietnamese current-state hubs use the shared Version 2.1 baseli
     const source = read(path);
     assert.doesNotMatch(source, staleCurrentCopy, `${path} should not label Version 1.7/1.8 as current`);
     if (path === "app/(de)/de/page.tsx" || path === "app/(vn)/vn/page.tsx") {
-      assert.match(source, /Version 2\.4/, `${path} should expose the Version 2.4 homepage`);
+      assert.match(source, /Version 2\.5\.2/, `${path} should expose the Version 2.5.2 homepage`);
       assert.doesNotMatch(source, /Version 2\.1/, `${path} homepage title is no longer Version 2.1`);
     } else {
       assert.match(source, /Version 2\.1/, `${path} should expose the reviewed Version 2.1 baseline`);

@@ -15,14 +15,13 @@ const sixFastUrl = "https://yysls-map.6fast.com/yysls/maps/qinghe?lang=en";
 const map17173Url = "https://map.17173.com/yysls/maps/qinchuan";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Interactive Map: Qingzhou, Penglai & Bosses",
+  title: "Where Winds Meet Interactive Map | Jiangnan, Qingzhou & Penglai",
   description:
-    "Where Winds Meet interactive map for Qingzhou and Penglai (opened October 29 with Mount Tai Blizzard). Prefer the official layer; third-party pins can lag—verify in-game. Hutuo opened with Version 2.4 on November 13; this page has not checked the official map for a Hutuo layer.",
+    "Find West Lake on the official Jiangnan map, filter for chests and hidden paths, and compare Qingzhou and Penglai routes for bosses and collectibles.",
   alternates: buildHreflangAlternates("/tools/interactive-map"),
   openGraph: {
-    title: "Where Winds Meet Interactive Map: Qingzhou, Penglai & Bosses",
-    description:
-      "Where Winds Meet interactive map. Official Qingzhou and Penglai layers first. Third-party pins can lag the October 29 batch.",
+    title: "Where Winds Meet Interactive Map | Jiangnan, Qingzhou & Penglai",
+    description: "Find West Lake on the official Jiangnan map, filter for chests and hidden paths, and compare Qingzhou and Penglai routes for bosses and collectibles.",
     url: pageUrl,
     siteName: "Where Winds Meet Hub",
     type: "website",
@@ -30,8 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Where Winds Meet Interactive Map: Qingzhou, Penglai & Bosses",
-    description: "Where Winds Meet interactive map for Qingzhou and Penglai. This hub does not claim pin totals.",
+    title: "Where Winds Meet Interactive Map | Jiangnan, Qingzhou & Penglai",
+    description: "Find West Lake on the official Jiangnan map, filter for chests and hidden paths, and compare Qingzhou and Penglai routes for bosses and collectibles.",
   },
 };
 
@@ -106,9 +105,8 @@ const faqs = [
       "The embedded content is controlled by the map provider. This page does not inject ads, but it also cannot remove ads inside a third-party map.",
   },
   {
-    question: "Is there a Where Winds Meet map page separate from the interactive map?",
-    answer:
-      "No need. Searches for 'Where Winds Meet map' should land here. We intentionally do not maintain a separate thin /map article that would compete with this tool page.",
+    question: "Why does the official map link open a different region?",
+    answer: "The URL stays the same when you switch regions. Open the region selector and choose Jiangnan for West Lake, or select Hutuo for that region.",
   },
   {
     question: "Does the Where Winds Meet interactive map show every chest and NPC?",
@@ -128,7 +126,7 @@ const faqs = [
   {
     question: "Does the interactive map include Qingzhou yet?",
     answer:
-      "Yes on the official map tool: a Qingzhou region layer is live after Version 2.3 with Eastern Peak pin categories. Third-party embeds on this page can lag; if Qingzhou pins are missing, open the official map in a new tab and verify in-game. Version 2.4 added the Hutuo region on November 13. A Hutuo layer on the official map has not been checked here yet.",
+      "Yes on the official map tool: a Qingzhou region layer is live after Version 2.3 with Eastern Peak pin categories. Third-party embeds on this page can lag; if Qingzhou pins are missing, open the official map in a new tab and verify in-game. Version 2.4 added the Hutuo region on November 13. The official region selector lists Hutuo separately.",
   },
   {
     question: "Where do I unlock Qingzhou before map pins matter?",
@@ -182,21 +180,29 @@ export default function InteractiveMapPage() {
       <header className="rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 shadow-2xl shadow-slate-950/40 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Tools</p>
         <h1 className="mt-2 text-balance text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-          Where Winds Meet Interactive Map
+          Where Winds Meet interactive map
         </h1>
-        <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-slate-300">
-          <p>
-            <strong>Short answer:</strong> Where is the Where Winds Meet interactive map for Qingzhou, Penglai, bosses, and collectibles? The fastest landing is this page&apos;s interactive tools—not a separate thin article. Start with the <strong>official interactive map</strong> for the safest pins, use <strong>MapGenie</strong> for an English-first checklist of bosses, NPCs, chests, and teleport points, and keep a <strong>CN map</strong> alternative when you need a second source for dense routes. Coverage changes with patches; always verify important pins in-game before spending materials or time gates.
-          </p>
-        </div>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-300">
+          Open the official map for Jiangnan, or jump to <a href="#qingzhou" className="text-emerald-300 underline">Qingzhou and Penglai</a>. Use MapGenie and 6Fast below to compare routes for bosses, NPCs and collectibles.
+        </p>
       </header>
 
+      <section id="jiangnan" className="scroll-mt-6 space-y-4 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-5 sm:p-7">
+        <h2 className="text-2xl font-bold text-slate-50">How to find West Lake on the Jiangnan map</h2>
+        <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+          <a href={officialMapUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-emerald-300/60 px-4 py-2 text-emerald-100">Open official map ↗</a>
+          <Link href="/guides/jiangnan-hangzhou#unlock" className="text-emerald-300 underline underline-offset-4">How to unlock Jiangnan</Link>
+        </div>
+        <ol className="max-w-4xl list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-200">
+          <li>Open the official map in a new tab. If you land in Kaifeng Imperial Palace or another area, open the region selector and choose <strong>Jiangnan</strong>. The URL stays the same. Hutuo has its own entry.</li>
+          <li>Look for <strong>West Lake</strong>, <strong>Chen Manor</strong> or <strong>Spring Breeze Lane</strong> to orient yourself.</li>
+          <li>Start with <strong>Boundary Stone</strong> for travel points, then try <strong>Treasure Chest</strong>, <strong>Oddity</strong> or <strong>Hidden Path</strong> one at a time.</li>
+        </ol>
+        <p className="text-xs leading-5 text-slate-400">English map checked on December 30, 2026 (UTC+8). Third-party maps may differ. Check access in your game.</p>
+      </section>
+
       <section id="map-vs-interactive" className="rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-6 shadow-lg shadow-emerald-950/30 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">Map vs interactive map</p>
-        <h2 className="mt-2 text-2xl font-bold text-slate-50">Map vs interactive map — same intent</h2>
-        <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-300">
-          Players searching <strong>where winds meet map</strong>, <strong>where winds meet interactive map</strong>, or <strong>where winds meet cn map</strong> usually want the same thing: a pin layer for exploration. This hub keeps that intent on <strong>one URL</strong> (<code>/tools/interactive-map</code>) so you do not bounce between thin duplicates.
-        </p>
+        <h2 className="text-2xl font-bold text-slate-50">Which map should I use?</h2>
         <ul className="mt-3 max-w-4xl space-y-2 text-sm leading-6 text-slate-300 list-disc pl-5">
           <li><strong>Official map</strong> — first check for publisher pins</li>
           <li><strong>MapGenie</strong> — English labels, checklists, community-style planning</li>
@@ -231,7 +237,7 @@ export default function InteractiveMapPage() {
             <li>For unlock story and the October 29 experiences, read <Link href="/guides/qingzhou" className="text-emerald-300 hover:text-emerald-200">/guides/qingzhou</Link> and <Link href="/guides/penglai" className="text-emerald-300 hover:text-emerald-200">/guides/penglai</Link> instead of duplicating those guides here.</li>
           </ol>
           <p className="mt-3 text-sm leading-6 text-slate-300">
-            Current version: 2.4 Across Autumn Waters (Hutuo opened November 13). The layer list below was last counted on 2026-10-22, before Hutuo.
+            The Qingzhou filter list below was recorded before Hutuo opened on November 13 with Version 2.4.
           </p>
           <p className="mt-3 text-sm leading-6 text-slate-300">
             <strong>Official map confirmation (2026-10-22, still the last counted filter list):</strong> the publisher map tool exposes a Qingzhou region with Boundary Stone, Encounter, Meow Meow, Cat Play, Universal Harmony, Treasure Chest, Oddity, Injustice Quest, Camp, and Antiques filters. <strong>Last checked 2026-10-29:</strong> this hub still does not claim a live marker total for Qingzhou or Penglai.
@@ -332,9 +338,7 @@ export default function InteractiveMapPage() {
           </table>
         </div>
         <p className="mt-4 text-xs leading-5 text-amber-100/80">
-          Looking for the new CN Jiangnan region? Hangzhou is live in China but not announced for Global. Read the{" "}
-          <Link href="/guides/jiangnan-hangzhou" className="font-semibold text-amber-200 hover:text-amber-100">Jiangnan &amp; Hangzhou status guide</Link>{" "}
-          before treating a Qinchuan map link as Hangzhou coverage.
+          The 17173 link above opens Qinchuan. To find Hangzhou, use the <a href="#jiangnan" className="font-semibold text-amber-200 underline">Jiangnan region selector instructions</a>.
         </p>
         <div className="mt-4 flex flex-wrap gap-2 text-xs">
           <Link href="/guides/qingzhou" className="rounded-full border border-slate-700 px-3 py-1 text-emerald-200">Qingzhou unlock</Link>
@@ -377,7 +381,7 @@ export default function InteractiveMapPage() {
 
         <div className="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-5 text-xs leading-relaxed text-slate-300">
           <p>
-            These maps are embedded from official and third-party providers. If an embed fails to load because of
+            MapGenie and 6Fast provide the embedded maps. If an embed fails to load because of
             region rules, cookies, or provider downtime, open the map directly:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -522,7 +526,7 @@ export default function InteractiveMapPage() {
       <section className="rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 text-xs leading-relaxed text-slate-400 sm:p-8">
         <p className="font-semibold text-slate-300">Last checked: 2026-09-28</p>
         <p className="mt-2 font-semibold text-slate-300">Sources / map providers to re-verify on publish:</p>
-        <ul className="mt-2 space-y-1 list-disc pl-5">
+        <ul className="mt-2 space-y-1 list-disc pl-5 [overflow-wrap:anywhere]">
           <li>
             Official map: <a href={officialMapUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-300 hover:text-emerald-200">{officialMapUrl}</a>
           </li>
