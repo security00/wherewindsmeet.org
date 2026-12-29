@@ -1,3 +1,4 @@
+import { BellstrikePractice } from "@/components/guides/BellstrikeGuide";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
@@ -8,20 +9,20 @@ import { weaponTierMeta } from "@/lib/weaponTierData";
 const baseUrl = "https://wherewindsmeet.org";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Beste Builds – PvE & PvP Loadouts (DE)",
+  title: "Where Winds Meet Builds – Doppelspeere, PvE und PvP",
   description:
-    "Flexible Where Winds Meet Builds für PvE und PvP mit sinnvollen Stat-Plänen, Waffen-Paarungen und Rotationstipps – abgestimmt auf echte Spieler.",
+    "Übe zwei Kombos mit den Doppelspeeren, fülle Spear Momentum und entscheide, was du an deinem PvE- oder PvP-Build zuerst ändern solltest.",
   alternates: buildHreflangAlternates("/guides/builds", { canonicalLanguage: "de" }),
   openGraph: {
-    title: "Where Winds Meet Beste Builds – PvE & PvP Loadouts",
+    title: "Where Winds Meet Builds – Doppelspeere, PvE und PvP",
     description:
-      "Flexible Builds für PvE und PvP mit sinnvollen Stat-Plänen, Waffen-Kombos und Rotationstipps.",
+      "Übe zwei Kombos mit den Doppelspeeren, fülle Spear Momentum und entscheide, was du an deinem PvE- oder PvP-Build zuerst ändern solltest.",
     url: `${baseUrl}/de/guides/builds`,
   },
   twitter: {
-    title: "Where Winds Meet Beste Builds – PvE & PvP Loadouts",
+    title: "Where Winds Meet Builds – Doppelspeere, PvE und PvP",
     description:
-      "Builds mit Komfort, Konstanz und Stil statt reiner Tabellenwerte.",
+      "Übe zwei Kombos mit den Doppelspeeren, fülle Spear Momentum und entscheide, was du an deinem PvE- oder PvP-Build zuerst ändern solltest.",
   },
 };
 
@@ -50,19 +51,19 @@ const postPatchChecks = [
   {
     title: "Build behalten",
     detail:
-      "Behalte dein Setup, wenn Path Balance nur Komfort oder UI-Flow geaendert hat. Boss- und Arena-Matchups erneut testen, bevor du voll resettest.",
+      "Teste denselben Boss oder Arena-Gegner erneut. Hat sich nur die Bedienung geändert, behalte vorerst deine Ausrüstung.",
     href: "/de/guides/patch-notes#upcoming-nerfs",
   },
   {
     title: "Waffenpaar anpassen",
     detail:
-      "Tausche zuerst die Zweitwaffe, wenn der Haupt-Loop noch funktioniert, aber ein Counter-Matchup nach Maintenance schlechter wurde.",
-    href: "/guides/weapons/tier-list#weapon-meta-check",
+      "Funktioniert deine übliche Kombo noch, aber ein bestimmter Gegner macht dir Probleme? Teste zuerst eine andere Zweitwaffe.",
+    href: "/de/guides/weapons/tier-list#weapon-meta-check",
   },
   {
-    title: "Stat-Plan resetten",
+    title: "Werte neu verteilen",
     detail:
-      "Nutze guenstigeren Martial Art Reset und niedrigere Inner Way Conversion-Kosten, wenn dein Kern-Damage-Stat nicht mehr zur Waffenpaarung passt.",
+      "Prüfe, welche Werte zu deinem Waffenpaar passen und wie viel das Zurücksetzen im Spiel aktuell kostet. Arena-Check auf Englisch.",
     href: "/guides/pvp-tier-list#arena-rank-checklist",
   },
 ];
@@ -158,22 +159,16 @@ export default function BuildsDePage() {
       </section>
 
       <div className="mx-auto max-w-7xl space-y-16 px-6 sm:px-8">
-        {/* Intro Text */}
-        <section className="mx-auto max-w-3xl text-center">
-          <p className="text-base leading-relaxed text-slate-300 font-sans">
-            Diese Seite bündelt flexible Setups, die auch dann Spaß machen, wenn Patches das Meta verschieben. Statt dich in eine Route zu zwingen, erklärt jeder Guide die Kernprinzipien, damit du Details anpassen kannst, ohne den Charakter zu „zerbrechen“.
-          </p>
-          <div className="divider-ink" />
-        </section>
+        <BellstrikePractice language="de" />
 
         <section id="post-patch-build-check" className="space-y-5 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-6 shadow-lg shadow-emerald-950/30">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">
-                {weaponTierMeta.gameVersion} Build-Entscheidung · Evidenz geprüft {weaponTierMeta.updatedAt}
+                Älterer Waffenvergleich · {weaponTierMeta.gameVersion} · {weaponTierMeta.updatedAt}
               </p>
               <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-                Nach dem Patch: behalten, anpassen oder resetten?
+                Was solltest du nach einem Patch ändern?
               </h2>
             </div>
             <Link
@@ -184,8 +179,7 @@ export default function BuildsDePage() {
             </Link>
           </div>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Nutze diesen Check nach Path Balance, upcoming-nerf-Diskussionen oder Live Maintenance. Die meisten Spieler sollten nicht sofort neu bauen:
-            zuerst klaeren, ob der Patch die Waffe, den Stat-Plan oder nur Komfort betrifft.
+            Der ältere Waffenvergleich entstand vor Bellstrike - Bolt. Prüfe nach einem Patch, ob dein Angriff, deine Werte oder nur die Steuerung betroffen sind.
           </p>
           <div className="grid gap-4 md:grid-cols-3">
             {postPatchChecks.map((item) => (

@@ -1,3 +1,4 @@
+import { BellstrikeGuide } from "@/components/guides/BellstrikeGuide";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 export const metadata: Metadata = {
   title: "Danh sách vũ khí võ học Where Winds Meet & cách mở",
   description:
-    "Bảng so sánh 12 vũ khí võ học với hình ảnh, đường phái, kỹ năng đặc trưng và cách mở (Trộm chiêu hoặc gia nhập môn phái).",
+    "Cách mở Trialedge Spear và Peakwane Spear ở Khai Phong trong Where Winds Meet. So sánh kỹ năng và cách học các môn võ khác.",
   alternates: buildHreflangAlternates("/guides/martial-arts-weapons", { canonicalLanguage: "vi" }),
 };
 
@@ -35,10 +36,10 @@ export default function MartialArtsWeaponsPage() {
             Tham chiếu võ học
           </p>
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            Toàn bộ vũ khí võ học: ảnh, kỹ năng, đường mở.
+            Vũ khí võ học và cách mở khóa
           </h1>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Mỗi võ học gắn với một vũ khí. Bảng dưới bám bố cục wiki: icon, tag phái, kỹ năng chính và cách mở. Kết hợp với{" "}
+            Xem cách lấy song thương ở Khai Phong hoặc đối chiếu kỹ năng và cách học trong bảng bên dưới. Đọc thêm{" "}
             <Link
               href="/vn/guides/skill-theft"
               className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
@@ -60,13 +61,20 @@ export default function MartialArtsWeaponsPage() {
         </div>
       </section>
 
+      <section
+        id="dual-spears-announced"
+        className="scroll-mt-24 space-y-4 rounded-3xl border border-amber-400/30 bg-slate-950/80 p-5 text-sm leading-6 text-slate-200 sm:p-7"
+      >
+        <BellstrikeGuide language="vi" />
+      </section>
+
       <section className="space-y-4 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
             Các đường phái (paths) tổng quan.
           </h2>
           <p className="text-xs text-slate-400">
-            6 phái · 12 vũ khí · thiên hướng công/thủ/hỗ trợ
+            Các võ học khác trong bảng · tấn công, phòng thủ và hỗ trợ
           </p>
         </div>
 

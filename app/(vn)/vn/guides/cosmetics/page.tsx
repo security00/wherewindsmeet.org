@@ -1,3 +1,4 @@
+import { WardrobeGuide } from "@/components/guides/RewardPlanner";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import Link from "next/link";
@@ -9,9 +10,8 @@ import otherAppearances from "@/app/(en)/guides/cosmetics/other-appearances.vi.j
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
-  title: "Ngoại hình (Cosmetics) & diện mạo Where Winds Meet",
-  description:
-    "Hướng dẫn ngoại hình (cosmetics/appearance) Where Winds Meet: set diện mạo, kiểu tóc, cách sở hữu, độ hiếm và gợi ý phối đồ theo chủ đề giang hồ/Mặc gia.",
+  title: "Ngoại hình Where Winds Meet – Cách nhận và hạn sự kiện",
+  description: "So sánh Steps of Spring, Dragon’s Vigil và các ngoại hình khác. Lọc theo cách nhận, lưu món yêu thích và xem hạn trước khi đổi.",
   alternates: buildHreflangAlternates("/guides/cosmetics", { canonicalLanguage: "vi" }),
 };
 
@@ -35,13 +35,15 @@ export default function CosmeticsPage() {
             Ngoại hình & diện mạo
           </p>
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            Tùy biến diện mạo nhân vật.
+            Ngoại hình Where Winds Meet – Cách nhận và hạn sự kiện
           </h1>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Khám phá các set ngoại hình lấy cảm hứng từ giang hồ và truyền thuyết Mặc gia. Mỗi món cosmetics/appearance đều có chủ đề thẩm mỹ riêng; phối trang phục (outfit), kiểu tóc và hiệu ứng để thể hiện phong cách của bạn.
+            So sánh Steps of Spring, Dragon’s Vigil và các ngoại hình khác. Lọc theo cách nhận, lưu món yêu thích và xem hạn trước khi đổi.
           </p>
         </div>
       </section>
+
+      <WardrobeGuide language="vi" />
 
       <section className="rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

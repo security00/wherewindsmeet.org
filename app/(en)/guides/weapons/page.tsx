@@ -1,3 +1,4 @@
+import { WeaponPathUpdates } from "@/components/guides/WeaponPathUpdates";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import LiteMp4Embed from "@/components/LiteMp4Embed";
@@ -5,28 +6,12 @@ import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import Link from "next/link";
 import { weapons } from "@/lib/weapons";
 import { buildHreflangAlternates } from "@/lib/hreflang";
-import { currentWeaponRoster, weaponTierMeta } from "@/lib/weaponTierData";
 
 const baseUrl = "https://wherewindsmeet.org";
-const weaponIntentAnswers = [
-  {
-    title: "All weapons",
-    body: "Current roster: Dual Blades, Sword, Spear, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets. Drunken Fist / Skystrike Gauntlets are on the dedicated September 3 unlock page. Version 2.3: Waist Drum joins via path Silkbind – Wings—unlock steps live on the martial arts weapons table; this hub will not invent a tier placement until matched tests exist.",
-  },
-  {
-    title: "Evidence-based tier review",
-    body: "The linked tier review separates official roster facts from PvE and PvP placements that still need matched-build testing.",
-  },
-  {
-    title: "Choose by role first",
-    body: "Pick the combat rhythm you want—mobility, reach, durability, range, support, or reactive play—then test it in your main mode before investing heavily.",
-  },
-];
-
 const weaponFaqs = [
   {
-    q: "How many weapons are in Where Winds Meet?",
-    a: `This ${weaponTierMeta.gameVersion} guide tracks eight current weapon families: Dual Blades, Sword, Spear, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets. Use the Drunken Fist page for Skystrike Gauntlets and Riven Twinblades.`,
+    q: "Is the gallery a complete weapon list?",
+    a: "The gallery covers seven classic weapons and Gauntlets. For the Waist Drum, follow the Silkbind – Wings guide. Dual Spears are a path with two distinct spear styles.",
   },
   {
     q: "What is the best weapon for new players?",
@@ -41,18 +26,18 @@ const weaponFaqs = [
 export const metadata: Metadata = {
   title: "Where Winds Meet Weapons: Roles, Roster & Guides",
   description:
-    "Where Winds Meet weapons on this hub: Spear, Sword, Dual Blades, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets, with roles and guide links. Version 2.3’s Waist Drum path is noted here without an invented tier rank. For a versioned comparison, use the weapons tier list.",
+    "Choose a weapon by role, find both Dual Spears in Kaifeng and see the two Panlong Staff forms planned for January 14, 2027.",
   alternates: buildHreflangAlternates("/guides/weapons"),
   openGraph: {
     title: "Where Winds Meet Weapons: Roles, Roster & Guides",
     description:
-      "Where Winds Meet weapons on this hub: Spear, Sword, Dual Blades, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets, with roles and guide links. Version 2.3’s Waist Drum path is noted here without an invented tier rank. For a versioned comparison, use the weapons tier list.",
+      "Choose a weapon by role, find both Dual Spears in Kaifeng and see the two Panlong Staff forms planned for January 14, 2027.",
     url: `${baseUrl}/guides/weapons`,
   },
   twitter: {
     title: "Where Winds Meet Weapons: Roles, Roster & Guides",
     description:
-      "Where Winds Meet weapons on this hub: Spear, Sword, Dual Blades, Mo Blade, Fan, Umbrella, Rope Dart, and Gauntlets, with roles and guide links. Version 2.3’s Waist Drum path is noted here without an invented tier rank. For a versioned comparison, use the weapons tier list.",
+      "Choose a weapon by role, find both Dual Spears in Kaifeng and see the two Panlong Staff forms planned for January 14, 2027.",
   },
 };
 
@@ -66,7 +51,7 @@ export default function WeaponsPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/guides/weapons`,
-      dateModified: weaponTierMeta.updatedAt,
+      dateModified: "2026-12-30",
     },
     {
       "@context": "https://schema.org",
@@ -129,76 +114,24 @@ export default function WeaponsPage() {
             Where Winds Meet Weapons
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-            What weapons are in Where Winds Meet? Start here for the published weapon families and their roles; open the weapons tier list when you want the versioned comparison.
+            Choose by role in the gallery below. For Dual Spears, follow the two Kaifeng unlocks. If you are waiting for Panlong Staff, check its planned date and how the two forms differ.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Evidence checked {weaponTierMeta.updatedAt} for {weaponTierMeta.gameVersion}: this guide tracks all{" "}
-            {currentWeaponRoster.length} current weapon families—Spear, Sword, Dual Blades, Mo Blade, Fan, Umbrella,
-            Rope Dart, and the officially confirmed Gauntlets. Compare role, guide coverage, build fit, and how each
-            weapon actually feels to play.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            If you need a current comparison, open the dedicated{" "}
-            <Link
-              href="/guides/weapons/tier-list"
-              className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
-            >
-              Where Winds Meet weapons tier list
-            </Link>{" "}
-            for the versioned evidence matrix, then jump back here for full context and roles. Unsupported S/A/B
-            placements are withheld until matched PvE and PvP tests are recorded.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Use this overview alongside the{" "}
-            <Link
-              href="/guides/tier-list"
-              className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
-            >
-              Where Winds Meet tier list
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/guides/builds"
-              className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
-            >
-              recommended builds
-            </Link>{" "}
-            to decide which weapon fits your pace and mode instead of following an undated meta image.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            If you searched for <span className="font-semibold">where winds meet weapons</span>,{" "}
-            <span className="font-semibold">where winds meet all weapons</span>, or{" "}
-            <span className="font-semibold">where winds meet best weapons</span>, start here first: the cards below explain what each published guide covers, and the linked review states what is confirmed versus what still needs testing.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            If you want the unlock steps and skill names for every martial art
-            weapon, open the new{" "}
-            <Link
-              href="/guides/martial-arts-weapons"
-              className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
-            >
-              martial arts weapons table
-            </Link>{" "}
-            which mirrors the illustrated wiki layout.
-          </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+            <Link href="/guides/martial-arts-weapons" className="text-emerald-300 underline underline-offset-4">Martial arts and unlocks</Link>
+            <Link href="/guides/builds" className="text-emerald-300 underline underline-offset-4">Builds and combos</Link>
+            <Link href="/guides/weapons/tier-list" className="text-emerald-300 underline underline-offset-4">Weapon tier review (v2.1)</Link>
+          </div>
         </div>
       </section>
 
-      <section className="grid gap-4 rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-6 shadow-lg shadow-emerald-950/30 md:grid-cols-3">
-        {weaponIntentAnswers.map((item) => (
-          <div key={item.title} className="rounded-2xl border border-emerald-400/30 bg-slate-950/70 p-4">
-            <h2 className="text-sm font-semibold text-emerald-100">{item.title}</h2>
-            <p className="mt-2 text-xs leading-relaxed text-slate-300">{item.body}</p>
-          </div>
-        ))}
-      </section>
+      <WeaponPathUpdates language="en" />
 
       <section className="space-y-6 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-          Weapon gallery and quick roles.
+          Weapon gallery and roles
         </h2>
         <p className="text-sm leading-relaxed text-slate-300">
-          Stills are the official weapon art stored with this hub. Each published weapon detail page links its own publisher showcase clip. Evidence date on the roster above stays {weaponTierMeta.updatedAt}. The Sword clip below was placed on this page on 2026-12-17.
+          The gallery uses official weapon art. Play the Sword clip to see its movement before choosing a weapon. The clip was added on 2026-12-17.
         </p>
         {swordShowcase ? (
           <div className="max-w-3xl space-y-2">
@@ -258,7 +191,7 @@ export default function WeaponsPage() {
                     View weapon details
                   </Link>
                   <Link
-                    href="/guides/tier-list"
+                    href="/guides/weapons/tier-list"
                     className="rounded-full bg-slate-900/80 px-3 py-1 text-slate-200 ring-1 ring-slate-700/70 hover:ring-emerald-400/60"
                   >
                     Check evidence status
@@ -280,8 +213,8 @@ export default function WeaponsPage() {
               </div>
               <p className="text-xs leading-5 text-slate-300">
                 Version 2.0 introduced Gauntlets for fast close-range combos and explosive burst, alongside the
-                Bamboocut Kite Martial Art and an official Rope Dart pairing. A dedicated guide and reliable local
-                screenshot set are still planned, so this card does not link to a nonexistent detail route.
+                Bamboocut Kite Martial Art and a Rope Dart pairing.{" "}
+                <Link href="/guides/gauntlets" className="text-emerald-300 underline">How to buy Gauntlets at Mohist Hill</Link>
               </p>
               <a
                 href="https://www.wherewindsmeetgame.com/news/official/719devletter.html"
@@ -294,6 +227,15 @@ export default function WeaponsPage() {
             </div>
           </article>
         </div>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-slate-50">Weapon questions</h2>
+        {weaponFaqs.map(({ q, a }) => (
+          <details key={q} className="rounded-2xl border border-slate-700 bg-slate-950/80 p-4">
+            <summary className="cursor-pointer text-emerald-200">{q}</summary>
+            <p className="mt-2 text-sm leading-6 text-slate-200">{a}</p>
+          </details>
+        ))}
       </section>
     </article>
   );

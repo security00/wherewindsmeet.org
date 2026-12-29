@@ -41,15 +41,18 @@ export type NpcMapUiText = {
   hideMap: string;
   mapDisclosure: string;
   selectPrompt: string;
-  resultLimitSuffix: string;
+  areaLabel: string;
+  more: string;
+  reset: string;
+  noMatch: string;
 };
 
 const DEFAULT_UI_TEXT: NpcMapUiText = {
   regionLabel: "Region",
   allOption: "All",
-  searchLabel: "Search NPC names",
+  searchLabel: "NPC name or place",
   searchPlaceholder: "Search NPC…",
-  showingPrefix: "Showing",
+  showingPrefix: "Matches",
   showingSuffix: "records",
   mapAlt: "Dated Where Winds Meet Old Friends map reference",
   closeAriaLabel: "Clear selected NPC",
@@ -62,8 +65,14 @@ const DEFAULT_UI_TEXT: NpcMapUiText = {
   hideMap: "Hide map reference",
   mapDisclosure: "The composite map is a dated visual reference. NPC records are not plotted because the imported coordinates have not been calibrated to this image.",
   selectPrompt: "Choose a result to load one portrait.",
-  resultLimitSuffix: "The first 24 matches are shown; narrow the search to find another NPC.",
+  areaLabel: "Area",
+  more: "Show more NPCs",
+  reset: "Clear filters",
+  noMatch: "No matching Old Friends in this snapshot. Try part of a name or clear the filters.",
 };
+
+const PAGE_SIZE = 24;
+const searchKey = (value: string) => value.trim().toLowerCase().replace(/['’]/g, "");
 
 export default function NpcMapClient({
   pins,
@@ -73,25 +82,42 @@ export default function NpcMapClient({
 }: Props) {
   const resolvedUiText = useMemo(() => ({ ...DEFAULT_UI_TEXT, ...uiText }), [uiText]);
   const [search, setSearch] = useState("");
-  const [region, setRegion] = useState<string | "all">("all");
+  const [region, setRegion] = useState("all");
+  const [area, setArea] = useState("all");
+  const [limit, setLimit] = useState(PAGE_SIZE);
   const [selected, setSelected] = useState<MapPin | null>(null);
   const [showMap, setShowMap] = useState(false);
   const controlId = useId();
   const regionId = `${controlId}-region`;
+  const areaId = controlId + "-area";
   const searchId = `${controlId}-search`;
 
-  const { filteredPins, regions } = useMemo(() => {
-    const uniqueRegions = Array.from(new Set(pins.map((pin) => pin.region).filter(Boolean))) as string[];
-    const term = search.trim().toLocaleLowerCase();
-    const filtered = pins.filter((pin) => {
-      const matchesRegion = region === "all" || pin.region === region;
-      const haystack = `${pin.name} ${pin.region ?? ""} ${pin.area ?? ""}`.toLocaleLowerCase();
-      return matchesRegion && (!term || haystack.includes(term));
-    });
-    return { filteredPins: filtered, regions: uniqueRegions.sort() };
-  }, [pins, region, search]);
+  const regions = useMemo(() => [...new Set(pins.map((pin) => pin.region).filter(Boolean))].sort(), [pins]);
+  const regionPins = useMemo(() => region === "all" ? pins : pins.filter((pin) => pin.region === region), [pins, region]);
+  const areas = useMemo(() => [...new Set(regionPins.map((pin) => pin.area).filter(Boolean))].sort(), [regionPins]);
+  const filteredPins = useMemo(() => {
+    const term = searchKey(search);
+    return regionPins.filter((pin) =>
+      (area === "all" || pin.area === area) &&
+      (!term || searchKey([pin.name, pin.region, pin.area].join(" ")).includes(term)),
+    );
+  }, [regionPins, area, search]);
 
-  const visiblePins = filteredPins.slice(0, 24);
+  const visiblePins = filteredPins.slice(0, limit);
+
+  function resetResults() {
+    setSelected(null);
+    setLimit(PAGE_SIZE);
+  }
+
+  function showAllPlaces(name = "") {
+    setRegion("all");
+    setArea("all");
+    setSearch(name);
+    resetResults();
+    if (name) setSelected(pins.find((pin) => pin.name === name) ?? null);
+  }
+
   const resolvedMapSrc = useMemo(() => {
     const cdnBase = getCdnBaseUrl();
     const normalizedPath = mapSrc.startsWith("/") ? mapSrc : `/${mapSrc}`;
@@ -99,9 +125,9 @@ export default function NpcMapClient({
   }, [mapSrc]);
 
   return (
-    <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+    <div id="npc-finder" className="scroll-mt-24 space-y-4">
+      <div className="grid gap-3 md:grid-cols-3">
+        <div className="min-w-0 space-y-1.5">
           <label htmlFor={regionId} className="block text-xs font-semibold text-slate-300">
             {resolvedUiText.regionLabel}
           </label>
@@ -111,7 +137,8 @@ export default function NpcMapClient({
             value={region}
             onChange={(event) => {
               setRegion(event.target.value);
-              setSelected(null);
+              setArea("all");
+              resetResults();
             }}
           >
             <option value="all">{resolvedUiText.allOption}</option>
@@ -120,7 +147,26 @@ export default function NpcMapClient({
             ))}
           </select>
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
+          <label htmlFor={areaId} className="block text-xs font-semibold text-slate-300">
+            {resolvedUiText.areaLabel}
+          </label>
+          <select
+            id={areaId}
+            className="min-h-11 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/40"
+            value={area}
+            onChange={(event) => {
+              setArea(event.target.value);
+              resetResults();
+            }}
+          >
+            <option value="all">{resolvedUiText.allOption}</option>
+            {areas.map((item) => (
+              <option key={item} value={item}>{item}</option>
+            ))}
+          </select>
+        </div>
+        <div className="min-w-0 space-y-1.5">
           <label htmlFor={searchId} className="block text-xs font-semibold text-slate-300">
             {resolvedUiText.searchLabel}
           </label>
@@ -131,18 +177,28 @@ export default function NpcMapClient({
             value={search}
             onChange={(event) => {
               setSearch(event.target.value);
-              setSelected(null);
+              resetResults();
             }}
             className="min-h-11 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/40"
           />
         </div>
       </div>
 
-      <p aria-live="polite" className="text-xs text-slate-400">
-        {resolvedUiText.showingPrefix} {filteredPins.length} / {pins.length} {resolvedUiText.showingSuffix}. {resolvedUiText.selectPrompt}
+      <div className="flex flex-wrap gap-2 text-sm">
+        {["Zhou Yihang", "Feng Rusong"].map((name) => (
+          <button key={name} type="button" onClick={() => showAllPlaces(name)} className="min-h-11 rounded-full border border-teal-400/40 px-3 text-teal-200 hover:bg-teal-400/10">
+            {name}
+          </button>
+        ))}
+        <button type="button" onClick={() => showAllPlaces()} className="min-h-11 px-2 text-slate-200 underline underline-offset-4">{resolvedUiText.reset}</button>
+      </div>
+      <p aria-live="polite" className="text-sm text-slate-300">
+        {filteredPins.length ? (
+          <>{resolvedUiText.showingPrefix} {filteredPins.length} / {pins.length} {resolvedUiText.showingSuffix}. {resolvedUiText.selectPrompt}</>
+        ) : resolvedUiText.noMatch}
       </p>
 
-      <div className="grid max-h-72 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+      <div key={JSON.stringify([region, area, search])} className="grid max-h-72 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
         {visiblePins.map((pin) => (
           <button
             key={pin.name}
@@ -155,10 +211,12 @@ export default function NpcMapClient({
             <span className="mt-1 block text-xs text-slate-400">{pin.region || resolvedUiText.unknownValue}{pin.area ? ` · ${pin.area}` : ""}</span>
           </button>
         ))}
+        {filteredPins.length > visiblePins.length && (
+          <button type="button" onClick={() => setLimit(limit + PAGE_SIZE)} className="col-span-full min-h-11 rounded-xl border border-teal-400/40 px-3 text-sm text-teal-200 hover:bg-teal-400/10">
+            {resolvedUiText.more} ({visiblePins.length} / {filteredPins.length})
+          </button>
+        )}
       </div>
-      {filteredPins.length > visiblePins.length ? (
-        <p className="text-xs text-slate-500">{resolvedUiText.resultLimitSuffix}</p>
-      ) : null}
 
       <div aria-live="polite">
         {selected ? (

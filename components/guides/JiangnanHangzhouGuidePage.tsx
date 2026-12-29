@@ -1,3 +1,4 @@
+import { CampaignHints } from "./CampaignHints";
 import { HangzhouExplorer } from "@/components/HangzhouExplorer";
 import Link from "next/link";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
@@ -362,6 +363,7 @@ export function JiangnanHangzhouGuidePage({ locale }: { locale: Locale }) {
       <section id="blood-and-silk" className="scroll-mt-24 rounded-3xl border border-slate-800 bg-slate-950/75 p-6 sm:p-8">
         <h2 className="text-3xl font-bold text-slate-50">{t.campaignTitle}</h2>
         <p className="mt-4 max-w-4xl leading-7 text-slate-300">{t.campaignBody}</p>
+        <CampaignHints language={locale} />
         <a href={jiangnanSources.campaign} target="_blank" rel="noreferrer" className="mt-5 inline-flex rounded-full border border-sky-400/60 px-4 py-2 text-sm font-semibold text-sky-100">{t.globalNewsLink} · 2026-12-29 (EN)</a>
       </section>
 

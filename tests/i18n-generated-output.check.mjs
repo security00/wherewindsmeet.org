@@ -189,9 +189,12 @@ test("Jiangnan guides serve their own diagram, global sources and localized navi
       assert.doesNotMatch(content, /<meta[^>]+noindex/i);
       const entry = sitemap.split("<loc>" + url + "</loc>")[1]?.split("</url>")[0];
       const stamp = entry?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
-      const revised = path === guide || path.endsWith("/tools/interactive-map");
+      const mapPage = path.endsWith("/tools/interactive-map");
       const home = prefix ? "18:10:46" : "18:03:45";
-      const expected = revised ? "19:25:29" : path === (prefix || "/") ? home : "17:59:41";
+      const expected = mapPage ? "19:25:29"
+        : path === guide ? "20:02:18"
+        : path.endsWith("/guides/patch-notes") ? "20:01:39"
+        : path === (prefix || "/") ? home : "17:59:41";
       assert.equal(stamp, "2026-12-29T" + expected + ".000Z", path);
       assert.ok(Date.parse(stamp) <= Date.now(), path);
     }

@@ -5,20 +5,20 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 const baseUrl = "https://wherewindsmeet.org";
 
 export const metadata: Metadata = {
-  title: "Is Where Winds Meet Cross-Platform? Yes: Crossplay on PC, PS5, Xbox & Mobile",
+  title: "Where Winds Meet Crossplay, Account Linking & PC Storage",
   description:
-    "Yes, Where Winds Meet is cross-platform: Steam lists full cross-play and cross-progression across Xbox, PS5, PC, and mobile. Platform list, account binding, and setup checks.",
+    "Check crossplay across PS5, Xbox, PC and mobile. Keep your character when switching devices, avoid a second save and compare Steam storage with the PC launcher.",
   alternates: buildHreflangAlternates("/guides/platforms"),
   openGraph: {
-    title: "Is Where Winds Meet Cross-Platform? Yes: Crossplay on PC, PS5, Xbox & Mobile",
+    title: "Where Winds Meet Crossplay, Account Linking & PC Storage",
     description:
-      "Official platform status and practical setup advice for Where Winds Meet on Steam, PS5, Xbox, PC, iOS, Android, and mobile with cross-play details.",
+      "Check crossplay across PS5, Xbox, PC and mobile. Keep your character when switching devices, avoid a second save and compare Steam storage with the PC launcher.",
     url: `${baseUrl}/guides/platforms`,
   },
   twitter: {
-    title: "Is Where Winds Meet Cross-Platform? Yes: Crossplay on PC, PS5, Xbox & Mobile",
+    title: "Where Winds Meet Crossplay, Account Linking & PC Storage",
     description:
-      "Platform guide for Steam, PS5, Xbox, mobile, cross-play, and account linking.",
+      "Check crossplay across PS5, Xbox, PC and mobile. Keep your character when switching devices, avoid a second save and compare Steam storage with the PC launcher.",
   },
 };
 

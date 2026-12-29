@@ -54,8 +54,8 @@
       "vi",
       "de"
     ],
-    "lastChecked": "2026-06-09",
-    "gameVersion": "Version 1.7 / Xbox launch",
+    "lastChecked": "2026-12-30",
+    "gameVersion": "Global / account linking, server regions and installation",
     "priorityCluster": "main-keyword-recovery",
     "sourceUrls": [
       "https://www.wherewindsmeetgame.com/",
@@ -65,7 +65,12 @@
       "https://www.wherewindsmeetgame.com/news/official/607XBOX.html",
       "https://www.wherewindsmeetgame.com/news/official/607XBOX2.html",
       "https://play.google.com/store/apps/details?id=com.netease.yysls",
-      "https://ir.netease.com/node/15196/pdf"
+      "https://ir.netease.com/node/15196/pdf",
+      "https://www.wherewindsmeetgame.com/news/official/GlobalLaunch/CrossPlatform.html",
+      "https://www.wherewindsmeetgame.com/news/official/MobileFAQ.html",
+      "https://www.wherewindsmeetgame.com/news/official/FriendsFromAfarPatchNotes.html",
+      "https://www.wherewindsmeetgame.com/news/official/anniversaryletter.html",
+      "https://store.steampowered.com/app/3564740/Where_Winds_Meet/?l=english&cc=us"
     ]
   },
   {
@@ -118,6 +123,21 @@
       "https://www.youtube.com/watch?v=OwTmLRNcPoI",
       "https://www.wherewindsmeetgame.com/news/index.html",
       "https://map.17173.com/yysls/maps/qinchuan"
+    ]
+  },
+  {
+    "basePath": "/guides/game-of-fates",
+    "languages": [
+      "en",
+      "vi",
+      "de"
+    ],
+    "lastChecked": "2026-12-30",
+    "gameVersion": "Version 2.5.2 / Game of Fates",
+    "priorityCluster": "new-region-intent",
+    "sourceUrls": [
+      "https://www.wherewindsmeetgame.com/news/official/Jiangnan1225.html",
+      "https://www.wherewindsmeetgame.com/news/official/1216devletter.html"
     ]
   },
   {

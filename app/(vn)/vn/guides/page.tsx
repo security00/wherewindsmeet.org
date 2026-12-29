@@ -88,6 +88,15 @@ const guideSections = [
     description: "Cách vào Hàng Châu, tìm Giang Nam trên bản đồ chính thức và chọn chế độ chơi Blood and Silk.",
   },
   {
+    title: "Game of Fates",
+    slug: "/vn/guides/game-of-fates",
+    label: "Cấp 10 · 5–15",
+    icon: "🎭",
+    color: "text-amber-300",
+    size: "medium",
+    description: "Mở Game of Fates, chọn phòng theo số người, xem mục tiêu từng phe, cách gọi họp và mở vai trò nâng cao.",
+  },
+  {
     title: "Mã tạo nhân vật",
     slug: "/vn/guides/character-creation-codes",
     label: "Text + QR",

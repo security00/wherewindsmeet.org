@@ -80,6 +80,9 @@ export function JiangnanUpdate({ locale, patch = false }: { locale: keyof typeof
         <>
           <h3 id="game-of-fates" className="scroll-mt-24 text-lg font-semibold text-white">{t.events}</h3>
           <p>{t.game}</p>
+          <Link className="inline-block text-emerald-200 underline" href={buildLocalizedPath("/guides/game-of-fates", locale)!}>
+            {locale === "de" ? "Raumgröße und Rollen prüfen" : locale === "vi" ? "Chọn phòng và xem vai trò" : "Check room size and roles"}
+          </Link>
           <p>{t.draw}</p>
           <p>{t.fixes}</p>
         </>

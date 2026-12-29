@@ -1,3 +1,4 @@
+import { WeaponPathUpdates } from "@/components/guides/WeaponPathUpdates";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
@@ -10,18 +11,18 @@ const baseUrl = "https://wherewindsmeet.org";
 export const metadata: Metadata = {
   title: "Waffen-Guide | Where Winds Meet (DE)",
   description:
-    "Alle Where Winds Meet Waffen auf einen Blick: Rollen, Tier, Showcase-Art und Links zur Tierliste und zu Builds.",
+    "Vergleiche die Waffen nach Spielstil, finde beide Speere in Kaifeng und sieh dir die für den 14. Januar 2027 geplanten Formen des Panlong-Stabs an.",
   alternates: buildHreflangAlternates("/guides/weapons", { canonicalLanguage: "de" }),
   openGraph: {
     title: "Waffen-Guide | Where Winds Meet",
     description:
-      "Galerie aller Waffen mit Rollenbeschreibung und Sprung zur Tierliste und zu Builds.",
+      "Vergleiche die Waffen nach Spielstil, finde beide Speere in Kaifeng und sieh dir die für den 14. Januar 2027 geplanten Formen des Panlong-Stabs an.",
     url: `${baseUrl}/de/guides/weapons`,
   },
   twitter: {
     title: "Waffen-Guide | Where Winds Meet (DE)",
     description:
-      "Rollen, Tier, Showcase-Bilder und schnelle Links zu Tierliste/Builds für jede Waffe.",
+      "Vergleiche die Waffen nach Spielstil, finde beide Speere in Kaifeng und sieh dir die für den 14. Januar 2027 geplanten Formen des Panlong-Stabs an.",
   },
 };
 
@@ -78,28 +79,17 @@ export default function WeaponsPage() {
             Where Winds Meet Waffen – Spielgefühl & Rolle
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Galerie aller aktuellen Waffen mit kurzer Einordnung, wie sie sich spielen – Reichweite, Rhythmus, typische Matchups.
+            Vergleiche die Spielstile in der Galerie. Für die Doppelspeere findest du beide Fundorte in Kaifeng. Die Vorschau zum Panlong-Stab zeigt die beiden Formen und den geplanten Termin.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Für ein reines Ranking schau in die{" "}
-            <Link href="/guides/weapons/tier-list" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
-              Waffen-Tierliste
-            </Link>{" "}
-            und komm dann hierher zurück für Kontext und Rollen.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Kombiniere die Infos mit der{" "}
-            <Link href="/guides/tier-list" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
-              Gesamt-Tierliste
-            </Link>{" "}
-            und den{" "}
-            <Link href="/de/guides/builds" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
-              empfohlenen Builds
-            </Link>
-            , um eine Waffe zu wählen, die zu deinem Spieltempo passt – nicht nur zur Meta.
-          </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+            <Link href="/de/guides/martial-arts-weapons" className="text-emerald-300 underline underline-offset-4">Kampfkünste freischalten</Link>
+            <Link href="/de/guides/builds" className="text-emerald-300 underline underline-offset-4">Builds und Kombos</Link>
+            <Link href="/de/guides/weapons/tier-list" className="text-emerald-300 underline underline-offset-4">Waffenvergleich (V2.1)</Link>
+          </div>
         </div>
       </section>
+
+      <WeaponPathUpdates language="de" />
 
       <section className="space-y-6 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
@@ -124,17 +114,6 @@ export default function WeaponsPage() {
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-semibold text-slate-50">{weapon.name}</h3>
                   <div className="flex gap-2">
-                    <span
-                      className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-                        weapon.tier === "S"
-                          ? "bg-red-500/20 text-red-400 border border-red-500/30"
-                          : weapon.tier === "A"
-                            ? "bg-orange-500/20 text-orange-400 border border-orange-500/30"
-                            : "bg-blue-500/20 text-blue-400 border border-blue-500/30"
-                      }`}
-                    >
-                      {weapon.tier} Tier
-                    </span>
                     <span className="rounded-full bg-slate-900/80 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-emerald-300">
                       {roleLabelMap[weapon.role] ?? weapon.role}
                     </span>
@@ -149,10 +128,10 @@ export default function WeaponsPage() {
                     Details ansehen
                   </Link>
                   <Link
-                    href="/guides/tier-list"
+                    href="/de/guides/weapons/tier-list"
                     className="rounded-full bg-slate-900/80 px-3 py-1 text-slate-200 ring-1 ring-slate-700/70 hover:ring-emerald-400/60"
                   >
-                    Tierliste-Kontext
+                    Vergleich (V2.1)
                   </Link>
                 </div>
               </div>

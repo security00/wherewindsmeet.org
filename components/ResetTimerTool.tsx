@@ -1,5 +1,6 @@
 'use client';
 
+import { EventCalendar } from "@/components/guides/RewardPlanner";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -250,6 +251,9 @@ export function ResetTimerTool() {
 
   return (
     <div className="space-y-8">
+      <a className="inline-flex min-h-11 items-center text-sm font-semibold text-emerald-300 underline underline-offset-4" href="#event-calendar">
+        {language === "vi" ? "Lịch sự kiện" : language === "de" ? "Zum Eventkalender" : "Jump to event calendar"} · 2027 ↓
+      </a>
       <div className="grid gap-4 md:grid-cols-2">
         <section className="rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
           <h2 className="text-xl font-bold text-slate-50">{ui.titleDaily}</h2>
@@ -368,6 +372,8 @@ export function ResetTimerTool() {
           </div>
         </div>
       </details>
+
+      <EventCalendar language={language} zone={displayTimeZone} />
 
       <section className="rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <h2 className="text-lg font-bold text-slate-50">{ui.linksTitle}</h2>

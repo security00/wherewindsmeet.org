@@ -1,3 +1,4 @@
+import { SpearPathLink } from "@/components/guides/BellstrikeGuide";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import LiteMp4Embed from "@/components/LiteMp4Embed";
@@ -170,6 +171,8 @@ export function WeaponDetail({ weaponId }: { weaponId: WeaponId }) {
           </p>
         </div>
       </section>
+
+      {weaponId === "spear" && <SpearPathLink language="en" />}
 
       {detail && (
         <section className="space-y-4 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">

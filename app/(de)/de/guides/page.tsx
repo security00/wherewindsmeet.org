@@ -88,6 +88,15 @@ const guideSections = [
     description: "Schalte Hangzhou frei, finde Jiangnan auf der offiziellen Karte und wähle deinen Modus in Blood and Silk.",
   },
   {
+    title: "Game of Fates",
+    slug: "/de/guides/game-of-fates",
+    label: "Stufe 10 · 5–15",
+    icon: "🎭",
+    color: "text-amber-300",
+    size: "medium",
+    description: "Schalte Game of Fates frei, prüfe die Gruppengröße und lerne die Ziele der Fraktionen, Abstimmungen und fortgeschrittenen Rollen kennen.",
+  },
+  {
     title: "Character-Creation-Codes",
     slug: "/de/guides/character-creation-codes",
     label: "Text + QR",

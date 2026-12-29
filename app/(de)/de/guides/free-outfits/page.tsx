@@ -1,3 +1,4 @@
+import { WardrobeGuide } from "@/components/guides/RewardPlanner";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import Link from "next/link";
@@ -6,20 +7,17 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 const baseUrl = "https://wherewindsmeet.org";
 
 export const metadata: Metadata = {
-  title: "Gratis-Outfits & Sets | Where Winds Meet (DE)",
-  description:
-    "Null-Kosten-Routen für Outfits, Sets, Kosmetik und Frisuren: Events, Quests, Codes, Shops und Social-Belohnungen auf Deutsch.",
+  title: "Where Winds Meet Gratis-Outfits – Steps of Spring & Quests",
+  description: "Tausche Azure Cloud Leaves gegen Steps of Spring, wähle ein Outfit bei Windtail Express und erkenne alte Beta-Belohnungen und Zufallsziehungen.",
   alternates: buildHreflangAlternates("/guides/free-outfits", { canonicalLanguage: "de" }),
   openGraph: {
-    title: "Gratis-Outfits & Sets | Where Winds Meet (DE)",
-    description:
-      "Alle kostenlosen Outfits, Accessoires und Frisuren aus Events, Quests, Codes, Shops und Social-Belohnungen – Währung sparen, Style mitnehmen.",
+    title: "Where Winds Meet Gratis-Outfits – Steps of Spring & Quests",
+    description: "Tausche Azure Cloud Leaves gegen Steps of Spring, wähle ein Outfit bei Windtail Express und erkenne alte Beta-Belohnungen und Zufallsziehungen.",
     url: `${baseUrl}/de/guides/free-outfits`,
   },
   twitter: {
-    title: "Gratis-Outfits Guide (DE) | Where Winds Meet",
-    description:
-      "Kostenlose Outfits/Frisuren finden: Events, Codes, Quests, Shops, Social-Belohnungen. Deutsch zusammengefasst.",
+    title: "Where Winds Meet Gratis-Outfits – Steps of Spring & Quests",
+    description: "Tausche Azure Cloud Leaves gegen Steps of Spring, wähle ein Outfit bei Windtail Express und erkenne alte Beta-Belohnungen und Zufallsziehungen.",
   },
 };
 
@@ -71,14 +69,7 @@ const checklist = [
 ];
 
 const freeSets = [
-  { name: "Master Deceiver", source: "Open-Beta Vorregistrierungs-Mail." },
-  { name: "Mountain Pine", source: "Beta-Test Belohnung." },
-  { name: "Swaying Lotus", source: "Vorregistrierungs-Meilenstein-Mail." },
   { name: "First Step", source: "Schließe „Another New Wing“ in Heaven Has No Pier ab." },
-  { name: "Elegy of Petals", source: "Solemn Echo Dauer-Banner (Echo-Jade Pulls sind farmbar)." },
-  { name: "Return of Spring", source: "Solemn Echo Dauer-Banner." },
-  { name: "Crimson Curtain", source: "Solemn Echo Dauer-Banner." },
-  { name: "Blazing Passes", source: "Solemn Echo Dauer-Banner." },
   { name: "Peaceful Life", source: "Beende 7 Kapitel von A Warrior's Journey." },
   { name: "Humble Hero", source: "Erreiche Stufe 61 im Event Path of the Strong." },
   { name: "Blazing Midnight", source: "Tritt der Midnight Blades Sekte bei, kaufe im Sekt-Shop." },
@@ -102,12 +93,19 @@ const freeSets = [
   { name: "Orchid Dew", source: "Guide Red Gold Boutique." },
   { name: "Alms Pilgrim", source: "Begegnung „Hero & Beauty“ nahe Bloomveil Monastery Outpost (Qinghe)." },
   { name: "Forgotten", source: "Abschließen von Lifetime Lockup + Behind Bard Blues (≈200h Gefängnis)." },
+  { name: "Elegy of Petals", source: "Zufallsziehung · Solemn Echo Dauer-Banner (Echo-Jade Pulls sind farmbar)." },
+  { name: "Return of Spring", source: "Zufallsziehung · Solemn Echo Dauer-Banner." },
+  { name: "Crimson Curtain", source: "Zufallsziehung · Solemn Echo Dauer-Banner." },
+  { name: "Blazing Passes", source: "Zufallsziehung · Solemn Echo Dauer-Banner." },
+  { name: "Master Deceiver", source: "Archiv · Open-Beta Vorregistrierungs-Mail." },
+  { name: "Mountain Pine", source: "Archiv · Beta-Test Belohnung." },
+  { name: "Swaying Lotus", source: "Archiv · Vorregistrierungs-Meilenstein-Mail." },
 ];
 
 const freeOutfits = [
   { name: "Novice Wanderer", source: "Starter-Outfit." },
   { name: "Taming Storms", source: "Schließe „A Horse Neighs in the Forest“ (Heaven Has No Pier Kapitel)." },
-  { name: "Jianghu: Wanderer", source: "Solemn Echo Dauer-Banner (Echo Jade farmbar)." },
+  { name: "Jianghu: Wanderer", source: "Zufallsziehung · Solemn Echo Dauer-Banner (Echo Jade farmbar)." },
   { name: "Blue Clouds", source: "Season Shop für 360 Cosmetic Chests." },
   { name: "Autumn Orchid", source: "Season Shop für 360 Cosmetic Chests." },
   { name: "Bathrobe: Golden Threads", source: "Abschluss Achievement „Golden Guest“." },
@@ -118,7 +116,7 @@ const freeHairstyles = [
     name: "Starter-Frisuren (1–12)",
     source: "Zweimal täglich den Bronzespiegel in Blissful Retreat benutzen, bis alle Starter-Stile frei sind.",
   },
-  { name: "Unbound: Hair", source: "Solemn Echo Dauer-Banner." },
+  { name: "Unbound: Hair", source: "Zufallsziehung · Solemn Echo Dauer-Banner." },
   {
     name: "Täglicher Kamm-Tipp",
     source: "Haus südlich des Blissful Retreat Waypoints: zweimal täglich interagieren, um verpasste Starter-Stile zu holen.",
@@ -165,7 +163,7 @@ export default function FreeOutfitsDePage() {
             Gratis-Outfits, Accessoires & Frisuren.
           </h1>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Alle bekannten Null-Kosten-Routen gesammelt: Events, Quests, Codes, Shops, Social-Belohnungen. Spare Premiumwährung und hol dir trotzdem den Look.
+            Tausche Azure Cloud Leaves gegen Steps of Spring, wähle ein Outfit bei Windtail Express und erkenne alte Beta-Belohnungen und Zufallsziehungen.
           </p>
           <div className="flex flex-wrap gap-3 text-xs">
             <Link href="/de/guides/cosmetics" className="rounded-full border border-emerald-400/60 bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-100 hover:border-emerald-300/80">
@@ -177,6 +175,8 @@ export default function FreeOutfitsDePage() {
           </div>
         </div>
       </section>
+
+      <WardrobeGuide language="de" free />
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {highlightCards.map((card) => (
@@ -209,7 +209,7 @@ export default function FreeOutfitsDePage() {
 
       <section id="free-sets" className="rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-50">Kostenlose Sets</h2>
+          <h2 className="text-lg font-semibold text-slate-50">Quest-Sets, Shop und frühere Aktionen</h2>
           <span className="text-xs text-slate-400">{freeSets.length} Sets</span>
         </div>
         <div className="grid gap-2 md:grid-cols-2">

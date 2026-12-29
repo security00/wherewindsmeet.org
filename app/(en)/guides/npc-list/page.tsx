@@ -3,6 +3,7 @@ import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
 import Link from "next/link";
+import { HangzhouDirectoryRoutes } from "@/components/guides/HangzhouDirectoryRoutes";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 import npcPins from "@/public/guides/npc-list/pins-old-friends.json";
 import NpcMapClient, { type MapPin } from "./NpcMapClient";
@@ -13,12 +14,12 @@ const baseUrl = "https://wherewindsmeet.org";
 export const metadata: Metadata = {
   title: "Where Winds Meet NPC List: Characters & Old Friends",
   description:
-    "Where Winds Meet NPC list of characters and Old Friends, with region notes and AI Chat patterns. Snapshot dated 2026-06-24 — confirm every location in your current client.",
+    "Search Old Friends by name, region or area. See portraits and route hints from June 24, 2026, plus separate Hangzhou quest and Chen Zixi locations.",
   alternates: buildHreflangAlternates("/guides/npc-list"),
   openGraph: {
     title: "Where Winds Meet NPC List: Characters & Old Friends",
     description:
-      "Where Winds Meet NPC list of characters and Old Friends, with region notes and AI Chat patterns. Snapshot dated 2026-06-24 — confirm every location in your current client.",
+      "Search Old Friends by name, region or area. See portraits and route hints from June 24, 2026, plus separate Hangzhou quest and Chen Zixi locations.",
     url: `${baseUrl}/guides/npc-list`,
     siteName: "Where Winds Meet Hub",
     images: [
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Where Winds Meet NPC List: Characters & Old Friends",
     description:
-      "Where Winds Meet NPC list of characters and Old Friends, with region notes and AI Chat patterns. Snapshot dated 2026-06-24 — confirm every location in your current client.",
+      "Search Old Friends by name, region or area. See portraits and route hints from June 24, 2026, plus separate Hangzhou quest and Chen Zixi locations.",
   },
 };
 
@@ -76,7 +77,7 @@ const searchIntentAnswers = [
   {
     title: "AI Chat script",
     summary:
-      "The fastest pattern is: restate the hint, add one empathy line, write one bracketed resolution, then say farewell. Use the copy-paste lines below when an NPC loops.",
+      "Try restating the hint, acknowledging the problem and offering one action in brackets before saying farewell. Use the copy-paste lines below when an NPC loops.",
   },
   {
     title: "Qin Caiwei and stubborn NPCs",
@@ -85,10 +86,9 @@ const searchIntentAnswers = [
   },
 ];
 
-const npcLongTailFocus = [
+const featuredLocations = [
   {
     name: "Zhou Yihang",
-    query: "zhou yihang where winds meet",
     region: "Moonveil Mountain",
     area: "Palace of Annals",
     route:
@@ -96,7 +96,6 @@ const npcLongTailFocus = [
   },
   {
     name: "Feng Rusong",
-    query: "feng rusong where winds meet",
     region: "Sundara Land",
     area: "Mercyheart Monastery",
     route:
@@ -130,24 +129,12 @@ const npcFaqs = [
     a: "Zhou Yihang is at Palace of Annals in Moonveil Mountain near the docks by Stillwind Slope. Feng Rusong is near the Divinecraft Dungeon entrance at Mercyheart Monastery in Sundara Land.",
   },
   {
-    q: "Who are the main Where Winds Meet characters?",
-    a: "This hub indexes NPCs and Old Friends you can meet in the open world (with dated location notes), not a full cinematic cast bible. Browse by name or region below. Main-story identity reveals stay lightly spoiled—open individual cards only when you need the route.",
+    q: "Is every character in Hangzhou an Old Friend?",
+    a: "The publisher describes over 15,000 NPCs in Hangzhou. That figure covers the city population. Check the relationship panel in your game to see who offers friendship.",
   },
   {
-    q: "Is the Where Winds Meet characters list the same as the NPC list?",
-    a: "For search purposes, yes on this site: characters queries should land on /guides/npc-list. We do not maintain a separate thin /characters URL.",
-  },
-  {
-    q: "How many characters or NPCs are in Where Winds Meet?",
-    a: "Pending official confirmation for any marketing total you might quote. Publisher materials have mentioned very large NPC counts in launch PR; do not invent a live tally here. This page shows the catalogued editorial subset (live snapshot showed on the order of 100+ Old Friends records)—always incomplete vs the live world.",
-  },
-  {
-    q: "Can I find character locations on the interactive map?",
-    a: "Often yes as NPC pins, depending on the map provider. Use /tools/interactive-map, then confirm with the route notes on this page.",
-  },
-  {
-    q: "Do characters have stats on this page?",
-    a: "No. We do not publish invented ATK/HP tables. For combat entities, use boss and build guides; for friendship NPCs, use the relationship panel in-game.",
+    q: "Why can’t I see NPC pins on the map here?",
+    a: "The June map and location records use different coordinates. Search by area and compare the portrait and landmark in your game. The Hangzhou sketch links to a separate interactive map.",
   },
 ];
 
@@ -334,7 +321,7 @@ export default function NpcListPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/guides/npc-list`,
-      dateModified: "2026-11-26",
+      dateModified: "2026-12-30",
     },
     {
       "@context": "https://schema.org",
@@ -363,15 +350,17 @@ export default function NpcListPage() {
         <div className="relative grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div className="space-y-4">
             <div className="mb-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-50">
-              This page is a dated editorial snapshot reviewed on 2026-06-24. It is not an exhaustive live-game database; verify names, routes, interactions, and rewards in the current client. The title and the trailer in the visual reference were reviewed on 2026-12-17; the directory facts were not re-collected that day.
+              Old Friends snapshot · 2026-06-24. Check the current client for changes to locations and interactions.
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-50">
               Where Winds Meet NPC List
             </h1>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-              <strong>Short answer:</strong> Who are the Where Winds Meet characters and NPCs (Old Friends list and locations)? Searches for <strong>Where Winds Meet characters</strong> and <strong>Where Winds Meet NPC list</strong> both belong on this page. Use the dated directory below for Old Friends locations, relationship / reward notes, and AI Chat patterns. Character and NPC positions can move with patches—treat every route as a starting hint and confirm in your current client. For world pins, pair this list with the <Link href="/tools/interactive-map" className="text-emerald-300 hover:text-emerald-200">/tools/interactive-map</Link>.
+              Choose a region and area to see who is nearby, or search a name to open a portrait and directions. The Hangzhou section below covers quests and Chen Zixi separately.
             </p>
             <div className="flex flex-wrap gap-3">
+              <a href="#npc-finder" className="inline-flex min-h-11 items-center rounded-full bg-emerald-300 px-4 text-sm font-semibold text-slate-950">Find an Old Friend</a>
+              <a href="#hangzhou-characters" className="inline-flex min-h-11 items-center rounded-full border border-teal-400/60 px-4 text-sm font-semibold text-teal-100">Hangzhou quests</a>
               <Link
                 href="#npc-directory"
                 className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-100 transition hover:border-emerald-300/80 hover:text-emerald-50"
@@ -404,47 +393,14 @@ export default function NpcListPage() {
         </div>
       </section>
 
+      <HangzhouDirectoryRoutes locale="en" directory="npc-list" />
+
       <section className="rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-6 shadow-lg">
         <div className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">
-            Characters, NPCs, and Old Friends — how this page maps the intent
-          </p>
-          <h2 className="text-2xl font-bold text-slate-50">
-            Use this page as the characters & NPC starting point: location notes, Old Friends context, AI Chat lines, and service NPCs that do not open friendship chat.
-          </h2>
+          <h2 className="text-2xl font-bold text-slate-50">Does the NPC offer friendship chat?</h2>
           <p className="max-w-3xl text-sm leading-relaxed text-emerald-50/90">
-            The page is built around the most common Where Winds Meet NPC searches: where an NPC is, whether they count as an Old Friend, what reward or completion progress they provide, and what to type when the AI Chat refuses a short answer.
-          </p>
-          <div className="mt-4 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/75">
-            <table className="w-full table-fixed break-words text-left text-sm">
-              <thead className="bg-slate-900/90 text-xs uppercase tracking-wide text-slate-400">
-                <tr>
-                  <th className="px-4 py-3">Search phrasing</th>
-                  <th className="px-4 py-3">What this page gives you</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800 text-slate-200">
-                <tr>
-                  <td className="px-4 py-3 font-semibold text-slate-50">Where Winds Meet <strong>characters</strong></td>
-                  <td className="px-4 py-3 leading-6">Named people you meet in the Jianghu—primarily catalogued <strong>Old Friends</strong> and notable service NPCs below (not a spoilery main-story cast wiki)</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-semibold text-slate-50">Where Winds Meet <strong>NPC list</strong></td>
-                  <td className="px-4 py-3 leading-6">Region / area / route notes for interactable NPCs in the editorial snapshot</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-semibold text-slate-50"><strong>Old Friends</strong></td>
-                  <td className="px-4 py-3 leading-6">Friendship / AI Chat relationships; check the in-game relationship panel for current rewards</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-semibold text-slate-50">Story bosses / weapons</td>
-                  <td className="px-4 py-3 leading-6">Use /guides/bosses and weapons guides—not duplicated as fake &quot;character stats&quot; here</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-xs text-amber-100/80">
-            <strong>No invented character stats, affinity numbers, or player counts.</strong> If a reward or location is unclear in the snapshot, mark the row mentally as verify-in-client.
+            If you can only buy items or use a service, check the{" "}
+            <a className="text-emerald-200 underline underline-offset-4" href="#non-interactable-npcs-no-ai-chat">list of service NPCs without AI Chat</a>.
           </p>
         </div>
         <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -460,23 +416,21 @@ export default function NpcListPage() {
       <section id="npc-long-tail-answers" className="space-y-5 rounded-3xl border border-cyan-400/30 bg-cyan-500/10 p-6 shadow-lg shadow-cyan-950/30">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-cyan-200">
-            Search intent: NPC name locations
+            Old Friends · 2026-06-24
           </p>
           <h2 className="text-2xl font-bold text-slate-50">
             Zhou Yihang and Feng Rusong locations in Where Winds Meet.
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300">
-            GSC is starting to show individual NPC name searches. These two answers keep the exact long-tail terms
-            near the top of the NPC guide while still linking back into the dated editorial directory.
+            Open the <a href="#npc-finder" className="text-emerald-200 underline">portrait finder</a> and select either name to compare the portrait with the person in front of you.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          {npcLongTailFocus.map((npc) => (
+          {featuredLocations.map((npc) => (
             <div key={npc.name} className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 shadow-md">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h3 className="text-lg font-semibold text-slate-50">{npc.name}</h3>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-cyan-200">{npc.query}</p>
                 </div>
                 <span className="rounded-full border border-cyan-300/40 px-2 py-0.5 text-[11px] font-semibold text-cyan-100">
                   Old Friend
@@ -755,13 +709,13 @@ export default function NpcListPage() {
       </section>
 
       <section className="rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 text-xs leading-relaxed text-slate-400 sm:p-8">
-        <p className="font-semibold text-slate-300">Last checked: 2026-09-28</p>
+        <p className="font-semibold text-slate-300">Old Friends · source notes reviewed 2026-09-28</p>
         <p className="mt-2 font-semibold text-slate-300">Sources / dataset notes</p>
         <ul className="mt-2 space-y-1 list-disc pl-5">
-          <li>Editorial NPC snapshot last reviewed 2026-06-24 (live page)</li>
-          <li>Game8 media reuse authorization note already on live page (owner-confirmed)—do not expand legal claims</li>
-          <li>Map companion: <Link href="/tools/interactive-map" className="text-emerald-300 hover:text-emerald-200">/tools/interactive-map</Link></li>
-          <li>Do not present third-party lists as official NetEase character databases</li>
+          <li>Old Friends location notes and portraits reflect the 2026-06-24 snapshot.</li>
+          <li>The site owner confirmed permission to reuse the Game8 media here on 2026-08-29.</li>
+          <li><Link href="/tools/interactive-map" className="text-emerald-300 hover:text-emerald-200">Explore the interactive map</Link></li>
+          <li>The December Hangzhou quest notes use the separate publisher sources linked above.</li>
         </ul>
         <p className="mt-4 text-slate-500">
           Unofficial Where Winds Meet fan hub. All trademarks are the property of their respective owners. NPC data is a dated fan editorial snapshot, not a live official database.

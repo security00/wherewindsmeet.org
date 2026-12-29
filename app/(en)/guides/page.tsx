@@ -257,6 +257,15 @@ const guideSections = [
     description: "Unlock Hangzhou, switch the official map to Jiangnan and choose a Blood and Silk campaign mode.",
   },
   {
+    title: "Game of Fates",
+    slug: "/guides/game-of-fates",
+    label: "Level 10 · 5–15",
+    icon: "🎭",
+    color: "text-amber-300",
+    size: "medium",
+    description: "Unlock Game of Fates, check your group size for custom rooms and learn how factions, meetings and advanced roles work.",
+  },
+  {
     title: "Imperial Decree",
     slug: "/guides/imperial-decree",
     label: "Breakout",

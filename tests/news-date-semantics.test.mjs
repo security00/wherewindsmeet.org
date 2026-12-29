@@ -82,9 +82,9 @@ test("translated and unrelated sitemap lastmods stay on their previous stamps", 
     assert.equal(sitemapLastModifiedDay(path, expected), expected, path);
   }
 
-  assert.equal(sitemapLastModifiedDay("/de/guides/bosses"), undefined);
-  assert.equal(sitemapLastModifiedDay("/vn/guides/bosses"), undefined);
-  assert.equal(sitemapLastModifiedDay("/de/guides/free-outfits"), undefined);
+
+
+
   assert.equal(read("lib/news.de.ts").includes('export const latestNewsDate = "2026-10-28"'), true);
   assert.equal(read("lib/news.vi.ts").includes('export const latestNewsDate = "2026-10-28"'), true);
   assert.match(read("app/(de)/de/news/page.tsx"), /dateModified: JIANGNAN_UPDATE_DATE/);
@@ -117,27 +117,29 @@ test("unrelated inherited values retain their original time or date-only precisi
   assert.equal(sitemapLastModified("/videos", "2026-09-04"), "2026-09-04");
 });
 
-test("the 2026-11-26 refresh dates the pages it rewrote and leaves the 11-06 pages", () => {
-  for (const path of ["/guides", "/guides/martial-arts-weapons", "/guides/hutuo"]) {
-    assert.equal(sitemapLastModifiedDay(path, "2026-10-28"), "2026-11-26", path);
+test("retain unchanged November reviews and scope the new player guides", () => {
+  for (const path of ["/guides/hutuo", "/guides/anniversary"]) {
+    assert.equal(sitemapLastModifiedDay(path), "2026-11-26", path);
   }
-  for (const path of ["/guides/bosses"]) {
-    assert.equal(sitemapLastModifiedDay(path, "2026-10-28"), "2026-11-06", path);
+  for (const path of ["/guides/mount-tai-blizzard", "/guides/inn-character-record"]) {
+    assert.equal(sitemapLastModifiedDay(path), "2026-12-29", path);
   }
-  for (const path of ["/guides/anniversary", "/guides/free-outfits", "/guides/mount-tai-blizzard", "/guides/inn-character-record"]) {
-    assert.equal(sitemapLastModifiedDay(path), "2026-11-26");
+  for (const prefix of ["", "/vn", "/de"]) {
+    for (const slug of ["", "/bosses", "/npc-list", "/game-of-fates", "/martial-arts-weapons", "/free-outfits", "/cosmetics", "/weapons", "/weapons/spear", "/builds", "/platforms", "/character-creation-codes"]) {
+      const path = prefix + "/guides" + slug;
+      assert.equal(sitemapLastModifiedDay(path), "2026-12-29", path);
+    }
   }
-
 });
 
 test("the Jiangnan edits retain their exact instants across UTC midnight", () => {
   for (const prefix of ["", "/vn", "/de"]) {
     for (const [path, utc] of [
       [prefix || "/", prefix ? "18:10:46" : "18:03:45"],
-      [prefix + "/guides/jiangnan-hangzhou", "19:25:29"],
+      [prefix + "/guides/jiangnan-hangzhou", "20:02:18"],
       [prefix + "/tools/interactive-map", "19:25:29"],
       [prefix + "/news", "17:59:41"],
-      [prefix + "/guides/patch-notes", "17:59:41"],
+      [prefix + "/guides/patch-notes", "20:01:39"],
     ]) {
       const revision = sitemapLastModified(path, "2026-10-28");
       assert.equal(revision.toISOString(), "2026-12-29T" + utc + ".000Z", path);

@@ -50,11 +50,29 @@ const revisions = new Map<string, string>([
 ]);
 for (const prefix of ["", "/de", "/vn"]) {
   revisions.set(prefix + "/guides/codes", "2026-12-30T01:34:36+08:00");
-  revisions.set(prefix + "/guides/jiangnan-hangzhou", "2026-12-30T03:25:29+08:00");
   revisions.set(prefix + "/tools/interactive-map", "2026-12-30T03:25:29+08:00");
   revisions.set(prefix + "/news", "2026-12-30T01:59:41+08:00");
-  revisions.set(prefix + "/guides/patch-notes", "2026-12-30T01:59:41+08:00");
+  revisions.set(prefix + "/guides", "2026-12-30T04:01:39+08:00");
+  revisions.set(prefix + "/guides/bosses", "2026-12-30T04:00:20+08:00");
+  revisions.set(prefix + "/guides/builds", "2026-12-30T03:56:53+08:00");
+  revisions.set(prefix + "/guides/character-creation-codes", "2026-12-30T04:05:10+08:00");
+  revisions.set(prefix + "/guides/cosmetics", "2026-12-30T04:04:56+08:00");
+  revisions.set(prefix + "/guides/free-outfits", "2026-12-30T04:12:30+08:00");
+  revisions.set(prefix + "/guides/game-of-fates", "2026-12-30T04:01:39+08:00");
+  revisions.set(prefix + "/guides/jiangnan-hangzhou", "2026-12-30T04:02:18+08:00");
+  revisions.set(prefix + "/guides/martial-arts-weapons", "2026-12-30T03:58:00+08:00");
+  revisions.set(prefix + "/guides/npc-list", "2026-12-30T03:57:12+08:00");
+  revisions.set(prefix + "/guides/patch-notes", "2026-12-30T04:01:39+08:00");
+  revisions.set(prefix + "/guides/platforms", "2026-12-30T04:03:29+08:00");
+  revisions.set(prefix + "/guides/weapons/spear", "2026-12-30T03:54:28+08:00");
+  revisions.set(prefix + "/tools/checklist", "2026-12-30T04:14:49+08:00");
+  revisions.set(prefix + "/tools/reset-timer", "2026-12-30T04:12:30+08:00");
 }
+revisions.set("/de/guides/weapons", "2026-12-30T03:56:10+08:00");
+revisions.set("/guides/inn-character-record", "2026-12-30T04:01:37+08:00");
+revisions.set("/guides/mount-tai-blizzard", "2026-12-30T04:01:37+08:00");
+revisions.set("/guides/weapons", "2026-12-30T04:02:18+08:00");
+revisions.set("/vn/guides/weapons", "2026-12-30T03:56:10+08:00");
 
 // Preserve the previously published UTC stamps on older batches.
 function historicalRevisionDay(path: string): string | undefined {

@@ -1,5 +1,6 @@
 'use client';
 
+import { JiangnanChecklist } from "@/components/guides/RewardPlanner";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -267,6 +268,21 @@ const clearChecks = (items: ChecklistItem[]) => items.map((item) => ({ ...item, 
 export function ChecklistTool() {
   const pathname = usePathname();
   const language = detectLanguage(pathname);
+  return (
+    <div className="space-y-5">
+      <details id="jiangnan-checklist" className="scroll-mt-24 rounded-3xl border border-emerald-500/40 bg-emerald-950/20 px-4 py-2">
+        <summary className="cursor-pointer py-3 font-semibold text-emerald-200">
+          {language === "vi" ? "Lần đầu đến Giang Nam" : language === "de" ? "Erster Besuch in Jiangnan" : "First visit to Jiangnan"}
+        </summary>
+        <JiangnanChecklist language={language} />
+      </details>
+      <RecurringChecklist language={language} />
+    </div>
+  );
+}
+
+// The exploration guide must remain available before browser storage is ready.
+function RecurringChecklist({language}: { language: LanguageCode }) {
   const ui = UI_TEXT[language];
 
   const { settings, updateDailyResetTime, updateWeeklyResetWeekday } = useResetSettings();

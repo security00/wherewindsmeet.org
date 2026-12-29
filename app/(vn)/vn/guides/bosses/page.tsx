@@ -3,13 +3,13 @@ import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import LiteMp4Embed from "@/components/LiteMp4Embed";
 import Link from "next/link";
+import { HangzhouDirectoryRoutes } from "@/components/guides/HangzhouDirectoryRoutes";
 import { bosses } from "@/lib/bosses.vi";
 import { buildLocalizedPath } from "@/i18n/routing.mjs";
-import { getContentFreshness } from "@/lib/contentFreshness";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 const baseUrl = "https://wherewindsmeet.org";
-const freshness = getContentFreshness("/guides/bosses");
+const BOSS_PAGE_MODIFIED = "2026-12-30";
 
 const bossHref = (id: string) => {
   const bossPath = `/guides/bosses/${id}`;
@@ -19,50 +19,45 @@ const bossHref = (id: string) => {
 const versionBossWatch = [
   {
     label: "Ghost Master",
-    status: "Bản sửa lỗi May 29",
-    searchIntent: "where winds meet ghost master / skyward bond boss",
+    status: "Sửa lỗi · 29/5",
     detail:
-      "Patch notes May 29 đã sửa lỗi Skyward Bond khiến Ghost Master có thể xuất hiện trong khu chuẩn bị. Các báo cáo lỗi cũ sau mốc này cần được xem lại.",
+      "Bản sửa lỗi ngày 29/5 xử lý việc một số người chơi xuất hiện ngoài khu chuẩn bị khi gặp Ghost Master trong Skyward Bond. Hãy đối chiếu ngày nếu bạn đọc báo cáo cũ về lỗi này.",
     source: "https://www.wherewindsmeetgame.com/news/official/529update.html",
   },
   {
-    label: "Hero's Realm bosses",
-    status: "Điều chỉnh May 27",
-    searchIntent: "where winds meet hero's realm boss guide",
+    label: "Boss trong Hero's Realm",
+    status: "Điều chỉnh · 27/5",
     detail:
-      "Bản cập nhật trực tiếp May 27 thêm dấu chỉ dẫn boss, cải thiện camera khóa mục tiêu, hỗ trợ chiến đấu thông minh hơn, quy tắc rơi vật phẩm và lời nhắc đòn tấn công lóe sáng của địch cho Hero's Realm.",
+      "Nếu khó nhìn dấu trên đầu nhân vật, vào Settings → Game → Combat Mark → Overhead Mark Customization trong giao diện tiếng Anh. Bản cập nhật ngày 27/5 bổ sung tùy chọn chỉnh kích thước cho cả Hero's Realm và Sword Trial.",
     source: "https://www.wherewindsmeetgame.com/news/official/527update.html",
   },
   {
-    label: "Sword Trial bosses",
-    status: "Điều chỉnh May 27",
-    searchIntent: "where winds meet sword trial boss guide",
+    label: "Boss trong Sword Trial",
+    status: "Điều chỉnh · 27/5",
     detail:
-      "Sword Trial cũng nhận dấu chỉ dẫn boss, cải thiện khóa mục tiêu và camera, cùng hỗ trợ chiến đấu tốt hơn. Người chơi quay lại nên thử lại trước khi tin vào nhận xét độ khó cũ.",
+      "Camera đổi góc khi boss nhảy? Kiểm tra chế độ khóa mục tiêu. Từ bản cập nhật ngày 27/5, Fixed Pitch Angle là thiết lập mặc định khi đánh boss trong Sword Trial và Hero's Realm để giữ góc nhìn ổn định.",
     source: "https://www.wherewindsmeetgame.com/news/official/527update.html",
   },
   {
     label: "Sandstorm Tavern",
-    status: "Phát hành May 15",
-    searchIntent: "where winds meet sandstorm tavern guide",
+    status: "Ra mắt · 15/5",
     detail:
-      "Sandstorm Tavern ra mắt trong bản cập nhật May 15, ở thời gian sự kiện từ May 15 đến June 5, và vẫn mở vĩnh viễn sau đó. Đây là một chủ đề guide đáng làm hơn là chỉ để trong mục tin tức.",
+      "Hoàn thành nhiệm vụ mở đầu để vào quán với một thân phận ngẫu nhiên. Theo bản cập nhật ngày 15/5, quán vẫn mở sau sự kiện 15/5–5/6. Hãy kiểm tra phần thưởng hiện tại trước khi dùng Wine Tokens.",
     source: "https://www.wherewindsmeetgame.com/news/official/515update.html",
   },
   {
     label: "Sunken City Lake / Lunar Eidolon",
-    status: "Bản sửa lỗi May 15",
-    searchIntent: "where winds meet sunken city lake boss lunar eidolon",
+    status: "Sửa lỗi · 15/5",
     detail:
-      "Patch May 15 sửa lỗi Lunar Eidolon ở Sunken City Lake đôi khi không chuyển sang giai đoạn cuối. Lời khuyên cũ về lỗi chặn tiến trình này nên được làm mới.",
+      "Bản cập nhật ngày 15/5 đã sửa lỗi khiến người chơi không thể hạ Lunar Eidolon trong giai đoạn cuối của Sunken City Lake. Nếu bạn thấy bài viết về lỗi này, hãy kiểm tra ngày đăng.",
     source: "https://www.wherewindsmeetgame.com/news/official/515update.html",
   },
 ];
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Bosses - Ghost Master, Dungeon Boss & Boss List",
+  title: "Danh sách boss Where Winds Meet – Vị trí và thưởng Chen Zixi",
   description:
-    "Hub boss Where Winds Meet Version 2.1 tiếng Việt: danh sách boss được tuyển chọn, lịch sử patch đã kiểm tra, build và chuẩn bị vũ khí.",
+    "Tìm Chen Zixi tại Chen Manor, phân biệt thưởng lần đầu hạ boss với thưởng Sword Forge, xem video các boss và tra lại những thay đổi trong phụ bản.",
   alternates: buildHreflangAlternates("/guides/bosses", { canonicalLanguage: "vi" }),
 };
 
@@ -74,7 +69,7 @@ export default function BossesPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/vn/guides/bosses`,
-      dateModified: freshness?.lastChecked ?? "2026-06-03",
+      dateModified: BOSS_PAGE_MODIFIED,
     },
     {
       "@context": "https://schema.org",
@@ -121,43 +116,45 @@ export default function BossesPage() {
         <div className="relative">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-200">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Đánh giá boss và dungeon Version 2.1
+            Giang Nam · Chen Zixi · Phiên bản 2.5.2
           </div>
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            Boss trong Where Winds Meet: Ghost Master, boss dungeon và các trận quan trọng.
+            Danh sách boss và hướng dẫn chiến đấu trong Where Winds Meet
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Cập nhật {freshness?.lastChecked ?? "2026-08-26"} cho {freshness?.gameVersion ?? "Version 2.1 / August 27"}: trang này kết nối danh sách boss được tuyển chọn với ghi chú patch lịch sử đã kiểm tra và hướng dẫn chuẩn bị vũ khí, build. Trang không tự nhận là danh sách đầy đủ boss Hidden Mountain.
+            Để gặp Chen Zixi, hãy xem đường đến Chen Manor và phần thưởng lần đầu hạ boss. Bạn cũng có thể chọn trận đấu trong thư viện hoặc tra các bản sửa lỗi cho Ghost Master và phụ bản.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Bắt đầu từ Ghost Master, Hero&apos;s Realm, Sword Trial, Sandstorm Tavern và Sunken City Lake trước khi dùng lời khuyên boss cũ. Kết hợp với{" "}
+            Để chuẩn bị trước trận, xem{" "}
             <Link href="/vn/guides/weapons" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
-              guide vũ khí
+              hướng dẫn vũ khí
             </Link>{" "}
             và{" "}
             <Link href="/vn/guides/builds" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
-              guide build
+              gợi ý phối hợp trang bị
             </Link>
             .
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
+            <a href="#chen-zixi" className="rounded-full border border-teal-400/60 px-4 py-2 text-xs font-semibold text-teal-100">Chen Zixi</a>
+            <a href="#boss-gallery" className="rounded-full border border-teal-400/60 px-4 py-2 text-xs font-semibold text-teal-100">Thư viện boss</a>
             <Link
               href="/vn/guides/bosses#faq"
               className="rounded-full border border-emerald-400/50 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-100 hover:border-emerald-300/70"
             >
-              Boss FAQ
+              Hỏi đáp về boss
             </Link>
             <Link
               href="/vn/guides/patch-notes"
               className="rounded-full border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-100 hover:border-emerald-300/60"
             >
-              Patch notes mới
+              Ghi chú cập nhật
             </Link>
             <Link
               href="/guides/tier-list"
               className="rounded-full border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-100 hover:border-emerald-300/60"
             >
-              Tier list
+              Bảng xếp hạng (EN)
             </Link>
           </div>
           <p className="mt-3 text-xs text-slate-400 sm:text-sm">
@@ -166,14 +163,16 @@ export default function BossesPage() {
         </div>
       </section>
 
+      <HangzhouDirectoryRoutes locale="vi" directory="bosses" />
+
       <section className="space-y-6 rounded-3xl border border-amber-400/30 bg-amber-500/10 p-6 shadow-lg shadow-amber-950/30">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">Lịch sử patch đã xác minh</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">Lịch sử cập nhật · Tháng 5/2026</p>
           <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-            Các tìm kiếm về boss và dungeon nên được cập nhật trước.
+            Ghost Master và boss phụ bản đã thay đổi thế nào?
           </h2>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Không phải mục nào cũng đã có trang boss riêng. Đây là các ứng viên guide ưu tiên khi có cơ chế, ảnh chụp màn hình và phần thưởng ổn định.
+            Các ghi chú lưu từ Version 2.1 (2026-08-26) giúp người chơi đối chiếu với hướng dẫn cũ. Xem nguồn chính thức ở từng mục để biết phạm vi cập nhật.
           </p>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
@@ -193,14 +192,13 @@ export default function BossesPage() {
                 </a>
               </div>
               <h3 className="mt-3 text-base font-semibold text-slate-50">{item.label}</h3>
-              <p className="mt-1 text-xs text-slate-400">Search intent: {item.searchIntent}</p>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.detail}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="space-y-6 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
+      <section id="boss-gallery" className="scroll-mt-24 space-y-6 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
           Thư viện boss và chủ đề nhanh.
         </h2>
@@ -256,9 +254,9 @@ export default function BossesPage() {
             </p>
           </div>
           <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-            <p className="font-semibold text-slate-50">Cần theo dõi boss nào sau bản cập nhật?</p>
+            <p className="font-semibold text-slate-50">Làm sao để nhận ảnh đại diện Chen Zixi?</p>
             <p className="mt-1 text-slate-300">
-              Ghost Master, Hero&apos;s Realm, Sword Trial, Sandstorm Tavern và Sunken City Lake là các tìm kiếm boss, dungeon đang được ưu tiên.
+              Mở Trial → Sword Forge và kiểm tra yêu cầu của thử thách. Thông báo chính thức liệt kê ảnh đại diện trong phần thưởng thử thách.
             </p>
           </div>
         </div>

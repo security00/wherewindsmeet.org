@@ -1,3 +1,4 @@
+import { BellstrikePractice } from "@/components/guides/BellstrikeGuide";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
@@ -8,20 +9,20 @@ import { currentWeaponRoster, weaponTierMeta } from "@/lib/weaponTierData";
 const baseUrl = "https://wherewindsmeet.org";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Best Builds – PVE & PVP Loadouts",
+  title: "Where Winds Meet Builds – Dual Spears, PvE & PvP",
   description:
-    "Flexible Where Winds Meet builds for PVE and PVP with smart stat spreads, weapon pairings, and rotation tips tuned to real players.",
+    "Practise two Dual Spears combos, see what fills Spear Momentum and decide which part of your PvE or PvP build to change first.",
   alternates: buildHreflangAlternates("/guides/builds"),
   openGraph: {
-    title: "Where Winds Meet Best Builds – PVE & PVP Loadouts",
+    title: "Where Winds Meet Builds – Dual Spears, PvE & PvP",
     description:
-      "Flexible Where Winds Meet builds for PVE and PVP with smart stat spreads, weapon pairings, and rotation tips tuned to real players.",
+      "Practise two Dual Spears combos, see what fills Spear Momentum and decide which part of your PvE or PvP build to change first.",
     url: `${baseUrl}/guides/builds`,
   },
   twitter: {
-    title: "Where Winds Meet Best Builds – PVE & PVP Loadouts",
+    title: "Where Winds Meet Builds – Dual Spears, PvE & PvP",
     description:
-      "Flexible Where Winds Meet builds for PVE and PVP with smart stat spreads, weapon pairings, and rotation tips tuned to real players.",
+      "Practise two Dual Spears combos, see what fills Spear Momentum and decide which part of your PvE or PvP build to change first.",
   },
 };
 
@@ -62,7 +63,7 @@ const postPatchChecks = [
   {
     title: "Reset the stat plan",
     detail:
-      "Use cheaper Martial Art Reset and lower Inner Way Conversion costs when your core damage stat no longer matches your weapon pair.",
+      "Compare your main damage stat with the pair you actually use. Check the current in-game reset cost before spending resources.",
     href: "/guides/pvp-tier-list#arena-rank-checklist",
   },
 ];
@@ -75,7 +76,7 @@ export default function BuildsPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/guides/builds`,
-      dateModified: weaponTierMeta.updatedAt,
+      dateModified: "2026-12-30",
     },
     {
       "@context": "https://schema.org",
@@ -163,22 +164,13 @@ export default function BuildsPage() {
       </section>
 
       <div className="mx-auto max-w-7xl space-y-16 px-6 sm:px-8">
-        {/* Intro Text */}
-        <section className="mx-auto max-w-3xl text-center">
-          <p className="text-base leading-relaxed text-slate-300 font-sans">
-            This page gathers flexible setups focusing on options that remain fun
-            even when balance patches shift the meta. Instead of forcing you into
-            one narrow route, each guide explains core principles so you can
-            tweak details without losing its identity.
-          </p>
-          <div className="divider-ink" />
-        </section>
+        <BellstrikePractice language="en" />
 
         <section id="post-patch-build-check" className="space-y-5 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-6 shadow-lg shadow-emerald-950/30">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">
-                {weaponTierMeta.gameVersion} build decision · evidence checked {weaponTierMeta.updatedAt}
+                Older weapon comparison · {weaponTierMeta.gameVersion} · {weaponTierMeta.updatedAt}
               </p>
               <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
                 Post-patch build check: keep, adjust, or reset.
@@ -196,9 +188,7 @@ export default function BuildsPage() {
             rebuild instantly; first decide whether the patch changed your weapon, your stat plan, or only your comfort settings.
           </p>
           <p className="rounded-2xl border border-amber-400/25 bg-amber-500/10 p-4 text-xs leading-5 text-amber-50">
-            This page uses the same {currentWeaponRoster.length}-weapon, versioned evidence source as the main tier and
-            PvP pages. It does not label a build S/A/B until a current matched-build test is stored; the examples below
-            are playstyle templates, not a comparative power order.
+            The linked comparison covers {currentWeaponRoster.length} weapon families from that version. Use the examples below to try different roles. The comparison predates Bellstrike - Bolt.
           </p>
           <div className="grid gap-4 md:grid-cols-3">
             {postPatchChecks.map((item) => (
@@ -388,7 +378,7 @@ export default function BuildsPage() {
                 Bleed-focused Sword + Spear
               </p>
               <p className="text-xs leading-relaxed text-slate-400 group-hover:text-slate-300 transition-colors font-sans">
-                High-APM setup that stacks DoTs before detonating. Demands strict rotations but offers ceiling damage.
+                Before adding a long sequence, check whether you can keep the bleed effect active while moving out of danger.
               </p>
             </article>
 
