@@ -1,5 +1,6 @@
 'use client';
 
+import { JiangnanChecklist } from "@/components/guides/RewardPlanner";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -134,7 +135,7 @@ const UI_TEXT: Record<
     links: [
       { label: "Reset timer →", href: "/tools/reset-timer" },
       { label: "Interactive map →", href: "/tools/interactive-map" },
-      { label: "Active codes →", href: "/guides/codes" },
+      { label: "Redeem codes →", href: "/guides/codes" },
       { label: "News →", href: "/news" },
     ],
     weekdays: {
@@ -164,7 +165,7 @@ const UI_TEXT: Record<
     links: [
       { label: "Reset timer →", href: "/vn/tools/reset-timer" },
       { label: "Bản đồ tương tác →", href: "/vn/tools/interactive-map" },
-      { label: "Code →", href: "/guides/codes" },
+      { label: "Cách nhập code →", href: "/vn/guides/codes" },
       { label: "Tin tức →", href: "/vn/news" },
     ],
     weekdays: {
@@ -194,7 +195,7 @@ const UI_TEXT: Record<
     links: [
       { label: "Reset Timer →", href: "/de/tools/reset-timer" },
       { label: "Interaktive Karte →", href: "/de/tools/interactive-map" },
-      { label: "Aktive Codes →", href: "/guides/codes" },
+      { label: "Codes einlösen →", href: "/de/guides/codes" },
       { label: "News →", href: "/de/news" },
     ],
     weekdays: {
@@ -267,6 +268,21 @@ const clearChecks = (items: ChecklistItem[]) => items.map((item) => ({ ...item, 
 export function ChecklistTool() {
   const pathname = usePathname();
   const language = detectLanguage(pathname);
+  return (
+    <div className="space-y-5">
+      <details id="jiangnan-checklist" className="scroll-mt-24 rounded-3xl border border-emerald-500/40 bg-emerald-950/20 px-4 py-2">
+        <summary className="cursor-pointer py-3 font-semibold text-emerald-200">
+          {language === "vi" ? "Lần đầu đến Giang Nam" : language === "de" ? "Erster Besuch in Jiangnan" : "First visit to Jiangnan"}
+        </summary>
+        <JiangnanChecklist language={language} />
+      </details>
+      <RecurringChecklist language={language} />
+    </div>
+  );
+}
+
+// The exploration guide must remain available before browser storage is ready.
+function RecurringChecklist({language}: { language: LanguageCode }) {
   const ui = UI_TEXT[language];
 
   const { settings, updateDailyResetTime, updateWeeklyResetWeekday } = useResetSettings();

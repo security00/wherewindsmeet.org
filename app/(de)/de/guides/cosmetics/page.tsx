@@ -1,12 +1,12 @@
+import { WardrobeGuide } from "@/components/guides/RewardPlanner";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import Link from "next/link";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
-  title: "Kosmetik & Appearance Sets | Where Winds Meet (DE)",
-  description:
-    "Outfits, Färbungen, Accessoires und Stil-Tipps – woher sie kommen, wie man sie kombiniert und welche kostenlosen Optionen es gibt.",
+  title: "Where Winds Meet Kosmetik – Outfits und Eventfristen",
+  description: "Vergleiche Steps of Spring, Dragon’s Vigil und andere Looks. Filtere nach Freischaltung, merke dir Favoriten und prüfe die Fristen vor dem Tausch.",
   alternates: buildHreflangAlternates("/guides/cosmetics", { canonicalLanguage: "de" }),
 };
 
@@ -26,17 +26,17 @@ export default function CosmeticsPage() {
         <div className="relative space-y-3">
           <p className="text-xs uppercase tracking-wide text-emerald-300">Appearance & Style</p>
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            Kosmetik-Guide: Outfits, Färbungen, Accessoires.
+            Where Winds Meet Kosmetik – Outfits und Eventfristen
           </h1>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Kurzer Überblick zu Stiloptionen und Quellen. Kombiniere kostenlose Routen mit Event-/Shop-Pieces, damit dein Wanderer zu jedem Anlass passt.
+            Vergleiche Steps of Spring, Dragon’s Vigil und andere Looks. Filtere nach Freischaltung, merke dir Favoriten und prüfe die Fristen vor dem Tausch.
           </p>
           <div className="flex flex-wrap gap-3 text-xs">
             <Link href="/de/guides/free-outfits" className="rounded-full border border-emerald-400/60 bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-100 hover:border-emerald-300/80">
               Gratis-Outfits
             </Link>
-            <Link href="/guides/codes" className="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 font-semibold text-slate-100 hover:border-emerald-300/60">
-              Aktive Codes
+            <Link href="/de/guides/codes" className="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 font-semibold text-slate-100 hover:border-emerald-300/60">
+              WWM-Codes
             </Link>
             <Link href="/de/guides/flicker-of-faces" className="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 font-semibold text-slate-100 hover:border-emerald-300/60">
               Flicker of Faces
@@ -47,6 +47,8 @@ export default function CosmeticsPage() {
           </div>
         </div>
       </section>
+
+      <WardrobeGuide language="de" />
 
       <section className="grid gap-4 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60 md:grid-cols-2">
         <div className="space-y-2">

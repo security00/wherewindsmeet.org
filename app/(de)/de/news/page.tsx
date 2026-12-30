@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
+import { JiangnanUpdate } from "@/components/JiangnanUpdate";
+import { JIANGNAN_UPDATE_DATE } from "@/lib/jiangnan-update";
 import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import Link from "next/link";
 import type { NewsType } from "@/lib/news";
-import { latestNewsDate, newsItems } from "@/lib/news.de";
+import { newsItems } from "@/lib/news.de";
 import { OfficialNewsCard } from "@/components/news/OfficialNewsCard";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 const baseUrl = "https://wherewindsmeet.org";
 
+const title = "Where Winds Meet News | Jiangnan und Blood and Silk";
+const description =
+  "Was die Entwickler am 29. Dezember über Blood and Silk verraten haben. Dazu der Start von Jiangnan auf den globalen Servern und frühere Ankündigungen.";
+
 export const metadata: Metadata = {
-  title: "Where Winds Meet Nachrichten, Roadmap & Patch Notes (DE)",
-  description:
-    "Kuratiertes Where Winds Meet News-Feed mit Datum, Typ und Quellenlink. Offizielle englische Titel bleiben unverändert gekennzeichnet.",
+  title,
+  description,
   alternates: buildHreflangAlternates("/news", { canonicalLanguage: "de" }),
   openGraph: {
-    title: "Where Winds Meet Nachrichten & Updates (DE)",
-    description:
-      "Roadmap, Balance-Patches, Bugfixes und Events mit klarer Kennzeichnung der offiziellen englischen Titel und Quellen.",
+    title,
+    description,
     url: `${baseUrl}/de/news`,
     locale: "de_DE",
   },
-  twitter: {
-    title: "Where Winds Meet News (DE)",
-    description:
-      "Deutscher Überblick über aktuelle Where Winds Meet Ankündigungen, Patch Notes und die Roadmap.",
-  },
+  twitter: { title, description },
 };
 
 export default function NewsPage() {
@@ -46,7 +46,7 @@ export default function NewsPage() {
 
   const sortedNews = newsItems;
 
-  const lastUpdatedLabel = `Aktualisiert: ${formatDateDe(latestNewsDate)}`;
+  const lastUpdatedLabel = `Aktualisiert: ${formatDateDe(JIANGNAN_UPDATE_DATE)}`;
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -54,7 +54,7 @@ export default function NewsPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/de/news`,
-      dateModified: latestNewsDate,
+      dateModified: JIANGNAN_UPDATE_DATE,
     },
     {
       "@context": "https://schema.org",
@@ -67,48 +67,43 @@ export default function NewsPage() {
   ];
 
   const roadmapBlock = {
-    title: "Roadmap / Nächste Updates (Beobachtungsliste)",
+    title: "Roadmap und frühere Änderungen",
     summary:
-      "Letzter geprüfter Stand: Version 2.4 [Across Autumn Waters]. Hutuo ist seit dem Update am 13. November offen. Details und Quellen auf der englischen News-Seite. Version 2.1 mit den Patch Notes vom 5. September und der Übersicht zum 3. September steht vor den datierten 27.-August-, 20.-August-, Version-2.0-, Version-1.8-, Palace-, Xbox-, Hexi- und Qinchuan-Notizen.",
-    updated: lastUpdatedLabel,
+      "Für kommende Termine prüfe die offiziellen Ankündigungen. Die verlinkten Guides helfen bei Fragen zu Bossen und Quests.",
     links: [
-      { href: "/guides/tier-list", label: "China-Tierliste & Balance-Notizen" },
+      { href: "/guides/tier-list", label: "Tierliste und Balance (Englisch)" },
       { href: "/de/guides/bosses", label: "Bossliste & Änderungen" },
       { href: "/guides/unholy-prophecy", label: "An Unholy Prophecy (Quest-Fixes)" },
       { href: "/de/guides/woven-with-malice", label: "Woven with Malice (Zeitschranken)" },
     ],
   };
 
-  const searchIntentWatchlist = [
+  const relatedGuides = [
     {
       title: "Vorschau auf kommende Ziehungen und Belohnungen",
-      query: "wwm future draw preview",
       action:
-        "Zuerst die offizielle News-Liste prüfen, dann Spieler zu Kosmetik, Gratis-Outfits, Codes und Event-Belohnungen führen, sobald die Ziehung bestätigt ist.",
+        "Prüfe in der Ankündigung zur jeweiligen Ziehung die Laufzeit und welche Währung du brauchst.",
       href: "/de/guides/cosmetics",
       cta: "Kosmetik-Hub",
     },
     {
       title: "Arena-Ränge und Tierlisten-Prüfung",
-      query: "wwm arena ranks",
       action:
-        "Haupt-Tierliste, PVP-Tierliste, Waffen-Tierliste und Patch Notes eng verlinken, damit Rank-Climber schnell von Suche zu Build-Entscheidung kommen.",
-      href: "/guides/tier-list#arena-ranks",
-      cta: "Hinweise zu Arena-Rängen",
+        "Vergleiche Duelle auf derselben Rangstufe. Prüfe die Waffen deines Gegners und deine Latenz, bevor du deinen Build änderst.",
+      href: "/guides/pvp-tier-list#arena-rank-checklist",
+      cta: "Arena-Ergebnisse prüfen (Englisch)",
     },
     {
       title: "Kommende Abschwächungen und Balance-Beobachtung",
-      query: "upcoming nerf wwm",
       action:
-        "Keine Änderung als bestätigt markieren, bis sie in den offiziellen Hinweisen steht. Danach zu Path Balance, Wartung und Karten zu Patch-Auswirkungen weiterleiten.",
+        "Prüfe vor dem Waffenwechsel, ob die Patch Notes eine Änderung an deiner Fertigkeit bestätigen.",
       href: "/de/guides/patch-notes#upcoming-nerfs",
       cta: "Balance-Beobachtung",
     },
     {
       title: "Namensvarianten von Mistveil / Mist-Shrouded Prison",
-      query: "mistveil prison",
       action:
-        "Mistveil Prison als Suchvariante von Mist-Shrouded Prison behandeln und zur Truhenroute, den Schleifenmarkierungen und den Schritten zum Endschatz führen.",
+        "Folge der Truhenroute durch das Gefängnis und merke dir die Markierungen für den Rückweg.",
       href: "/de/guides/mist-shrouded-prison#mistveil-prison",
       cta: "Gefängnisroute",
     },
@@ -122,7 +117,7 @@ export default function NewsPage() {
       />
       <HomeHubBacklink language="de" />
 
-      <section className="relative overflow-hidden rounded-3xl border border-slate-800/60 bg-slate-950/40 p-8 shadow-2xl backdrop-blur-md bg-texture-noise">
+      <section className="relative overflow-hidden rounded-3xl border border-slate-800/60 bg-slate-950/40 p-4 sm:p-8 shadow-2xl backdrop-blur-md bg-texture-noise">
         <div className="pointer-events-none absolute inset-0">
           <CdnImage
             src="/background/6.webp"
@@ -139,39 +134,32 @@ export default function NewsPage() {
 
         <div className="relative space-y-6 z-10 max-w-3xl">
           <h1 className="text-balance text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl font-serif">
-            Aktuelle <span className="text-ink-gold">Where Winds Meet</span> News & Artikel.
+            <span className="text-ink-gold">Where Winds Meet</span> – Neues aus Jiangnan
           </h1>
-          <div className="space-y-4 text-slate-200/90 font-sans text-lg leading-relaxed">
-            <p>
-              Hier listen wir offizielle Ankündigungen, Roadmap-Beiträge, Launch-Guides, Systemhinweise und Beta-Notizen.
-              Die englischen Originaltitel bleiben sichtbar; jede Karte kennzeichnet die Quellsprache und verlinkt zur offiziellen Meldung.
-            </p>
-            <p>
-              Wenn du nur schnell <span className="font-semibold text-emerald-400">Patch Notes</span> überfliegen oder die
-              <span className="font-semibold text-emerald-400"> Roadmap</span> prüfen willst, findest du hier Datum, Typ und Quelle auf einen Blick.
-            </p>
+          <p className="text-base leading-relaxed text-slate-200">
+            Im Entwicklerbrief vom 29. Dezember geht es um die erste Kampagne in Jiangnan. Die{" "}
+            <Link href="/de/guides/patch-notes#version-2-5-2" className="text-emerald-300 underline underline-offset-4">
+              Patch Notes zu Version 2.5.2
+            </Link>{" "}
+            fassen die Änderungen am Spiel zusammen.
+          </p>
+          <p className="text-xs font-semibold text-emerald-200">{lastUpdatedLabel}</p>
+          <div id="next-update">
+            <JiangnanUpdate locale="de" />
           </div>
 
-          <div
-            id="next-update"
-            className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-50 shadow-inner shadow-emerald-900/40"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <p className="font-semibold">Letzter geprüfter Stand: Version 2.4 [Across Autumn Waters]</p>
-              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-100">
-                {lastUpdatedLabel}
-              </span>
-            </div>
+          <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-50 shadow-inner shadow-emerald-900/40">
+            <h2 className="font-semibold">Rückblick auf die Versionen 2.1 bis 2.4 · 2026</h2>
             <p className="mt-2 text-emerald-100/90">
-              Hutuo ist seit dem Update am 13. November offen. Details und Quellen auf der englischen News-Seite.
+              Mit Version 2.4 öffnete Hutuo am 13. November.
               Die frühere{' '}
               <a href="https://store.steampowered.com/news/app/3564740/view/1846651706675921" target="_blank" rel="noopener noreferrer" className="underline">Übersicht zu Version 2.3 vom 15. Oktober</a>
               {' '}bleibt als Historie (Qingzhou – Eastern Peak, Waist Drum, Silkbind – Wings, Inkbound Order).
             </p>
             <p className="mt-2 text-emerald-100/90">
-              Vorherige Version: die{' '}
+              Im September erschienen die{' '}
               <a href="https://store.steampowered.com/news/app/3564740/view/1843481262704696" target="_blank" rel="noopener noreferrer" className="underline">Patch Notes zu Version 2.2 vom 16. September</a>
-              {' '}(Gilden-Verbesserungen, Fehlerbehebungen; der Eingang zum Reflection Temple ist vorübergehend geschlossen und öffnet wieder, sobald Jiangnan erscheint – der Fortschritt bleibt erhalten) und die{' '}
+              {' '}(Gilden, Fehlerbehebungen und die damalige vorübergehende Schließung des Reflection Temple mit gesichertem Fortschritt) und die{' '}
               <a href="https://store.steampowered.com/news/app/3564740/view/1843481262704691" target="_blank" rel="noopener noreferrer" className="underline">Übersicht zu Version 2.2 [Perilous Eminence]</a>
               {' '}mit dem Hidden-Mountain-Hauptkapitel Bringer of Embers und dem Extraktionsmodus Transdust Ruins ab 23. September.
               Version 2.1 mit den{' '}
@@ -181,7 +169,7 @@ export default function NewsPage() {
               {' '}sowie ältere Versionen bleiben darunter als datierter Rückblick.
             </p>
             <p className="mt-2 text-emerald-100/90">
-              Neu zu Version 2.3:{' '}
+              Weitere Meldungen zu Version 2.3:{' '}
               <a href="https://www.wherewindsmeetgame.com/news/official/FriendsFromAfarPatchNotes.html" target="_blank" rel="noopener noreferrer" className="underline">Patch Notes vom 15. Oktober</a>
               {' '}(u. a. Transdust Ruins ganztägig, AFK-Erkennung, Lager ab Lv. 20),{' '}
               <a href="https://www.wherewindsmeetgame.com/news/official/1016patchnotes.html" target="_blank" rel="noopener noreferrer" className="underline">Patch Notes vom 16. Oktober</a>
@@ -191,13 +179,13 @@ export default function NewsPage() {
             </p>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
               <Link href="/guides/tier-list" className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80">
-                Tierliste (China-Perspektive)
+                Tierliste (Englisch)
               </Link>
               <Link href="/de/guides/bosses" className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80">
                 Boss-Änderungen
               </Link>
-              <Link href="/guides/codes" className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80">
-                Neueste Codes
+              <Link href="/de/guides/codes" className="rounded-full border border-emerald-400/60 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/80">
+                WWM-Codes
               </Link>
             </div>
           </div>
@@ -208,9 +196,7 @@ export default function NewsPage() {
           >
             <div className="flex items-center justify-between gap-2">
               <p className="font-semibold">{roadmapBlock.title}</p>
-              <span className="rounded-full bg-slate-800/80 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-200">
-                {roadmapBlock.updated}
-              </span>
+              <a href="https://www.wherewindsmeetgame.com/news/" className="text-emerald-300 underline underline-offset-4">Offizielle Meldungen (Englisch)</a>
             </div>
             <p className="mt-2 text-slate-300">{roadmapBlock.summary}</p>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
@@ -230,24 +216,14 @@ export default function NewsPage() {
             id="organic-search-watch"
             className="rounded-2xl border border-blue-400/30 bg-blue-500/10 p-4 text-sm text-blue-50 shadow-inner shadow-blue-950/40"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold">Aktuelle Spielerfragen</p>
-              <span className="rounded-full bg-blue-500/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-blue-100">
-                Beobachtung
-              </span>
-            </div>
-            <p className="mt-2 text-blue-100/90">
-              Spieler suchen nach Future Draw Previews, Arena ranks, Patch-Note-Nerfs, Codes, Qinchuan-Routen, NPCs,
-              Kartenhilfe und Mist-Shrouded-Prison-Antworten. Dieser Block führt schnell zur passenden Seite.
-            </p>
+            <h2 className="font-semibold">Passende Guides zu den Updates</h2>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {searchIntentWatchlist.map((item) => (
+              {relatedGuides.map((item) => (
                 <Link
-                  key={item.query}
+                  key={item.href}
                   href={item.href}
                   className="rounded-xl border border-blue-300/30 bg-slate-950/70 p-3 transition hover:border-blue-200/70"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-blue-200">{item.query}</p>
                   <p className="mt-1 text-sm font-semibold text-slate-50">{item.title}</p>
                   <p className="mt-1 text-xs leading-5 text-slate-300">{item.action}</p>
                   <p className="mt-2 text-xs font-semibold text-emerald-300">{item.cta}</p>
@@ -257,6 +233,7 @@ export default function NewsPage() {
           </div>
 
           <div className="mt-8 space-y-4">
+            <h2 className="text-xl font-semibold text-slate-50">Archiv der offiziellen englischen Meldungen</h2>
             {sortedNews.map((item) => (
               <OfficialNewsCard
                 key={item.id}
@@ -272,7 +249,7 @@ export default function NewsPage() {
 
       <section className="rounded-3xl border border-slate-800/60 bg-slate-950/40 p-8 shadow-lg backdrop-blur-sm bg-texture-noise">
         <h2 className="text-balance text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl font-serif border-brush inline-block pb-2 mb-4">
-          Wie diese News-Seite in den Hub passt.
+          Quellen und Übersetzungen
         </h2>
         <div className="space-y-4 text-slate-300 font-sans leading-relaxed">
           <p>

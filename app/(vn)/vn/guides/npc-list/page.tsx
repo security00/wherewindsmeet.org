@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import Link from "next/link";
+import { HangzhouDirectoryRoutes } from "@/components/guides/HangzhouDirectoryRoutes";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 import npcPins from "@/public/guides/npc-list/pins-old-friends.json";
 import NpcMapClient, { type MapPin } from "@/app/(en)/guides/npc-list/NpcMapClient";
@@ -9,14 +10,14 @@ import { npcMapPath, npcPortraitPath } from "@/lib/npc-media";
 const baseUrl = "https://wherewindsmeet.org";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet NPC List - Vị trí Old Friends & Rewards",
+  title: "Danh sách NPC Where Winds Meet – Vị trí và Old Friends",
   description:
-    "Duyệt ảnh chụp biên tập có ngày về ghi chú vị trí NPC, bối cảnh Old Friends và câu AI Chat trong Where Winds Meet.",
+    "Tìm Old Friends theo tên, vùng hoặc địa điểm. Xem chân dung, chỉ đường từ ngày 24/6/2026 và mục riêng về nhiệm vụ Hàng Châu cùng Chen Zixi.",
   alternates: buildHreflangAlternates("/guides/npc-list", { canonicalLanguage: "vi" }),
   openGraph: {
-    title: "Where Winds Meet NPC List - Vị trí Old Friends & Rewards",
+    title: "Danh sách NPC Where Winds Meet – Vị trí và Old Friends",
     description:
-      "Ảnh chụp biên tập có ngày về ghi chú vị trí Old Friends và mẹo AI Chat.",
+      "Tìm Old Friends theo tên, vùng hoặc địa điểm. Xem chân dung, chỉ đường từ ngày 24/6/2026 và mục riêng về nhiệm vụ Hàng Châu cùng Chen Zixi.",
     url: `${baseUrl}/vn/guides/npc-list`,
     siteName: "Where Winds Meet Hub",
     images: [
@@ -32,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Where Winds Meet NPC List - Old Friends",
+    title: "Danh sách NPC Where Winds Meet – Vị trí và Old Friends",
     description:
-      "Ảnh chụp biên tập có ngày về ghi chú vị trí Old Friends và mẹo AI Chat.",
+      "Tìm Old Friends theo tên, vùng hoặc địa điểm. Xem chân dung, chỉ đường từ ngày 24/6/2026 và mục riêng về nhiệm vụ Hàng Châu cùng Chen Zixi.",
   },
 };
 
@@ -409,7 +410,7 @@ export default function NpcListPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/vn/guides/npc-list`,
-      dateModified: "2026-08-29",
+      dateModified: "2026-12-30",
     },
     {
       "@context": "https://schema.org",
@@ -441,17 +442,19 @@ export default function NpcListPage() {
               Ảnh chụp biên tập được xem lại lần cuối vào 2026-06-24. Đây không phải cơ sở dữ liệu trò chơi trực tiếp đầy đủ; hãy kiểm tra tên, đường đi, tương tác và phần thưởng trong client hiện tại.
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-50">
-              Where Winds Meet NPC List: vị trí Old Friends, rewards và AI Chat.
+              Danh sách NPC và vị trí Old Friends trong Where Winds Meet
             </h1>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-              Nếu bạn đang tìm Where Winds Meet NPC list, hãy bắt đầu với thư mục hình ảnh có ngày này. Trang giữ lại ghi chú vị trí biên tập, bối cảnh Old Friends, NPC không tương tác và câu AI Chat cho các NPC như Qin Caiwei.
+              Chọn vùng và địa điểm để xem các NPC ở gần nhau hoặc tìm theo tên. Nhấn vào kết quả để xem chân dung và chỉ đường. Nhiệm vụ Hàng Châu và Chen Zixi có mục riêng bên dưới.
             </p>
             <div className="flex flex-wrap gap-3">
+              <a href="#npc-finder" className="inline-flex min-h-11 items-center rounded-full bg-emerald-300 px-4 text-sm font-semibold text-slate-950">Tìm Old Friends</a>
+              <a href="#hangzhou-characters" className="inline-flex min-h-11 items-center rounded-full border border-teal-400/60 px-4 text-sm font-semibold text-teal-100">Nhiệm vụ Hàng Châu</a>
               <Link
                 href="#npc-directory"
                 className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-100 transition hover:border-emerald-300/80 hover:text-emerald-50"
               >
-                🗂️ Duyệt thư mục NPC có ngày
+                🗂️ Xem toàn bộ danh sách
               </Link>
               <Link
                 href="/vn/guides/qin-caiwei"
@@ -476,16 +479,14 @@ export default function NpcListPage() {
         </div>
       </section>
 
+      <HangzhouDirectoryRoutes locale="vi" directory="npc-list" />
+
       <section className="rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-6 shadow-lg">
         <div className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">
-            Trả lời nhanh cho người tìm kiếm
-          </p>
-          <h2 className="text-2xl font-bold text-slate-50">
-            Dùng trang này làm điểm bắt đầu cho ghi chú vị trí NPC, bối cảnh Old Friends hoặc câu AI Chat.
-          </h2>
+          <h2 className="text-2xl font-bold text-slate-50">NPC có mở trò chuyện để kết bạn không?</h2>
           <p className="max-w-3xl text-sm leading-relaxed text-emerald-50/90">
-            Trang này được viết cho các truy vấn phổ biến: NPC ở đâu, có tính là Old Friend không, nhận được phần thưởng gì, và nên gõ gì khi AI Chat không chấp nhận câu trả lời ngắn.
+            Nếu bạn chỉ có thể mua đồ hay dùng dịch vụ, hãy xem{" "}
+            <a className="text-emerald-200 underline underline-offset-4" href="#non-interactable-npcs-no-ai-chat">danh sách NPC dịch vụ không có AI Chat</a>.
           </p>
         </div>
         <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -555,7 +556,7 @@ export default function NpcListPage() {
       <section id="npc-map" className="space-y-4 rounded-3xl border border-cyan-400/30 bg-slate-950/70 p-6 shadow-lg">
         <div className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-cyan-200">Tham chiếu hình ảnh đã được phép · ảnh chụp có ngày</p>
-          <h2 className="text-2xl font-bold text-slate-50">Tham chiếu hình ảnh Old Friends có thể tìm kiếm</h2>
+          <h2 className="text-2xl font-bold text-slate-50">Tìm vị trí và chân dung Old Friends</h2>
           <p className="text-sm leading-relaxed text-slate-300">
             Bản ghi và chân dung thuộc ảnh chụp biên tập ngày 2026-06-24. Bản đồ tổng hợp lớn chỉ tải khi bạn yêu cầu và cố ý không chồng pin vì tọa độ nhập chưa được hiệu chỉnh theo ảnh này.
           </p>
@@ -566,9 +567,9 @@ export default function NpcListPage() {
           uiText={{
             regionLabel: "Khu vực",
             allOption: "Tất cả",
-            searchLabel: "Tìm theo tên NPC",
+            searchLabel: "Tên NPC hoặc địa điểm",
             searchPlaceholder: "Tìm NPC…",
-            showingPrefix: "Đang hiện",
+            showingPrefix: "Tìm thấy",
             showingSuffix: "bản ghi",
             mapAlt: "Ảnh chụp bản đồ Old Friends có ngày trong Where Winds Meet",
             closeAriaLabel: "Đóng",
@@ -581,7 +582,10 @@ export default function NpcListPage() {
             hideMap: "Ẩn bản đồ tham chiếu",
             mapDisclosure: "Bản đồ tổng hợp là tham chiếu hình ảnh có ngày. Không chồng pin NPC vì tọa độ nhập chưa được hiệu chỉnh theo ảnh này.",
             selectPrompt: "Chọn một kết quả để chỉ tải một chân dung.",
-            resultLimitSuffix: "Hiển thị 24 kết quả đầu; hãy thu hẹp tìm kiếm để tìm NPC khác.",
+            areaLabel: "Địa điểm",
+            more: "Xem thêm NPC",
+            reset: "Xóa bộ lọc",
+            noMatch: "Danh sách Old Friends chưa có kết quả phù hợp. Thử nhập một phần tên hoặc xóa bộ lọc.",
           }}
           imagePreviewUiText={{
             instruction: "Cuộn hoặc dùng nút để thu phóng; bấm nền để đóng",
@@ -648,7 +652,7 @@ export default function NpcListPage() {
         </ul>
       </section>
 
-      <section className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-6 shadow-lg space-y-4">
+      <section id="non-interactable-npcs-no-ai-chat" className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-6 shadow-lg space-y-4">
         <div className="flex items-center gap-2">
           <span className="text-xl">🚫</span>
           <h3 className="text-2xl font-bold text-slate-50">NPC không AI Chat (chỉ dịch vụ)</h3>

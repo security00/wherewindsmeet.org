@@ -3,20 +3,25 @@ import Link from "next/link";
 import { HomeMainKeywordSections } from "@/components/HomeMainKeywordSections";
 import JianghuMapClient from "@/components/JianghuMapClient";
 import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
-import { getContentFreshness } from "@/lib/contentFreshness";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
-const freshness = getContentFreshness("/");
+const title = "Where Winds Meet Guides | Interactive Map, Builds & Tier Lists";
+const description =
+  "Find quest walkthroughs, compare weapons for bosses and Arena duels, and plan your next route with the Where Winds Meet interactive map.";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet: Codes, Redeem Codes & Guides",
-  description:
-    "Where Winds Meet is the free-to-play wuxia RPG. Where Winds Meet codes and Where Winds Meet redeem codes for December 2026, plus the map, NPC list, weapons, and news.",
+  title,
+  description,
   alternates: buildHreflangAlternates("/"),
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["https://static.wherewindsmeet.org/background/bg.jpg"],
+  },
   openGraph: {
-    title: "Where Winds Meet: Codes, Redeem Codes & Guides",
-    description:
-      "Where Winds Meet is the free-to-play wuxia RPG. Where Winds Meet codes and Where Winds Meet redeem codes for December 2026, plus the map, NPC list, weapons, and news.",
+    title,
+    description,
     url: "https://wherewindsmeet.org/",
     images: [
       {
@@ -42,14 +47,12 @@ export default function Home() {
       <section className="rounded-3xl border border-amber-400/25 bg-amber-500/10 p-6 shadow-xl shadow-slate-950/30 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">High-volume search paths</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">Quick start</p>
             <h2 className="mt-2 text-2xl font-bold text-slate-50 sm:text-3xl">
-              Start with the Where Winds Meet pages that match broad search intent.
+              What do you want to do first?
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Very specific quest pages can rank but stay quiet when demand fades. These hubs target the larger searches:
-              download and platforms, roadmap and upcoming updates, codes, tier lists, builds, map routes, and beginner setup.
-              Use the curated Where Winds Meet videos page when you want visual context, then verify current changes against official news.
+              Check which platforms support your account, choose a weapon for your first boss, or find the menu for redeeming rewards.
             </p>
           </div>
           <Link
@@ -74,12 +77,12 @@ export default function Home() {
             {
               title: "Codes & rewards",
               href: "/guides/codes",
-              desc: "Current code candidates, expired-code warnings, redeem steps, and event reward notes.",
+              desc: "Find the Hutuo code, check community reports and collect rewards from Mail.",
             },
             {
               title: "PVE / PVP tier list",
               href: "/guides/tier-list#pve-pvp-tier-list",
-              desc: "Broad tier-list entry for PVE, PVP, arena ranks, weapons, builds, and Path Balance checks.",
+              desc: "Choose a weapon for boss damage, ranged fights or Arena duels.",
             },
             {
               title: "Fresh 2026 videos",
@@ -103,7 +106,7 @@ export default function Home() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)] lg:items-start">
           <div className="space-y-6">
             <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Version 2.4 <span className="text-ink-gold">Guides Hub</span>
+              Returning player <span className="text-ink-gold">guides</span>
             </h2>
             <div className="space-y-4 text-slate-300 leading-relaxed">
             <p>
@@ -114,16 +117,15 @@ export default function Home() {
               and free exploration.
             </p>
             <p>
-              This Where Winds Meet refresh is checked for {freshness?.gameVersion ?? "Version 2.4"} and collects
-              guides, builds, latest patch notes, fresh videos, and the official Hutuo code 1113HUTUOGO to help returning
-              players catch up from older Hexi, Liangzhou, and Qinchuan assumptions without guessing from outdated pages.
+              Returning after Hexi, Liangzhou or Qinchuan? Check the quest requirements before heading to Hutuo
+              and compare your weapon skills with the balance notes for the version you play.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/guides/one-leaf-one-life"
                 className="inline-flex items-center gap-2 rounded-full border border-emerald-400/60 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:border-emerald-300/80 hover:text-emerald-100"
               >
-                🍂 One Leaf, One Life quest — hottest search, full walkthrough
+                🍂 One Leaf, One Life quest walkthrough
               </Link>
               <Link
                 href="/guides/wall-puzzle"
@@ -165,7 +167,7 @@ export default function Home() {
       <section className="rounded-3xl border border-emerald-500/20 bg-emerald-500/5 p-5 shadow-lg shadow-emerald-900/30">
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-sm font-semibold text-emerald-100">
-              Quick picks ({freshness?.gameVersion ?? "Version 2.4"} refresh)
+            Quick picks
           </p>
           <div className="flex flex-wrap gap-2 text-xs">
             <Link
@@ -184,7 +186,7 @@ export default function Home() {
               href="/guides/codes"
               className="rounded-full border border-amber-500/60 bg-amber-500/10 px-3 py-1 font-semibold text-amber-50 hover:border-amber-300/70"
             >
-              Palace-era reported codes
+              Hutuo code and redemption steps
             </Link>
             <Link
               href="/guides/bosses"
@@ -214,7 +216,7 @@ export default function Home() {
               href="/guides/tier-list"
               className="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 font-semibold text-slate-100 hover:border-emerald-300/60"
             >
-              WWM arena ranks
+              Arena and boss weapon picks
             </Link>
             <Link
               href="/guides/imperial-decree"
@@ -248,7 +250,7 @@ export default function Home() {
             </Link>
           </div>
           <p className="mt-3 w-full text-xs text-emerald-50/80">
-            Fast path for active searches: Where Winds Meet Version 2.4 news, Hutuo, Bellstrike - Bolt, Friends from Afar, Qingzhou, Version 2.2 Perilous Eminence, Hidden Mountain, Gauntlets, WWM arena ranks, Path Balance history, weapon tier lists, active codes, Qinchuan and Hexi catch-up, bosses, Imperial Decree, and Mistveil Prison aliases.
+            Returning for Hutuo? Start with the unlock requirements, then check the balance notes and compare weapon builds for your next fight.
           </p>
         </div>
       </section>
@@ -318,11 +320,10 @@ export default function Home() {
       <section className="rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 sm:p-8 shadow-2xl shadow-slate-950/40 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-wide text-emerald-300">Trending now</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-50">Where Winds Meet guides players search for</h2>
-            <p className="text-xs text-amber-200 mt-1">Freshness pass: Version 2.4 Across Autumn Waters (November 13 Hutuo update, November 22 and November 26 overviews), with Version 2.3 Friends from Afar (October 15) and Version 2.2 kept as history.</p>
+            <p className="text-xs uppercase tracking-wide text-emerald-300">Guide library</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-50">Quests, builds and rewards</h2>
+            <p className="text-xs text-amber-200 mt-1">Some walkthroughs cover Version 2.4 Across Autumn Waters or Version 2.3 Friends from Afar. Check the guide date before relying on an event deadline.</p>
           </div>
-          <span className="text-xs text-slate-400">Updated with Google Trends keywords</span>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -342,7 +343,7 @@ export default function Home() {
             {
               title: "Patch Notes / Upcoming Nerfs",
               href: "/guides/patch-notes#upcoming-nerfs",
-              desc: "Balance watch for upcoming nerf searches: Path Balance, Arena rank impact, reset costs, and boss comfort fixes.",
+              desc: "Review balance changes, reset costs and fixes for boss fights.",
               tag: "Nerf Watch",
             },
             {
@@ -354,7 +355,7 @@ export default function Home() {
             {
               title: "One Leaf, One Life",
               href: "/guides/one-leaf-one-life",
-              desc: "Most-searched Lost Chapter: start trigger, white-leaf side quests, puzzles, and Gold Leaf epilogue.",
+              desc: "Lost Chapter walkthrough: start trigger, white-leaf side quests, puzzles, and Gold Leaf epilogue.",
               tag: "Trending",
             },
             {
@@ -394,15 +395,15 @@ export default function Home() {
               tag: "Encounter",
             },
             {
-              title: "Active Codes",
+              title: "WWM redeem codes",
               href: "/guides/codes",
-              desc: "Palace-era reported codes, disabled leaked-code warning, rewards, and redeem steps.",
+              desc: "Check the Hutuo code's official source, see where to enter it and claim rewards from Mail.",
               tag: "Rewards",
             },
             {
               title: "Tier Lists",
               href: "/guides/tier-list",
-                    desc: "Versioned WWM arena ranks, PVP/PVE rankings, and weapon tiers cross-checked against the patch history.",
+                    desc: "Versioned Arena and boss weapon picks, PVP/PVE rankings, and weapon tiers cross-checked against the patch history.",
               tag: "Meta",
             },
           ].map((item) => (
@@ -438,7 +439,7 @@ export default function Home() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {[
             {
-              title: "Version 2.4 Across Autumn Waters (current)",
+              title: "Version 2.4 Across Autumn Waters (November)",
               href: "/guides/patch-notes",
               desc: "November 13: Hutuo opens. November 26 (05:00–10:00 UTC+8): Jianghu Tactics and the dual spear Path [Bellstrike - Bolt].",
             },
@@ -455,7 +456,7 @@ export default function Home() {
             {
               title: "Version 2.2 Perilous Eminence (history)",
               href: "/guides/patch-notes#version-2-2",
-              desc: "September 16: Hidden Mountain Bringer of Embers, Transdust Ruins, Guild changes, and the Reflection Temple closure until Jiangnan.",
+              desc: "September 16: Hidden Mountain Bringer of Embers, Transdust Ruins, Guild changes, and the temporary closure of Reflection Temple.",
             },
             {
               title: "NPC List & Old Friends Map",
@@ -504,9 +505,9 @@ export default function Home() {
       <section className="grid gap-6 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 shadow-2xl shadow-slate-950/40 md:grid-cols-2">
         <div className="space-y-3">
           <p className="text-xs uppercase tracking-wide text-emerald-300">Fast freebies</p>
-          <h2 className="text-2xl font-bold text-slate-50">Grab the latest free outfits and codes.</h2>
+          <h2 className="text-2xl font-bold text-slate-50">Find free outfits and redeem codes.</h2>
           <p className="text-sm leading-relaxed text-slate-200">
-            Track zero-cost routes for Where Winds Meet free outfits, cosmetics, and hairstyles, then pair them with the newest redeem codes to fill your wardrobe without spending premium currency.
+            Check how to unlock outfits and hairstyles through play, or see where to enter a reward code.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link

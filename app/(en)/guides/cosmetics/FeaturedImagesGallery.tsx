@@ -45,7 +45,7 @@ export default function FeaturedImagesGallery() {
           }
         : {
             title: "Featured Collection Preview",
-            intro: "Explore the latest appearance sets and exclusive cosmetics",
+            intro: "Browse appearance sets from earlier releases",
             clickToEnlarge: "Click to enlarge",
             viewImageAriaTemplate: "View image {n}",
             closeLightboxAria: "Close lightbox",

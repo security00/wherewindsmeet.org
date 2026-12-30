@@ -208,17 +208,19 @@ test("Jiangnan shared guide localizes visible chrome, schema language, and inter
   const copyBlock = source.slice(source.indexOf("const copy ="), source.indexOf("export function"));
   const rendered = source.slice(source.indexOf("  return ("));
 
+  const explorer = readFileSync(resolve(root, "components/HangzhouExplorer.tsx"), "utf8");
+  assert.match(source, /<HangzhouExplorer locale=\{locale\}/);
+  for (const key of ["openDiagram", "diagramAlt", "diagramCaption", "heading", "labels", "guide", "privacy", "video", "sketch", "full", "credit"]) {
+    assert.equal((explorer.match(new RegExp("^    " + key + ":", "gm")) ?? []).length, 3, key);
+  }
   assert.match(source, /satisfies Record<Locale, GuideCopy>/);
   for (const key of [
-    "heroAlt",
-    "harborAlt",
-    "harborCaption",
     "cnLaunchLink",
     "regionPreviewLink",
-    "showcaseMirrorLink",
+    "notice",
     "communitySourceLink",
     "officialPostLink",
-    "map17173Link",
+    "mapCheck",
     "officialMapLink",
     "compareMapsLink",
     "globalNewsLink",
@@ -237,16 +239,16 @@ test("Jiangnan shared guide localizes visible chrome, schema language, and inter
   assert.doesNotMatch(rendered, /alt="Official Where Winds Meet Jiangnan/);
   assert.doesNotMatch(rendered, />CN launch announcement|>Official region preview|>YouTube mirror source/);
   assert.doesNotMatch(rendered, />View the original official post|>Open official Global map|>Compare interactive maps/);
-  assert.equal((source.match(/inLanguage: t\.inLanguage/g) ?? []).length, 3);
+  assert.equal((source.match(/inLanguage: t\.inLanguage/g) ?? []).length, 2);
   assert.match(source, /author: siteIdentity/);
   assert.match(source, /publisher: siteIdentity/);
   assert.match(
     source,
-    /dateModified: locale === "en" \? JIANGNAN_PAGE_MODIFIED : \(freshness\?\.lastChecked \?\? "2026-08-23"\)/,
+    /dateModified: JIANGNAN_UPDATE_DATE/,
   );
   assert.match(source, /buildLocalizedPath\(path, locale\) \?\? path/);
+  assert.ok(source.includes('href={localizedPath("/tools/interactive-map") + "#jiangnan"}'));
   for (const path of [
-    "/tools/interactive-map",
     "/guides/hidden-mountain",
     "/guides/qinchuan",
     "/news",

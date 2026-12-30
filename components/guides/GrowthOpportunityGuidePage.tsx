@@ -1,3 +1,4 @@
+import { CharacterImportPicker } from "@/components/guides/CharacterImportPicker";
 import Link from "next/link";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
@@ -37,16 +38,21 @@ const copy = {
 
 const characterCopy = {
   en: {
+    checked: "Sources reviewed · December 30, 2026",
+    imageSource: "Historical image source",
+    shareLabel: "Official sharing page",
+    pcLabel: "PC Gamer (November 2025 PC flow)",
+    relatedLabels: ["Reward codes", "The Great Faceologist archive", "Free outfits"],
     title: "Where Winds Meet Character Creation Codes: Import Text or QR Presets",
-    intro: "Character creation codes are appearance presets, not reward codes. Where Winds Meet supports shared text codes and QR images, but the exact import control can move between platforms and client versions. Use the current customization screen as the authority instead of forcing a code into an unrelated field.",
-    quick: "Version-aware import route",
+    intro: "Use the character editor to import a face from a text code or QR image. Keep a copy of your current look before applying a new one.",
+    quick: "How to import a face preset",
     steps: [
       "Start in the character customization editor. For a new character, stay in creation. For an existing character, open Appearance and use Edit Face only if your client offers that route.",
-      "Open the import or share panel shown by your current client. A November 2025 PC walkthrough uses the V key; controller and mobile labels can differ. If no import control appears, do not guess.",
+      "On PC, the November 2025 guide used V to open a panel on the right. Paste a text code there or choose the QR image from your device. Follow the labels in your client if the shortcut has changed.",
       "Use the text-code field or QR-image option only when that control is visible. Keep the code exactly as shared, then preview the result before applying it.",
       "Compare the face, hair, makeup, and accessories with the shared preview. Save your current look first if you are replacing an existing face, then apply only after the comparison.",
     ],
-    verifiedScreens: "Screenshot evidence boundary",
+    verifiedScreens: "Where to find Appearance",
     visualBoundary: "No verified current import-dialog screenshot is published here. The two authorized historical captures below show only how the December 2025 client entered Appearance; they did not show the text-code field or QR-import control. They are navigation context, not proof of the import control.",
     navigationTitle: "Appearance navigation context (historical UI)",
     navigationAlts: ["Historical Where Winds Meet menu with Appearance selected", "Historical wardrobe screen with the base Appearance tab selected"],
@@ -56,25 +62,35 @@ const characterCopy = {
     evidence: "The official character-share page demonstrates that Where Winds Meet distributes appearance shares as a copyable code and QR image. PC Gamer documented the V-key, paste, and QR-image workflow for PC in November 2025. No verified current import-dialog screenshot is published here. Treat the labels in your current client as the authority.",
   },
   vi: {
+    checked: "Kiểm tra nguồn · 30/12/2026",
+    imageSource: "Nguồn ảnh giao diện cũ",
+    shareLabel: "Trang chia sẻ chính thức",
+    pcLabel: "PC Gamer (bản PC tháng 11/2025)",
+    relatedLabels: ["Mã đổi thưởng", "Sự kiện cũ The Great Faceologist", "Trang phục miễn phí"],
     title: "Mã tạo nhân vật Where Winds Meet: nhập mã chữ hoặc QR",
-    intro: "Mã tạo nhân vật là preset ngoại hình, không phải gift code. Where Winds Meet có mã chữ và ảnh QR được chia sẻ, nhưng nút nhập có thể khác giữa nền tảng và phiên bản. Hãy coi giao diện hiện tại trong game là nguồn quyết định.",
-    quick: "Quy trình nhập theo phiên bản",
-    steps: ["Bắt đầu trong trình chỉnh nhân vật. Với nhân vật mới, ở lại màn hình tạo nhân vật; với nhân vật hiện có, mở Appearance và chỉ dùng Edit Face nếu client có tuyến đó.", "Mở bảng import/share mà client hiện tại hiển thị. Hướng dẫn PC tháng 11/2025 dùng phím V; tay cầm và mobile có thể có nhãn khác. Nếu không thấy nút nhập, đừng đoán.", "Chỉ dán mã hoặc chọn ảnh QR khi bảng chỉnh nhân vật thực sự hiển thị tùy chọn đó. Giữ nguyên mã và xem trước kết quả.", "So sánh khuôn mặt, tóc, makeup và phụ kiện với ảnh chia sẻ. Lưu lại ngoại hình hiện tại trước khi thay thế."],
-    verifiedScreens: "Giới hạn bằng chứng hình ảnh",
+    intro: "Bạn có thể nhập mẫu khuôn mặt bằng mã chữ hoặc ảnh QR trong trình chỉnh nhân vật. Hãy lưu ngoại hình hiện có trước khi áp dụng mẫu mới.",
+    quick: "Cách nhập mã tạo khuôn mặt",
+    steps: ["Bắt đầu trong trình chỉnh nhân vật. Với nhân vật mới, ở lại màn hình tạo nhân vật; với nhân vật hiện có, mở Appearance và chỉ dùng Edit Face nếu bạn thấy tùy chọn này.", "Hướng dẫn PC tháng 11/2025 dùng phím V để mở bảng bên phải. Dán mã chữ hoặc chọn ảnh QR đã lưu trên thiết bị. Nếu phím tắt đã đổi, hãy theo hướng dẫn trong game.", "Chỉ dán mã hoặc chọn ảnh QR khi bảng chỉnh nhân vật thực sự hiển thị tùy chọn đó. Giữ nguyên mã và xem trước kết quả.", "So sánh khuôn mặt, tóc, trang điểm và phụ kiện với ảnh chia sẻ. Lưu lại ngoại hình hiện tại trước khi thay thế."],
+    verifiedScreens: "Tìm mục Appearance ở đâu?",
     visualBoundary: "Trang chưa đăng ảnh hộp thoại import hiện tại đã được xác minh. Hai ảnh lịch sử được phép sử dụng bên dưới chỉ cho thấy cách client tháng 12/2025 đi vào Appearance; ảnh không hiển thị ô mã chữ hoặc nút nhập QR. Đây là ngữ cảnh điều hướng, không phải bằng chứng cho nút import.",
     navigationTitle: "Ngữ cảnh điều hướng Appearance (giao diện lịch sử)",
     navigationAlts: ["Menu Where Winds Meet lịch sử với mục Appearance được chọn", "Màn hình tủ đồ lịch sử với tab Appearance cơ bản được chọn"],
     navigationCaptions: ["Mở Appearance từ menu game.", "Chuyển từ trang phục sang khu Appearance cơ bản."],
     troubleshoot: "Mã không hoạt động?",
     fixes: ["Kiểm tra đây là mã ngoại hình, không phải reward/gift code.", "Nếu không có ô nhập, hãy dừng lại: nền tảng hoặc phiên bản của bạn có thể dùng đường dẫn khác.", "Xin lại mã trực tiếp từ người tạo nếu chuỗi bị cắt hoặc bị từ chối; tránh trang tổng hợp không ghi nguồn.", "Chỉ dùng ảnh QR khi bảng chỉnh nhân vật có tùy chọn ảnh QR.", "Chụp lại khuôn mặt hiện tại trước khi thay thế."],
-    evidence: "Trang chia sẻ nhân vật chính thức cho thấy Where Winds Meet phát hành ngoại hình dưới dạng mã có thể sao chép và ảnh QR. PC Gamer ghi lại quy trình phím V, dán mã và dùng ảnh QR trên PC vào tháng 11/2025. Trang chưa đăng ảnh hộp thoại import hiện tại đã được xác minh; hãy làm theo nhãn trong client hiện tại.",
+    evidence: "Trang chia sẻ nhân vật chính thức cho thấy Where Winds Meet phát hành ngoại hình dưới dạng mã có thể sao chép và ảnh QR. PC Gamer ghi lại quy trình phím V, dán mã và dùng ảnh QR trên PC vào tháng 11/2025. Trang chưa đăng ảnh hộp thoại import hiện tại đã được xác minh; hãy làm theo nhãn trong game.",
   },
   de: {
-    title: "Where Winds Meet Character-Creation-Codes: Text- oder QR-Presets importieren",
-    intro: "Character-Creation-Codes sind Aussehen-Presets und keine Geschenkcodes. Where Winds Meet unterstützt geteilte Textcodes und QR-Bilder; der Import-Befehl kann sich aber je nach Plattform und Client-Version unterscheiden. Maßgeblich ist die aktuell sichtbare Spieloberfläche.",
-    quick: "Versionsabhängiger Importweg",
-    steps: ["Beginne im Charaktereditor. Bleibe bei einer neuen Figur in der Erstellung; öffne bei einer bestehenden Figur Appearance und nutze Edit Face nur, wenn dein Client diesen Weg anbietet.", "Öffne das Import- oder Teilen-Fenster deines aktuellen Clients. Ein PC-Guide vom November 2025 nutzt die Taste V; Controller und Mobile können andere Bezeichnungen haben. Ist kein Import sichtbar, rate nicht.", "Nutze Textcode oder QR-Bild nur, wenn diese Option im Charaktereditor tatsächlich angezeigt wird. Übernimm den Code unverändert und prüfe die Vorschau.", "Vergleiche Gesicht, Haare, Make-up und Accessoires mit der geteilten Vorschau. Sichere zuerst dein aktuelles Aussehen, bevor du es ersetzt."],
-    verifiedScreens: "Grenzen des Bildnachweises",
+    checked: "Quellen geprüft · 30. Dezember 2026",
+    imageSource: "Quelle der historischen Bilder",
+    shareLabel: "Offizielle Seite zum Teilen",
+    pcLabel: "PC Gamer (PC-Version, November 2025)",
+    relatedLabels: ["Geschenkcodes", "Archiv zu The Great Faceologist", "Kostenlose Outfits"],
+    title: "Where Winds Meet • Gesichter per Textcode oder QR-Bild importieren",
+    intro: "Im Charaktereditor kannst du Gesichter als Textcode oder QR-Bild importieren. Sichere zuerst dein bisheriges Aussehen.",
+    quick: "So importierst du ein Gesicht",
+    steps: ["Beginne im Charaktereditor. Bleibe bei einer neuen Figur in der Erstellung; öffne bei einer bestehenden Figur Appearance und nutze Edit Face nur, wenn dein Client diesen Weg anbietet.", "Im PC-Guide vom November 2025 öffnet die Taste V rechts ein Fenster. Füge dort deinen Textcode ein oder wähle ein gespeichertes QR-Bild aus. Beachte bei abweichender Tastenbelegung die Hinweise im Spiel.", "Nutze Textcode oder QR-Bild nur, wenn diese Option im Charaktereditor tatsächlich angezeigt wird. Übernimm den Code unverändert und prüfe die Vorschau.", "Vergleiche Gesicht, Haare, Make-up und Accessoires mit der geteilten Vorschau. Sichere zuerst dein aktuelles Aussehen, bevor du es ersetzt."],
+    verifiedScreens: "Wo finde ich Appearance?",
     visualBoundary: "Hier wird kein verifizierter Screenshot des aktuellen Importdialogs veröffentlicht. Die zwei autorisiert verwendeten historischen Bilder zeigen nur den Weg in Appearance im Client vom Dezember 2025; weder Textcode-Feld noch QR-Import sind darauf zu sehen. Sie sind Navigationskontext, kein Beleg für die Importfunktion.",
     navigationTitle: "Appearance-Navigationskontext (historische Oberfläche)",
     navigationAlts: ["Historisches Where-Winds-Meet-Menü mit ausgewähltem Appearance-Eintrag", "Historische Garderobe mit ausgewähltem Basis-Appearance-Tab"],
@@ -167,24 +183,28 @@ export default function GrowthOpportunityGuidePage({ language, kind }: { languag
         caption: c.navigationCaptions[1],
       },
     ];
-    return <GuideShell language={language} eyebrow={ui.checked} title={c.title} intro={c.intro}>
-      <section><h2 className="text-3xl font-bold text-slate-50">{c.quick}</h2><StepList items={c.steps} /></section>
-      <section className="rounded-3xl border border-slate-700 bg-slate-950/60 p-6">
+    return <GuideShell language={language} eyebrow={c.checked} title={c.title} intro={c.intro}>
+      <CharacterImportPicker language={language} redeemHref={`${prefix}/guides/codes`} />
+      <section id="import-steps" className="scroll-mt-24"><h2 className="text-3xl font-bold text-slate-50">{c.quick}</h2><StepList items={c.steps} /></section>
+      <section id="appearance-navigation" className="scroll-mt-24 rounded-3xl border border-slate-700 bg-slate-950/60 p-6">
         <h2 className="text-2xl font-bold text-slate-50">{c.verifiedScreens}</h2>
         <p className="mt-3 text-sm leading-6 text-slate-300">{c.visualBoundary}</p>
         <h3 className="mt-5 text-lg font-semibold text-slate-100">{c.navigationTitle}</h3>
         <div className="mt-3"><LightboxGallery items={appearanceNavigationImages} columns={2} /></div>
         <p className="mt-3 text-xs leading-5 text-amber-200">
-          Publisher: AllThings.How. Reuse authorization confirmed by site owner 2026-08-29. These images document
-          Appearance navigation only; they do not demonstrate text-code or QR import.
+          {language === "en"
+            ? "Publisher: AllThings.How. Reuse authorization confirmed by site owner 2026-08-29."
+            : language === "de"
+              ? "Quelle der Bilder vom 12.12.2025 ist AllThings.How. Der Seitenbetreiber bestätigte die Nutzungserlaubnis am 29.08.2026."
+              : "Nguồn ảnh ngày 12/12/2025 là AllThings.How. Chủ trang đã xác nhận quyền sử dụng lại ngày 29/08/2026."}
         </p>
         <a href="https://allthings.how/how-to-use-the-great-faceologist-event-in-where-winds-meet/" target="_blank" rel="noreferrer" className="mt-2 inline-flex text-xs font-semibold text-sky-200 underline underline-offset-4 hover:text-sky-100">
-          Historical image source ↗
+          {c.imageSource} ↗
         </a>
       </section>
       <section className="rounded-3xl border border-amber-400/30 bg-amber-500/10 p-6"><h2 className="text-2xl font-bold text-slate-50">{c.troubleshoot}</h2><ul className="mt-4 space-y-2 text-sm text-slate-200">{c.fixes.map(x => <li key={x}>• {x}</li>)}</ul></section>
-      <Evidence label={ui.sourceNote} text={c.evidence} links={[{href:"https://www.wherewindsmeetgame.com/2026/yq/en/",label:"Official character-share format"},{href:"https://www.pcgamer.com/games/rpg/where-winds-meet-customization-codes/",label:"PC Gamer (November 2025 PC flow)"}]} />
-      <Related title={ui.related} links={[{href:"/guides/codes",label:"Reward / redeem codes"},{href:`${prefix}/guides/the-great-faceologist`,label:"Appearance gallery route"},{href:`${prefix}/guides/free-outfits`,label:"Free outfits"}]} />
+      <Evidence label={ui.sourceNote} text={c.evidence} links={[{href:"https://www.wherewindsmeetgame.com/2026/yq/en/",label:c.shareLabel},{href:"https://www.pcgamer.com/games/rpg/where-winds-meet-customization-codes/#section-how-to-use-character-codes-in-where-winds-meet",label:language === "en" ? "PC Gamer (November 2025 PC flow)" : c.pcLabel}]} />
+      <Related title={ui.related} links={[{href:`${prefix}/guides/codes`,label:c.relatedLabels[0]},{href:`${prefix}/guides/the-great-faceologist`,label:c.relatedLabels[1]},{href:`${prefix}/guides/free-outfits`,label:c.relatedLabels[2]}]} />
     </GuideShell>;
   }
 

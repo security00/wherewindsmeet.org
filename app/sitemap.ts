@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { bosses } from "@/lib/bosses";
-import { PRIOR_SHARED_LAST_MODIFIED, sitemapLastModifiedDay } from "@/lib/sitemap-lastmod";
+import { PRIOR_SHARED_LAST_MODIFIED, sitemapLastModified } from "@/lib/sitemap-lastmod";
 import { weapons } from "@/lib/weapons";
 import { getAvailableLocales } from "@/i18n/routing.mjs";
 
@@ -56,6 +56,7 @@ const staticEntries: Entry[] = [
   { path: "/guides/warehouse", changeFrequency: "weekly", priority: 0.8, lastModified: priorSharedLastModified },
   { path: "/guides/qinchuan", changeFrequency: "weekly", priority: 0.82 },
   { path: "/guides/jiangnan-hangzhou", changeFrequency: "daily", priority: 0.84 },
+  { path: "/guides/game-of-fates", changeFrequency: "weekly", priority: 0.7 },
   { path: "/guides/imperial-decree", changeFrequency: "daily", priority: 0.82 },
   { path: "/guides/sunken-city-lake", changeFrequency: "weekly", priority: 0.8 },
   { path: "/guides/to-friends-to-the-end", changeFrequency: "weekly", priority: 0.8 },
@@ -166,6 +167,7 @@ const vnEntries: Entry[] = ([
   { path: "/vn/guides/mist-shrouded-prison", changeFrequency: "weekly", priority: 0.72 },
   { path: "/vn/guides/mistveil-city", changeFrequency: "daily", priority: 0.73 },
   { path: "/vn/guides/jiangnan-hangzhou", changeFrequency: "daily", priority: 0.76 },
+  { path: "/vn/guides/game-of-fates", changeFrequency: "weekly", priority: 0.7 },
   { path: "/vn/guides/cosmetics", changeFrequency: "weekly", priority: 0.68 },
   { path: "/vn/guides/sects", changeFrequency: "weekly", priority: 0.67 },
   { path: "/vn/guides/endgame", changeFrequency: "weekly", priority: 0.7 },
@@ -224,12 +226,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const url = `${baseUrl}${entry.path}`;
     if (seen.has(url)) return [];
     seen.add(url);
-    const inheritedDay =
-      entry.lastModified instanceof Date && !Number.isNaN(entry.lastModified.getTime())
-        ? entry.lastModified.toISOString().slice(0, 10)
-        : undefined;
-    const revisedDay = sitemapLastModifiedDay(entry.path, inheritedDay);
-    const lastModified = revisedDay ? new Date(revisedDay) : undefined;
+    const lastModified = sitemapLastModified(entry.path, entry.lastModified);
     return [
       {
         url,

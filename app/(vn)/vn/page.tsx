@@ -10,14 +10,14 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 const freshness = getContentFreshness("/");
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Guide Hub Tiếng Việt - Version 2.4",
+  title: "Hướng dẫn Where Winds Meet | Bản đồ, vũ khí và cách đánh boss",
   description:
-    "Hub Where Winds Meet tiếng Việt cho Version 2.4 (Hutuo): codes, patch notes, tier list, builds, boss, bản đồ tương tác và nền tảng PC, PS5, mobile.",
+    "Tra cứu nhiệm vụ trên bản đồ tương tác, so sánh vũ khí và chọn cách phối trang bị để đánh boss trong Where Winds Meet.",
   alternates: buildHreflangAlternates("/", { canonicalLanguage: "vi" }),
   openGraph: {
-    title: "Where Winds Meet Guide Hub Tiếng Việt - Version 2.4",
+    title: "Hướng dẫn Where Winds Meet | Bản đồ, vũ khí và cách đánh boss",
     description:
-      "Hub Where Winds Meet tiếng Việt cho Version 2.4 (Hutuo): codes, patch notes, tier list, builds, boss, bản đồ tương tác và nền tảng.",
+      "Tra cứu nhiệm vụ trên bản đồ tương tác, so sánh vũ khí và chọn cách phối trang bị để đánh boss trong Where Winds Meet.",
     url: "https://wherewindsmeet.org/vn",
     images: [
       {
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Where Winds Meet Guide Hub Tiếng Việt - Version 2.4",
+    title: "Hướng dẫn Where Winds Meet | Bản đồ, vũ khí và cách đánh boss",
     description:
-      "Hướng dẫn Version 2.4, code, tier list và tin cập nhật mới nhất cho Where Winds Meet (Tiếng Việt).",
+      "Tra cứu nhiệm vụ trên bản đồ tương tác, so sánh vũ khí và chọn cách phối trang bị để đánh boss trong Where Winds Meet.",
     images: ["https://static.wherewindsmeet.org/background/bg.jpg"],
   },
 };
@@ -53,16 +53,14 @@ export default function Home() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)] lg:items-start">
           <div className="space-y-6">
             <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Version 2.4 <span className="text-ink-gold">Guide Hub</span>
+              Version 2.5.2 <span className="text-ink-gold">Guide Hub</span>
             </h2>
             <div className="space-y-4 text-slate-300 leading-relaxed">
               <p>
                 Where Winds Meet là game hành động nhập vai thế giới mở lấy bối cảnh một thời kỳ hỗn loạn của Trung Hoa cổ. Bạn chu du giang hồ sống động, luyện võ học, khinh công, nội công và chọn con đường riêng giữa vai trò hiệp khách, cuốn vào tranh đấu triều đình hay tự do khám phá.
               </p>
               <p>
-                Trung tâm này đã được rà soát theo {freshness?.gameVersion ?? "Version 2.4 / 13/11"}. Patch notes,
-                build và tier list hiện tại được tách khỏi các hướng dẫn Palace, Qinchuan và Hexi có ghi mốc lịch sử,
-                để nội dung cũ không bị hiểu là trạng thái patch hôm nay.
+                Hướng dẫn mở Giang Nam áp dụng cho {freshness?.gameVersion ?? "Version 2.5.2"}. Khi xem build và bảng xếp hạng, hãy kiểm tra phiên bản dùng để đánh giá.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
@@ -118,7 +116,7 @@ export default function Home() {
               href={vnHref("/news#next-update")}
               className="rounded-full border border-emerald-500/50 bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/70"
             >
-              {freshness?.gameVersion ?? "Version 2.4"} refresh
+              {freshness?.gameVersion ?? "Version 2.5.2"}
             </Link>
             <Link
               href={vnHref("/news#organic-search-watch")}
@@ -133,10 +131,10 @@ export default function Home() {
               Upcoming nerfs
             </Link>
             <Link
-              href={vnHref("/guides/tier-list#arena-ranks")}
+              href={vnHref("/guides/pvp-tier-list#arena-rank-checklist")}
               className="rounded-full border border-emerald-500/50 bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/70"
             >
-              WWM arena ranks
+              Đánh giá theo hạng Đấu trường (tiếng Anh)
             </Link>
             <Link
               href={vnHref("/guides/bosses")}
@@ -332,9 +330,9 @@ export default function Home() {
               tag: "Nhiệm vụ",
             },
             {
-              title: "Code đang hoạt động",
+              title: "Code WWM và cách nhập mã",
               href: "/guides/codes",
-              desc: "Đổi quà mới nhất trước khi hết hạn. Luôn được cập nhật.",
+              desc: "Xem nguồn chính thức của mã Hutuo, cách nhập mã và nhận quà qua thư trong game.",
               tag: "Phần thưởng",
             },
             {
@@ -422,9 +420,9 @@ export default function Home() {
       <section className="grid gap-6 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 shadow-2xl shadow-slate-950/40 md:grid-cols-2">
         <div className="space-y-3">
           <p className="text-xs uppercase tracking-wide text-emerald-300">Quà miễn phí</p>
-          <h2 className="text-2xl font-bold text-slate-50">Nhận trang phục và code miễn phí mới nhất.</h2>
+          <h2 className="text-2xl font-bold text-slate-50">Trang phục miễn phí và cách nhận quà</h2>
           <p className="text-sm leading-relaxed text-slate-200">
-            Theo dõi lộ trình nhận trang phục miễn phí, ngoại hình (cosmetics), kiểu tóc và kết hợp với các mã đổi quà mới nhất để làm đầy tủ đồ mà không cần tiêu tiền tệ cao cấp.
+            Xem cách mở khóa trang phục, thay đổi kiểu tóc và nhận quà trong game.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link

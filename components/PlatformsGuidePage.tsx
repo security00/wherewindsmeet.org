@@ -1,3 +1,4 @@
+import { AccountRoutes, SteamSpace } from "@/components/guides/PlatformSetup";
 import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import { buildLocalizedPath } from "@/i18n/routing.mjs";
@@ -34,7 +35,7 @@ type PageCopy = {
   versionFallback: string;
   summaryTitle: string;
   summary: string;
-  quickFacts: string[];
+  quickFacts: [string, string, string];
   platformKicker: string;
   platformHeading: string;
   platformIntro: string;
@@ -291,24 +292,24 @@ const copy: Record<ContentLanguage, PageCopy> = {
     inLanguage: "en-US",
     heroAlt: "Where Winds Meet platform guide background art",
     eyebrow: "Where Winds Meet platforms",
-    title: "Is Where Winds Meet Cross-Platform? Yes: Crossplay on PC, PS5, Xbox & Mobile",
+    title: "Is Where Winds Meet cross-platform?",
     subtitle:
-      "Yes, Where Winds Meet is cross-platform: Steam lists full cross-play and cross-progression across Xbox, PS5, PC, and mobile. Platform list, account binding, and setup checks.",
+      "Yes. PC, PS5, Xbox and mobile players can play together within the same server region.",
     checkedPrefix: "Checked",
-    checkedLabel: "Checked June 9, 2026",
-    versionFallback: "Version 1.7 / Xbox launch",
+    checkedLabel: "Checked December 30, 2026",
+    versionFallback: "Crossplay",
     summaryTitle: "Short answer",
     summary:
-      "Yes — Where Winds Meet supports crossplay. Steam's official store page says you can \"play free across XBOX, PS5, PC, and mobile with full cross-play and cross-progression\" and lists Cross-Platform Multiplayer. Where Winds Meet has official routes for PC (Steam, Epic Games Store, and the official website per NetEase's global launch post), PlayStation 5, Xbox Series X|S / Xbox on PC / Xbox Cloud (see table—use the live page's sourced June 2026 Xbox wording until re-verified), and iOS / Android where stores allow (region-dependent). NetEase's launch post and Steam's About text describe full cross-play and cross-progression; still bind accounts carefully before creating a new character on a second platform. Confirm every store page in your region before installing or spending.",
+      "Crossplay lets friends play together. To continue with your own character elsewhere, stay in the same server region and use the same linked account. Bind a new platform before creating a character there.",
     quickFacts: [
-      "Main keyword target: where winds meet platforms",
-      "High-intent variants: xbox, ps5, pc, mobile, ios, android",
-      "Use official store pages before downloading or linking accounts",
+      "Keep my character on another device",
+      "Check free disk space on PC",
+      "Find my platform and store",
     ],
     platformKicker: "Platform answer",
     platformHeading: "Official platform status",
     platformIntro:
-      "Use this table as the clean platform answer, then verify the store page for your region before installing or redeeming rewards.",
+      "Check your local store for availability before you install, especially on iOS and Android.",
     platforms: englishPlatforms,
     statusLabels: {
       confirmed: "Confirmed",
@@ -327,7 +328,7 @@ const copy: Record<ContentLanguage, PageCopy> = {
       },
       {
         title: "Choose PS5 if you want console play",
-        body: "PS5 is the console route. PlayStation lists the game as free and highlights PS5 features including DualSense support and PS5 Pro enhancements.",
+        body: "PlayStation lists the game as free and highlights PS5 features including DualSense support and PS5 Pro enhancements.",
         href: "/guides/new-players",
         label: "Beginner guide",
       },
@@ -339,11 +340,11 @@ const copy: Record<ContentLanguage, PageCopy> = {
       },
     ],
     crossPlayKicker: "Cross-play",
-    accountHeading: "Cross-play and account notes",
+    accountHeading: "Before you link accounts",
     accountNotes: [
-      "Steam lists cross-platform multiplayer, and the official Xbox FAQ says character data is shared across Xbox, PC, PlayStation, and mobile when the same bound account is used.",
-      "Treat cross-progression and account-linking details as a pre-download check, because the Xbox FAQ warns players to bind an existing account before creating a first Xbox character if they want to keep existing progress.",
-      "If you are moving between platforms, test with a low-risk login first and keep screenshots of account IDs, server, and character name.",
+      "Different server regions? Stop here. The Xbox FAQ rules out cross-region progress transfers and crossplay.",
+      "Both accounts already have characters? The linking guide rules out merging them. Contact official support before changing anything.",
+      "Only one character account? Keep it, check your destination login and follow the instructions for your platform.",
     ],
     iosNoteHeading: "iOS download note",
     iosNoteBody:
@@ -377,29 +378,17 @@ const copy: Record<ContentLanguage, PageCopy> = {
           "Official sources list iOS and Android routes, but App Store and Google Play availability can vary by region. Search the exact game name in the store app and verify the publisher before downloading.",
       },
       {
-        question: "Does Where Winds Meet have cross-play?",
-        answer:
-          "Yes according to the NetEase Games worldwide launch post (full cross-play and cross-progression) and Steam's store/About copy (cross-platform multiplayer; play across Xbox, PS5, PC, and mobile with full cross-play and cross-progression). Account binding still matters—read the Xbox FAQ / official bind steps before making a new character on a second device.",
+        question: "Can I play on PS5 with someone on PC, Xbox or mobile?",
+        answer: "Yes, within the same server region. You each use your own account. Account linking is for continuing your own progress on another platform.",
       },
       {
-        question: "Does Where Winds Meet have cross-play and cross-progression?",
-        answer:
-          "Yes according to the NetEase Games worldwide launch post (full cross-play and cross-progression) and Steam's store/About copy (cross-platform multiplayer across Xbox, PS5, PC, and mobile). Account binding still matters—read the Xbox FAQ / official bind steps before making a new character on a second device.",
-      },
-      {
-        question: "Is Where Winds Meet cross-platform between PS5, PC, and mobile?",
-        answer:
-          "Official launch and Steam About copy describe cross-play across those families (and Xbox in Steam About). Always confirm matchmaking and account link status in your client after binding.",
+        question: "Can I combine two accounts that already have characters?",
+        answer: "The official guide says those accounts cannot be linked. Keep both accounts intact and contact support to check your options.",
       },
       {
         question: "Is Where Winds Meet on Xbox?",
         answer:
           "Yes. The official June 8, 2026 announcement lists Where Winds Meet for Xbox Series X|S, Xbox on PC, and Xbox Cloud. Use the Microsoft Store route and read the Xbox FAQ before account binding.",
-      },
-      {
-        question: "When did each platform get Where Winds Meet?",
-        answer:
-          "Use /guides/release-date for the dated table. Global PC/PS5 milestone: November 14, 2025 (NetEase + Steam). Xbox and mobile timing: follow this platforms table's sourced wording / Pending cells—do not guess.",
       },
     ],
   },
@@ -408,19 +397,19 @@ const copy: Record<ContentLanguage, PageCopy> = {
     inLanguage: "vi-VN",
     heroAlt: "Hình nền cho hướng dẫn nền tảng Where Winds Meet",
     eyebrow: "Nền tảng của Where Winds Meet",
-    title: "Nền tảng Where Winds Meet: Xbox, PS5, PC, iOS, Android và chơi chéo",
+    title: "Where Winds Meet có chơi chéo được không?",
     subtitle:
-      "Hướng dẫn ngắn gọn về Xbox, PS5, PC, iOS, Android, chơi chéo và liên kết tài khoản trước khi bạn bắt đầu.",
+      "Có. Bạn có thể chơi cùng bạn bè trên PC, PS5, Xbox và điện thoại trong cùng khu vực máy chủ.",
     checkedPrefix: "Kiểm tra ngày",
-    checkedLabel: "Kiểm tra ngày 2026-06-09",
-    versionFallback: "Phiên bản 1.7 / ra mắt trên Xbox",
+    checkedLabel: "Kiểm tra ngày 2026-12-30",
+    versionFallback: "Chơi chéo",
     summaryTitle: "Câu trả lời ngắn",
     summary:
-      "Where Winds Meet có các kênh chính thức cho PC, PlayStation 5, Xbox Series X|S, Xbox trên PC, Xbox Cloud, iOS và Android. Steam liệt kê tính năng chơi nhiều người đa nền tảng; PlayStation liệt kê bản PS5 là miễn phí; câu hỏi thường gặp chính thức về Xbox nói dữ liệu nhân vật có thể được dùng chung khi các nền tảng sử dụng cùng một tài khoản đã liên kết. Khả năng tải trên cửa hàng di động vẫn phụ thuộc vào khu vực.",
+      "Chơi chéo giúp bạn chơi cùng bạn bè. Để dùng lại nhân vật trên thiết bị khác, hãy giữ nguyên khu vực máy chủ và dùng cùng tài khoản đã liên kết. Liên kết trước khi tạo nhân vật trên nền tảng mới.",
     quickFacts: [
-      "Trọng tâm: các nền tảng hỗ trợ Where Winds Meet",
-      "Nhu cầu thường gặp: Xbox, PS5, PC, di động, iOS và Android",
-      "Luôn kiểm tra cửa hàng chính thức trước khi tải hoặc liên kết tài khoản",
+      "Giữ nhân vật khi đổi thiết bị",
+      "Kiểm tra dung lượng trống trên PC",
+      "Tìm nền tảng và nơi tải game",
     ],
     platformKicker: "Trả lời nhanh",
     platformHeading: "Tình trạng nền tảng theo nguồn chính thức",
@@ -456,11 +445,11 @@ const copy: Record<ContentLanguage, PageCopy> = {
       },
     ],
     crossPlayKicker: "Chơi chéo",
-    accountHeading: "Ghi chú về chơi chéo và tài khoản",
+    accountHeading: "Trước khi liên kết tài khoản",
     accountNotes: [
-      "Steam liệt kê tính năng chơi nhiều người đa nền tảng; câu hỏi thường gặp chính thức về Xbox nói dữ liệu nhân vật được dùng chung giữa Xbox, PC, PlayStation và di động khi sử dụng cùng một tài khoản đã liên kết.",
-      "Hãy kiểm tra tiến trình chéo và liên kết tài khoản trước khi tải. Câu hỏi thường gặp về Xbox khuyên người muốn giữ tiến trình cũ nên liên kết tài khoản hiện có trước khi tạo nhân vật Xbox đầu tiên.",
-      "Khi chuyển nền tảng, hãy thử một lần đăng nhập ít rủi ro trước và lưu lại ảnh chụp ID tài khoản, máy chủ cùng tên nhân vật.",
+      "Khác khu vực máy chủ? Theo hướng dẫn Xbox, bạn không thể chơi chéo hoặc chuyển tiến trình giữa các khu vực máy chủ.",
+      "Cả hai tài khoản đều có nhân vật? Hướng dẫn chính thức cho biết không thể liên kết hai tài khoản này. Hãy liên hệ bộ phận hỗ trợ trước khi thay đổi.",
+      "Chỉ một tài khoản có nhân vật? Giữ tài khoản đó, kiểm tra tài khoản đích và làm theo hướng dẫn cho nền tảng của bạn.",
     ],
     iosNoteHeading: "Lưu ý khi tải trên iOS",
     iosNoteBody:
@@ -504,19 +493,19 @@ const copy: Record<ContentLanguage, PageCopy> = {
     inLanguage: "de-DE",
     heroAlt: "Hintergrundbild zum Plattform-Guide für Where Winds Meet",
     eyebrow: "Plattformen für Where Winds Meet",
-    title: "Where Winds Meet auf Xbox, PS5, PC, iOS und Android: Plattform-Guide",
+    title: "Unterstützt Where Winds Meet Crossplay?",
     subtitle:
-      "Ein kompakter Guide zu Xbox, PS5, PC, iOS, Android, Cross-Play und Account-Verknüpfung vor dem Spielstart.",
+      "Ja. Auf PC, PS5, Xbox und Mobilgeräten könnt ihr innerhalb derselben Serverregion zusammen spielen.",
     checkedPrefix: "Geprüft am",
-    checkedLabel: "Geprüft am 2026-06-09",
-    versionFallback: "Version 1.7 / Xbox-Start",
+    checkedLabel: "Geprüft am 2026-12-30",
+    versionFallback: "Crossplay",
     summaryTitle: "Kurzantwort",
     summary:
-      "Where Winds Meet hat offizielle Wege für PC, PlayStation 5, Xbox Series X|S, Xbox auf PC, Xbox Cloud, iOS und Android. Steam nennt plattformübergreifenden Mehrspielermodus, PlayStation führt die PS5-Version als kostenlos, und laut offizieller Xbox-FAQ können Charakterdaten mit demselben verknüpften Account geteilt werden. Die Verfügbarkeit in mobilen Stores bleibt regionsabhängig.",
+      "Mit Crossplay spielt ihr gemeinsam. Um deinen eigenen Charakter auf einem anderen Gerät weiterzuspielen, bleibe in derselben Serverregion und nutze das verknüpfte Konto. Verknüpfe die neue Plattform, bevor du dort eine Figur erstellst.",
     quickFacts: [
-      "Schwerpunkt: unterstützte Plattformen für Where Winds Meet",
-      "Häufige Varianten: Xbox, PS5, PC, Mobile, iOS und Android",
-      "Offizielle Store-Seiten vor Download und Account-Verknüpfung prüfen",
+      "Charakter auf ein anderes Gerät mitnehmen",
+      "Speicherplatz auf dem PC prüfen",
+      "Plattform und Store finden",
     ],
     platformKicker: "Schnellantwort",
     platformHeading: "Offizieller Plattformstatus",
@@ -552,11 +541,11 @@ const copy: Record<ContentLanguage, PageCopy> = {
       },
     ],
     crossPlayKicker: "Cross-Play",
-    accountHeading: "Cross-Play und Account-Hinweise",
+    accountHeading: "Vor der Kontoverknüpfung",
     accountNotes: [
-      "Steam nennt plattformübergreifenden Mehrspielermodus. Laut offizieller Xbox-FAQ werden Charakterdaten zwischen Xbox, PC, PlayStation und Mobilgeräten geteilt, wenn derselbe verknüpfte Account verwendet wird.",
-      "Prüfe Cross-Progression und Account-Verknüpfung vor dem Download. Die Xbox-FAQ empfiehlt, einen bestehenden Account vor dem Erstellen des ersten Xbox-Charakters zu verknüpfen, wenn alter Fortschritt erhalten bleiben soll.",
-      "Wenn du die Plattform wechselst, teste erst einen sicheren Login und speichere Account-ID, Server und Charakternamen.",
+      "Unterschiedliche Serverregionen? Laut Xbox-FAQ sind Crossplay und Fortschrittsübertragung über Regionsgrenzen hinweg ausgeschlossen.",
+      "Auf beiden Konten gibt es schon Figuren? Laut offizieller Anleitung kannst du diese Konten nicht verknüpfen. Wende dich vor Änderungen an den Support.",
+      "Nur ein Konto hat Figuren? Behalte dieses Konto, prüfe das Zielkonto und folge der Anleitung für deine Plattform.",
     ],
     iosNoteHeading: "Hinweis zum iOS-Download",
     iosNoteBody:
@@ -668,7 +657,7 @@ export default function PlatformsGuidePage({ language }: { language: ContentLang
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <section className="relative h-[52vh] min-h-[440px] w-full overflow-hidden">
+      <section className="relative flex min-h-[max(440px,52vh)] w-full items-end overflow-hidden pt-20">
         <div className="absolute inset-0">
           <CdnImage
             src="/background/bg3.webp"
@@ -680,7 +669,7 @@ export default function PlatformsGuidePage({ language }: { language: ContentLang
           <div className="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-slate-950/70 to-slate-950" />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/35 to-slate-950/80" />
         </div>
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-16 sm:px-10">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-end px-6 pb-16 sm:px-10">
           <div className="max-w-4xl">
             <div className="mb-4 inline-flex items-center rounded-full border border-emerald-400/50 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-200">
               {entry.eyebrow}
@@ -712,15 +701,35 @@ export default function PlatformsGuidePage({ language }: { language: ContentLang
             </p>
           </div>
           <div className="grid gap-3">
-            {entry.quickFacts.map((fact) => (
-              <div key={fact} className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm font-semibold text-slate-100">
-                {fact}
-              </div>
+            {entry.quickFacts.map((fact, index) => (
+              <a key={fact} href={["#cross-play-account-notes", "#pc-storage", "#official-platform-status"][index]} className="rounded-2xl border border-slate-700 bg-slate-900/70 px-4 py-3 text-sm font-semibold text-emerald-200 hover:underline">
+                {fact} ↓
+              </a>
             ))}
           </div>
         </section>
 
-        <section id="official-platform-status" className="space-y-5">
+        <section id="cross-play-account-notes" className="scroll-mt-24 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="rounded-3xl border border-amber-400/25 bg-amber-500/10 p-6">
+            <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">
+              {entry.crossPlayKicker}
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-amber-50">{entry.accountHeading}</h2>
+            <ol className="mt-4 space-y-3 text-sm leading-relaxed text-amber-50/85">
+              {entry.accountNotes.map((note, index) => (
+                <li key={note} className="flex gap-3 rounded-2xl border border-amber-300/15 bg-slate-950/35 p-3">
+                  <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-200 font-bold text-slate-950">{index + 1}</span>
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <AccountRoutes language={language} xboxFaq={sourceUrls.xboxFaq} />
+        </section>
+
+        <SteamSpace language={language} steam={sourceUrls.steam} />
+
+        <section id="official-platform-status" className="scroll-mt-24 space-y-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">
               {entry.platformKicker}
@@ -809,21 +818,7 @@ export default function PlatformsGuidePage({ language }: { language: ContentLang
           </div>
         </section>
 
-        <section id="cross-play-account-notes" className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="rounded-3xl border border-amber-400/25 bg-amber-500/10 p-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">
-              {entry.crossPlayKicker}
-            </p>
-            <h2 className="mt-1 text-2xl font-bold text-amber-50">{entry.accountHeading}</h2>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-amber-50/85">
-              {entry.accountNotes.map((note) => (
-                <li key={note} className="rounded-2xl border border-amber-300/15 bg-slate-950/35 p-3">
-                  {note}
-                </li>
-              ))}
-            </ul>
-          </div>
-
+        <section>
           <div className="rounded-3xl border border-slate-800/80 bg-slate-950/85 p-6">
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">
               {entry.sourcesKicker}

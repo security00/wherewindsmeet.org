@@ -1,3 +1,4 @@
+import { HangzhouExplorer } from "@/components/HangzhouExplorer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InteractiveMapEmbed } from "@/components/InteractiveMapEmbed";
@@ -8,9 +9,9 @@ const sixFastUrl = "https://yysls-map.6fast.com/yysls/maps/qinghe?lang=en";
 const officialMapUrl = "https://www.wherewindsmeetgame.com/map/en/";
 
 export const metadata: Metadata = {
-  title: "Bản đồ tương tác Where Winds Meet (MapGenie + lựa chọn CN)",
+  title: "Bản đồ tương tác Where Winds Meet | Jiangnan và Hutuo",
   description:
-    "Dùng bản đồ tương tác Where Winds Meet để tìm NPC, rương, vật phẩm sưu tầm, điểm dịch chuyển và tuyến farm. Gồm MapGenie + một lựa chọn CN và FAQ ngắn.",
+    "Tìm Tây Hồ trên bản đồ Jiangnan chính thức, lọc rương và lối đi ẩn, rồi đối chiếu lộ trình với MapGenie và 6Fast.",
   alternates: buildHreflangAlternates("/tools/interactive-map", { canonicalLanguage: "vi" }),
 };
 
@@ -18,33 +19,35 @@ export default function InteractiveMapPage() {
   return (
     <article className="space-y-10">
       <header className="rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 shadow-2xl shadow-slate-950/40 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Tools</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Công cụ</p>
         <h1 className="mt-2 text-balance text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-          Where Winds Meet <span className="text-ink-gold">Bản đồ tương tác</span>
+          <span className="text-ink-gold">Bản đồ tương tác</span> Where Winds Meet
         </h1>
-        <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-slate-300">
-          <p>
-            Nếu bạn cần tìm nhanh một NPC, rương, vật phẩm sưu tầm, điểm dịch chuyển hoặc một hoạt động cụ thể, bản đồ
-            tương tác thường nhanh hơn đọc walkthrough dài.
-          </p>
-          <p>
-            Trang này nhúng hai lựa chọn bản đồ phổ biến và kèm FAQ thực dụng để bạn vào từ Google vẫn dùng được ngay.
-          </p>
-        </div>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-300">
+          Mở bản đồ chính thức để xem Jiangnan hoặc dùng MapGenie và 6Fast bên dưới để đối chiếu lộ trình tìm NPC, rương và vật phẩm sưu tầm.
+        </p>
       </header>
 
-      <section className="space-y-4">
-        <div className="flex flex-col gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-5 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-semibold text-amber-100">Bản đồ chính thức mở trong tab mới</p>
-            <p className="mt-1 text-xs leading-5 text-slate-300">Trang chính thức chặn iframe bằng SAMEORIGIN, vì vậy MapGenie được dùng làm bản đồ nhúng mặc định.</p>
-          </div>
-          <a href={officialMapUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full border border-amber-300/60 px-4 py-2 text-center text-sm font-semibold text-amber-100">Mở bản đồ chính thức ↗</a>
+      <section id="jiangnan" className="scroll-mt-24 space-y-4 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-5 sm:p-7">
+        <h2 className="text-2xl font-bold text-slate-50">Bản đồ Giang Nam · Hàng Châu và Tây Hồ</h2>
+        <div className="-mx-5 sm:mx-0"><HangzhouExplorer locale="vi" /></div>
+        <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+          <a href={officialMapUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-emerald-300/60 px-4 py-2 text-emerald-100">Mở bản đồ chính thức (tiếng Anh) ↗</a>
+          <Link href="/vn/guides/jiangnan-hangzhou#unlock" className="text-emerald-300 underline underline-offset-4">Cách mở khóa Jiangnan</Link>
         </div>
+        <ol className="max-w-4xl list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-200">
+          <li>Mở bản đồ chính thức trong thẻ mới. Nếu bản đồ đang hiển thị Kaifeng Imperial Palace hoặc khu vực khác, mở danh sách khu vực và chọn <strong>Jiangnan</strong>. Địa chỉ trang vẫn giữ nguyên. Hutuo có mục riêng.</li>
+          <li>Dùng các địa danh <strong>West Lake</strong> (Tây Hồ), <strong>Chen Manor</strong> hoặc <strong>Spring Breeze Lane</strong> để xác định vị trí.</li>
+          <li>Chọn <strong>Boundary Stone</strong> để tìm điểm dịch chuyển. Sau đó thử từng bộ lọc <strong>Treasure Chest</strong> (rương), <strong>Oddity</strong> (kỳ vật) hoặc <strong>Hidden Path</strong> (lối đi ẩn).</li>
+        </ol>
+        <p className="text-xs leading-5 text-slate-400">Đã kiểm tra bản đồ tiếng Anh ngày 30/12/2026 (UTC+8). Bản đồ bên thứ ba có thể khác. Hãy kiểm tra trong trò chơi xem bạn đã vào được khu vực đó chưa.</p>
+      </section>
+
+      <section className="space-y-4">
         <InteractiveMapEmbed
           deferLoad
-          loadingTitle="Đang tải bản đồ tương tác…"
-          loadingDescription="Chỉ tải bản đồ bên thứ ba khi bạn sẵn sàng để các script và quảng cáo không làm chậm lần tải trang đầu tiên."
+          loadingTitle="Các bản đồ khác"
+          loadingDescription="Khi bạn tải bản đồ, nhà cung cấp đã chọn có thể nhận địa chỉ IP và sử dụng cookie."
           loadNowLabel="Tải bản đồ ngay"
           options={[
             {

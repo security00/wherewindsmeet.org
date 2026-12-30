@@ -49,6 +49,7 @@ const REVIEWED_DE_AND_VI_PATHS = new Set([
   "/guides/flicker-of-faces",
   "/guides/free-morph",
   "/guides/free-outfits",
+  "/guides/game-of-fates",
   "/guides/gift-of-gab",
   "/guides/heavens-threshold-cloudstair",
   "/guides/hidden-mountain",

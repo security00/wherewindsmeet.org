@@ -1,3 +1,4 @@
+import { BellstrikePractice } from "@/components/guides/BellstrikeGuide";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
@@ -8,21 +9,21 @@ import { weaponTierMeta } from "@/lib/weaponTierData";
 const baseUrl = "https://wherewindsmeet.org";
 
 export const metadata: Metadata = {
-  title: "Builds Where Winds Meet – PvE & PvP",
+  title: "Build Where Winds Meet – Song thương, PvE và PvP",
   description:
-    "Builds linh hoạt cho Where Winds Meet (PvE & PvP): phân bố chỉ số, ghép vũ khí, nhịp xoay chiêu và mẹo thực chiến.",
+    "Luyện hai chuỗi đòn song thương, tìm hiểu cách tích Spear Momentum và chọn phần cần chỉnh trước trong build PvE hoặc PvP.",
   alternates: buildHreflangAlternates("/guides/builds", { canonicalLanguage: "vi" }),
   openGraph: {
-    title: "Builds Where Winds Meet – PvE & PvP",
+    title: "Build Where Winds Meet – Song thương, PvE và PvP",
     description:
-      "Builds linh hoạt cho Where Winds Meet (PvE & PvP): phân bố chỉ số, ghép vũ khí, nhịp xoay chiêu và mẹo thực chiến.",
+      "Luyện hai chuỗi đòn song thương, tìm hiểu cách tích Spear Momentum và chọn phần cần chỉnh trước trong build PvE hoặc PvP.",
     url: `${baseUrl}/vn/guides/builds`,
     locale: "vi_VN",
   },
   twitter: {
-    title: "Builds Where Winds Meet – PvE & PvP",
+    title: "Build Where Winds Meet – Song thương, PvE và PvP",
     description:
-      "Builds linh hoạt cho Where Winds Meet (PvE & PvP): phân bố chỉ số, ghép vũ khí, nhịp xoay chiêu và mẹo thực chiến.",
+      "Luyện hai chuỗi đòn song thương, tìm hiểu cách tích Spear Momentum và chọn phần cần chỉnh trước trong build PvE hoặc PvP.",
   },
 };
 
@@ -49,21 +50,21 @@ const archetypes = [
 
 const postPatchChecks = [
   {
-    title: "Giu build hien tai",
+    title: "Giữ build hiện tại",
     detail:
-      "Giu setup cu neu Path Balance chi doi do thoai mai hoac UI flow. Test lai boss va arena matchup truoc khi tra gia reset.",
+      "Thử lại cùng một con trùm hoặc đối thủ trong đấu trường. Nếu chỉ thay đổi giao diện, hãy giữ nguyên trang bị trước mắt.",
     href: "/vn/guides/patch-notes#upcoming-nerfs",
   },
   {
-    title: "Doi cap vu khi",
+    title: "Đổi cặp vũ khí",
     detail:
-      "Doi vu khi phu truoc neu loop chinh van on nhung counter matchup xau hon sau maintenance.",
-    href: "/guides/weapons/tier-list#weapon-meta-check",
+      "Nếu chuỗi chiêu chính vẫn ổn nhưng bạn gặp khó khi đối đầu một lối chơi cụ thể, thử đổi vũ khí phụ trước.",
+    href: "/vn/guides/weapons/tier-list#weapon-meta-check",
   },
   {
-    title: "Reset stat plan",
+    title: "Phân bổ lại chỉ số",
     detail:
-      "Dung Martial Art Reset re hon va Inner Way Conversion thap hon khi chi so damage chinh khong con hop voi cap vu khi.",
+      "Kiểm tra chỉ số sát thương chính của cặp vũ khí và chi phí đặt lại trong game trước khi dùng tài nguyên. Hướng dẫn đấu trường bằng tiếng Anh.",
     href: "/guides/pvp-tier-list#arena-rank-checklist",
   },
 ];
@@ -156,33 +157,27 @@ export default function BuildsPage() {
       </section>
 
       <div className="mx-auto max-w-7xl space-y-16 px-6 sm:px-8">
-        <section className="mx-auto max-w-3xl text-center">
-          <p className="text-base leading-relaxed text-slate-300 font-sans">
-            Các cấu hình ở đây ưu tiên tính linh hoạt và vẫn vui khi meta đổi patch. Mỗi build giải thích nguyên lý để bạn tùy biến mà không làm mất bản sắc.
-          </p>
-          <div className="divider-ink" />
-        </section>
+        <BellstrikePractice language="vi" />
 
         <section id="post-patch-build-check" className="space-y-5 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-6 shadow-lg shadow-emerald-950/30">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">
-                {weaponTierMeta.gameVersion} quyết định build · kiểm tra bằng chứng {weaponTierMeta.updatedAt}
+                Bảng so sánh cũ · {weaponTierMeta.gameVersion} · {weaponTierMeta.updatedAt}
               </p>
               <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-                Sau patch: giu build, chinh lai, hay reset?
+                Sau cập nhật nên giữ hay đổi build?
               </h2>
             </div>
             <Link
-              href="/guides/tier-list#arena-ranks"
+              href="/guides/pvp-tier-list#arena-rank-checklist"
               className="rounded-full border border-emerald-300/50 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-100 hover:border-emerald-200/80"
             >
-              Arena rank notes
+              Kiểm tra build Đấu trường trước khi đổi (tiếng Anh)
             </Link>
           </div>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Dung checklist nay sau Path Balance, upcoming nerf discussions hoac live maintenance. Da so nguoi choi khong nen reset ngay;
-            truoc het hay xem patch doi vu khi, stat plan, hay chi doi do thoai mai khi choi.
+            Bảng so sánh cũ có từ trước khi Bellstrike - Bolt ra mắt. Sau khi cập nhật, hãy xem thay đổi tác động đến vũ khí, chỉ số hay chỉ là cách điều khiển.
           </p>
           <div className="grid gap-4 md:grid-cols-3">
             {postPatchChecks.map((item) => (

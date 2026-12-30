@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { JiangnanUpdate } from "@/components/JiangnanUpdate";
+import { JIANGNAN_UPDATE_DATE } from "@/lib/jiangnan-update";
 import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import Link from "next/link";
-import { getContentFreshness } from "@/lib/contentFreshness";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 const baseUrl = "https://wherewindsmeet.org";
-const freshness = getContentFreshness("/guides/patch-notes");
 
-const latestUpdateCards = [
+const archivedUpdateCards = [
   {
     title: "October 16 Version 2.3 patch notes",
     date: "2026-10-16",
@@ -52,7 +52,7 @@ const latestUpdateCards = [
     summary:
       "Rollende Wartung am 16. September von 5:00 bis 10:00 Uhr (UTC+8): bearbeitbare Gildenliste mit angehefteten Mitgliedern, saisonale Guild-War-Statistiken, Boss-Talent-Tracking für beide Bosse, Ehrentitel, Gildenbasis-Blacklist und zwei Fehlerbehebungen.",
     playerAction:
-      "Der Eingang zum Reflection Temple ist vorübergehend geschlossen und öffnet wieder, sobald Jiangnan erscheint; der Fortschritt bleibt erhalten. Beim Nameless Sword wurde nur die Beschreibung von Sword Energy korrigiert.",
+      "Die damalige Ankündigung sah eine Sperre des Reflection Temple bis zum Start von Jiangnan vor. Der Fortschritt blieb erhalten. Beim Nameless Sword wurde nur die Beschreibung von Sword Energy korrigiert.",
   },
   {
     title: "September 16 Version 2.2 [Perilous Eminence] update overview",
@@ -68,9 +68,9 @@ const latestUpdateCards = [
     date: "2026-09-02",
     source: "https://www.wherewindsmeetgame.com/news/official/903update.html",
     summary:
-      "Aktueller Official-Anker: Skystrike Gauntlets, Riven Twinblades, neue Draught-Inner-Ways und Reflection Temple.",
+      "Die Übersicht vom 3. September nennt Skystrike Gauntlets, Riven Twinblades, neue Draught-Inner-Ways und Reflection Temple.",
     playerAction:
-      "Historisch: Drunken Fist zuerst öffnen. Die Hidden-Mountain-Folgekapitel sind seit Version 2.2 am 16. September live; der Reflection Temple ist seitdem geschlossen, bis Jiangnan erscheint.",
+      "Damals ließ sich zuerst Drunken Fist freischalten. Die Folgekapitel von Hidden Mountain erschienen am 16. September mit Version 2.2.",
   },
   {
     title: "August 27 Clouded Revelation Version 2.1 update overview",
@@ -79,14 +79,14 @@ const latestUpdateCards = [
     summary:
       "Offizielle Update-Übersicht. Die offizielle Seite nennt den 27. August als Release-Fenster und wurde am 26. August veröffentlicht.",
     playerAction:
-      "Nutze die September-3-Übersicht als aktuellen Anker und die Patch Notes vom 20. August für die bestätigte Fix-Liste.",
+      "Vergleiche die Übersicht vom 3. September mit den im August dokumentierten Fehlerbehebungen.",
   },
   {
     title: "August 20 Version 2.1 Clouded Revelation patch notes",
     date: "2026-08-20",
     source: "https://www.wherewindsmeetgame.com/news/official/CloudedRevelationPatchNotes.html",
     summary:
-      "Aktueller überprüfter Patch-Note-Anker für Version 2.1. Ältere Karten darunter bleiben als datierte Patch-Historie erhalten.",
+      "Die hier aufgeführten Korrekturen wurden für Version 2.1 überprüft.",
     playerAction:
       "Prüfe betroffene Quests, Arena-Verhalten, Vernal-Umbrella-Rolls, Homestead-Steuerung und kosmetische Fixes erneut, bevor du alte Workarounds nutzt.",
   },
@@ -106,7 +106,7 @@ const latestUpdateCards = [
     summary:
       "Historische Version-1.8-Übersicht für Companions Make Home, die vor Version 2.0 und Version 2.1 veröffentlicht wurde.",
     playerAction:
-      "Nutze sie für Homestead- und Companion-Historie; aktuelle Update-Suchen beginnen bei Version 2.1.",
+      "Hier findest du die damaligen Regeln für Homestead und Companions.",
   },
   {
     title: "Version 1.8 Dev Q&A: A Place to Call Home",
@@ -133,7 +133,7 @@ const latestUpdateCards = [
     summary:
       "Die gleiche offizielle Patch-Seite behält die May-29-Fixes: Soaring Record rewards, Ghost Master in Skyward Bond, Palace map on mobile, Guild Hero's Realm, Guild UI, Kaifeng model display, controller shop selection, Jadeware translation und Palace Unveiled rewards.",
     playerAction:
-      "Nutze May 29 als historischen Palace-Launch-Baseline und beginne aktuelle Prüfungen bei Version 2.1.",
+      "Vergleiche die damaligen Palace-Probleme mit den Korrekturen vom 29. Mai.",
   },
   {
     title: "May 27 / May 28 live maintenance",
@@ -151,25 +151,17 @@ const latestUpdateCards = [
     summary:
       "Historische offizielle Version-1.7-Übersicht für Palace-Events, Roadmap-Rückblick und Returning-player Catch-up.",
     playerAction:
-      "Nutze Version 1.7 nur als datierte Palace-Baseline; aktuelle Patch Notes, Bosse und Builds beginnen bei Version 2.1.",
+      "Schau hier nach, welche Inhalte zum Start von The Imperial Palace verfügbar waren.",
   },
   {
     title: "Sandstorm Tavern and older boss fixes",
     date: "2026-05-15",
     source: "https://www.wherewindsmeetgame.com/news/official/515update.html",
     summary:
-      "Sandstorm Tavern went live during the May 15 to June 5 event window and stays available afterward. The same patch fixed Sunken City Lake's Lunar Eidolon final-phase issue.",
+      "Sandstorm Tavern startete während des Events vom 15. Mai bis 5. Juni und blieb danach verfügbar. Der Patch behob auch einen Fehler in der letzten Phase von Lunar Eidolon am Sunken City Lake.",
     playerAction:
-      "Treat Sandstorm Tavern as a guide target and refresh old Sunken City Lake blocker advice.",
+      "Wenn der Kampf am Sunken City Lake festhängt, vergleiche die letzte Phase mit dem dokumentierten Fehler.",
   },
-];
-
-const impactChecklist = [
-  "Patch notes today / new update: mit der Übersicht vom 27. August beginnen und danach die Patch Notes vom 20. August für die bestätigte Fix-Liste nutzen.",
-  "Boss and dungeon searches: mention Ghost Master, Hero's Realm, Sword Trial, Sandstorm Tavern, Sunken City Lake, and Lunar Eidolon where relevant.",
-  "Build searches: mention cheaper Martial Art Reset and lower Inner Way Conversion costs before recommending a respec.",
-  "Tier-list searches: connect weapon and Path advice to the May 26 Path Balance and May 27 maintenance window.",
-  "Mobile and controller searches: Palace map loading and Season Shop controller selection were official May 29 fixes.",
 ];
 
 const upcomingNerfWatch = [
@@ -177,14 +169,16 @@ const upcomingNerfWatch = [
     topic: "Path Balance",
     status: "Offizielle Basis",
     action:
-      "Nimm die Path-Balance-Ankündigung vom 26. Mai als Startpunkt, bevor du ein Build oder eine Waffe als neu generft bezeichnest.",
-    href: "/guides/tier-list#arena-ranks",
+      "Die Ankündigung vom 26. Mai dokumentiert frühere Anpassungen. Vergleiche sie mit den neueren Patch Notes für deine Waffe.",
+    href: "/de/news#version-1-7-path-balance-adjustment-may-28",
+    // Native fragment navigation opens the archived news item and activates :target.
+    link: "a" as const,
   },
   {
     topic: "Arena und PVP ranks",
-    status: "Hohe Suchintention",
+    status: "PvP",
     action:
-      "Wenn Spieler nach upcoming nerfs suchen, leite sie von Patch Notes zu Arena ranks, PVP-Tierliste und Waffen-Tierliste weiter.",
+      "Vergleiche die Waffen deiner Gegner mit deiner eigenen Kombination, bevor du deinen Build änderst.",
     href: "/guides/pvp-tier-list",
   },
   {
@@ -203,23 +197,21 @@ const upcomingNerfWatch = [
   },
 ];
 
+const title = "Where Winds Meet Patch Notes 2.5.2 | Jiangnan und Fehlerbehebungen";
+const description =
+  "Das globale Update vom 25. Dezember 2026 im Überblick. Lies nach, was sich bei Shared Horizons ändert und welche Fehler die Entwickler gemeldet haben.";
+
 export const metadata: Metadata = {
-  title: "Where Winds Meet Patch Notes Heute - Version 2.3 Friends from Afar",
-  description:
-    "Deutscher Where Winds Meet Patch-Notes-Tracker für Version 2.3 (15. Oktober) und Version 2.2 (16. September) mit datierter Update-Historie ab Version 2.1.",
+  title,
+  description,
   alternates: buildHreflangAlternates("/guides/patch-notes", { canonicalLanguage: "de" }),
   openGraph: {
-    title: "Where Winds Meet Patch Notes Heute - Version 2.3 Friends from Afar",
-    description:
-      "Patch Notes zu Version 2.3 und Version 2.2 sowie datierte Update-Historie ab Version 2.1.",
+    title,
+    description,
     url: `${baseUrl}/de/guides/patch-notes`,
     locale: "de_DE",
   },
-  twitter: {
-    title: "Where Winds Meet Patch Notes Heute - Version 2.3 Friends from Afar",
-    description:
-      "Patch Notes zu Version 2.3 und Version 2.2 sowie datierte Update-Historie ab Version 2.1.",
-  },
+  twitter: { title, description },
 };
 
 export default function PatchNotesDePage() {
@@ -230,7 +222,7 @@ export default function PatchNotesDePage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/de/guides/patch-notes`,
-      dateModified: freshness?.lastChecked ?? "2026-06-03",
+      dateModified: JIANGNAN_UPDATE_DATE,
     },
     {
       "@context": "https://schema.org",
@@ -263,29 +255,25 @@ export default function PatchNotesDePage() {
 
         <div className="relative">
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            Where Winds Meet Patch Notes heute: Version 2.3, Version 2.2 und datierte Update-Historie.
+            Where Winds Meet – Patch Notes 2.5.2
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Aktualisiert {freshness?.lastChecked ?? "2026-10-17"}: Aktuelle Version: 2.4 [Across Autumn Waters] (seit dem Update am 13. November). Die englische Seite listet die 2.4-Patchnotes. Überprüfter Stand ist {freshness?.gameVersion ?? "Version 2.3 / 15. Oktober"}. Die Übersicht zu Version 2.3 vom 15. Oktober, die Patch Notes und die Übersicht zu Version 2.2 vom 16. September sowie Version 2.1 (Übersicht 27. August, Stand 2026-08-26, Patch Notes 20. August), Version 2.0, Version 1.8 und Palace-Inhalte bleiben als datierte Historie erhalten.
+            Am 25. Dezember 2026 öffnete Jiangnan auf den globalen Servern. Was sich für dich ändert und welche Probleme die Entwickler gemeldet haben, liest du hier.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Diese Seite markiert die Punkte, die du neu prüfen solltest: Codes, Quest-Bugs, Ghost Master, Hero&apos;s Realm, Sword Trial, Sandstorm Tavern, Boss-Guides, Builds und Tier-List-Annahmen.
-          </p>
+          <p className="mt-3 text-xs text-emerald-200">Seite aktualisiert am <time dateTime={JIANGNAN_UPDATE_DATE}>{JIANGNAN_UPDATE_DATE.split("-").reverse().join(".")}</time></p>
         </div>
       </section>
 
+      <JiangnanUpdate locale="de" patch />
+
       <section className="space-y-6 rounded-3xl border border-amber-400/30 bg-amber-500/10 p-6 shadow-lg shadow-amber-950/30">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">Aktuelle offizielle Update-Liste</p>
-          <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-            Was hat sich in den neuesten Patch Notes geändert?
-          </h2>
-          <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Starte hier, wenn du nach Where Winds Meet Patch Notes heute gesucht hast. Diese Punkte steuern die nächsten Guide-Updates und internen Links.
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">Archiv · Mai bis Oktober 2026</p>
+          <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">Ältere Patch Notes und Updates</h2>
+          <p className="text-sm leading-relaxed text-slate-200 sm:text-base">Die Karten beschreiben den Stand am jeweiligen Datum. Prüfe bei zeitlich begrenzten Events die Frist im verlinkten Original.</p>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
-          {latestUpdateCards.map((item) => (
+          {archivedUpdateCards.map((item) => (
             <article key={item.title} className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-semibold text-amber-100">
@@ -331,7 +319,7 @@ export default function PatchNotesDePage() {
       </section>
 
       <section id="version-2-2" className="space-y-4 rounded-3xl border border-sky-400/30 bg-sky-500/10 p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-sky-200">Vorherige Version – 16. September 2026</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-sky-200">Archiv – 16. September 2026</p>
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">Version 2.2 [Perilous Eminence] und Patch Notes vom 16. September</h2>
         <p className="text-sm leading-relaxed text-slate-200">Rollende Wartung am 16. September 2026, 5:00–10:00 Uhr (UTC+8). Quellen: <a href="https://store.steampowered.com/news/app/3564740/view/1843481262704696" target="_blank" rel="noreferrer" className="underline underline-offset-4">offizielle Patch Notes</a> und <a href="https://store.steampowered.com/news/app/3564740/view/1843481262704691" target="_blank" rel="noreferrer" className="underline underline-offset-4">offizielle Übersicht</a>.</p>
         <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-200">
@@ -339,7 +327,7 @@ export default function PatchNotesDePage() {
           <li>Guild War zeigt persönliche und Gilden-Statistiken pro Saison (ab der neuen Saison).</li>
           <li>Boss-Talent-Tracking zählt Belohnungen nach dem Guild Hero&apos;s Realm jetzt für beide Bosse.</li>
           <li>Ehrentitel für herausragende Leistungen bei Gildenevents; Blacklist für die Gildenbasis (einzelne Spieler oder ganze Gilden).</li>
-          <li>Der Eingang zum Reflection Temple ist vorübergehend geschlossen und öffnet wieder, sobald Jiangnan erscheint; der Fortschritt bleibt erhalten.</li>
+          <li>Die damalige Ankündigung sah eine Sperre des Reflection Temple bis zum Start von Jiangnan vor. Der Fortschritt blieb erhalten.</li>
           <li>Behoben: Anzeigefehler des Outfits [Hidden Scent] in bestimmten Ergebnis-Animationen.</li>
           <li>[Nameless Sword]: Beschreibung korrigiert – jede Stufe Sword Energy erhöht den Damage Boost gegen Nicht-Spieler-Einheiten um 10 %, ohne Exhausted-Zustand. Nur ein Textfehler; der Effekt funktionierte bereits so.</li>
           <li>Übersicht: Hidden-Mountain-Hauptkapitel [Bringer of Embers] mit A Bitter Winter und Sea of Sunfire, Kampagne Skyward City Ruins, Weltbosse Golden Colossus Taicu und Goshawk, Extraktionsmodus Transdust Ruins ab 23. September 2026, 06:00.</li>
@@ -348,18 +336,17 @@ export default function PatchNotesDePage() {
 
       <section id="upcoming-nerfs" className="space-y-5 rounded-3xl border border-red-400/30 bg-red-500/10 p-6 shadow-lg shadow-red-950/30">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-red-200">Search intent: upcoming nerf wwm</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-red-200">Waffen und Arena</p>
           <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-            Upcoming nerfs und Balance-Watch.
+            Ändert sich die Stärke meiner Waffe?
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Wer nach upcoming nerfs sucht, will meist wissen, ob Upgrades warten sollten, ein Build-Reset sinnvoll ist
-            oder vor dem nächsten Arena-Push ein Waffenwechsel nötig wird. Offizielle Notes bleiben die Quelle der Wahrheit.
+            Prüfe vor dem nächsten Upgrade, ob die Ankündigung deine Fertigkeit und deinen Spielmodus nennt. Ein behobener Anzeigefehler allein belegt keine Änderung am Schaden.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          {upcomingNerfWatch.map((item) => (
-            <Link
+          {upcomingNerfWatch.map(({ link: WatchLink = Link, ...item }) => (
+            <WatchLink
               key={item.topic}
               href={item.href}
               className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-red-300/60"
@@ -371,7 +358,7 @@ export default function PatchNotesDePage() {
                 </span>
               </div>
               <p className="mt-2 text-xs leading-5 text-slate-300">{item.action}</p>
-            </Link>
+            </WatchLink>
           ))}
         </div>
         <p className="text-xs leading-5 text-red-100/80">
@@ -385,14 +372,14 @@ export default function PatchNotesDePage() {
           Historischer Version-1.7-Catch-up: was Rückkehrer erneut prüfen sollten.
         </h2>
         <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-          Version 1.7 ist hier nur die datierte Palace-Baseline. Beginne mit Version 2.1 und prüfe Palace-Events, Skyward Bond, Hero&apos;s Realm, Sword Trial, Sandstorm Tavern, Build-Kosten und Tier-List-Empfehlungen erneut.
+          Wenn du seit The Imperial Palace pausiert hast, prüfe zuerst die Eventfristen und die Kosten für einen Build-Wechsel im Spiel.
         </p>
         <div className="grid gap-3 md:grid-cols-2">
           <Link
             href="/de/guides/bosses"
             className="rounded-2xl border border-emerald-400/40 bg-slate-950/60 p-4 transition hover:border-emerald-300/70"
           >
-            <p className="text-sm font-semibold text-slate-50">Boss- und Dungeon-Guide-Warteschlange</p>
+            <p className="text-sm font-semibold text-slate-50">Guides für Bosse und Dungeons</p>
             <p className="mt-1 text-xs leading-relaxed text-slate-300">
               Ghost Master, Hero&apos;s Realm, Sword Trial, Sandstorm Tavern, Sunken City Lake und weitere patch-relevante Seiten.
             </p>
@@ -403,27 +390,10 @@ export default function PatchNotesDePage() {
           >
             <p className="text-sm font-semibold text-slate-50">Build-Reset und Meta-Checks</p>
             <p className="mt-1 text-xs leading-relaxed text-slate-300">
-              Historische Reset- und Conversion-Änderungen helfen beim Einordnen alter Version-1.7-Builds; aktuelle Empfehlungen müssen gegen Version 2.1 geprüft werden.
+              Vergleiche die Kosten für das Zurücksetzen und Umwandeln mit den Angaben deines alten Builds.
             </p>
           </Link>
         </div>
-      </section>
-
-      <section className="space-y-5 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
-        <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-          SEO-Guide-Checkliste von Version 1.7 bis Version 2.1.
-        </h2>
-        <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-          Gute Update-Seiten sagen nicht nur, dass sie aktuell sind. Sie beantworten die konkreten Suchanfragen, die direkt nach einem Patch entstehen.
-        </p>
-        <ul className="space-y-2 text-sm leading-relaxed text-slate-200">
-          {impactChecklist.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
       </section>
     </article>
   );

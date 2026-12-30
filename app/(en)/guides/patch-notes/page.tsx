@@ -4,6 +4,8 @@ import { OfficialMediaFigure } from "@/components/guides/OfficialMediaFigure";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import Link from "next/link";
 import { getContentFreshness } from "@/lib/contentFreshness";
+import { JiangnanUpdate } from "@/components/JiangnanUpdate";
+import { JIANGNAN_UPDATE_DATE as PAGE_MODIFIED } from "@/lib/jiangnan-update";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 import {
   appearanceDeerParture,
@@ -16,9 +18,8 @@ import {
 
 const baseUrl = "https://wherewindsmeet.org";
 const freshness = getContentFreshness("/guides/patch-notes");
-const PAGE_MODIFIED = "2026-11-26";
 
-const latestUpdateCards = [
+const archivedUpdates = [
   {
     title: "November 26 Version 2.4 update overview (Official)",
     date: "Site 2026-11-25 · Steam 2026-11-25 20:59 UTC+8",
@@ -153,7 +154,7 @@ const latestUpdateCards = [
     summary:
       "Rolling maintenance on September 16 from 5:00 to 10:00 (UTC+8): Guild Roster, Guild War season stats, boss talent tracking, Guild honorary titles, Guild Base blacklist, the Reflection Temple entrance closure, and two bug fixes.",
     playerAction:
-      "Reflection Temple is closed until Jiangnan arrives; stage progress is kept. Nameless Sword players: only the Sword Energy description changed, not the effect.",
+      "The September 16 notice said progress would be preserved during the closure. Check the event menu for access. The Nameless Sword change only affected its description.",
   },
   {
     title: "September 16 Version 2.2 [Perilous Eminence] update overview",
@@ -178,7 +179,7 @@ const latestUpdateCards = [
     date: "2026-09-02",
     source: "https://www.wherewindsmeetgame.com/news/official/903update.html",
     summary:
-      "Current official intel anchor. It is the September 3 follow-up inside Clouded Revelation: Skystrike Gauntlets, Riven Twinblades, new Draught Inner Ways, and live event coverage including Reflection Temple.",
+      "September 3 follow-up for Clouded Revelation: Skystrike Gauntlets, Riven Twinblades, new Draught Inner Ways, and live event coverage including Reflection Temple.",
     playerAction:
       "Unlock Drunken Fist before copying an older gauntlet guide, and note that the Hidden Mountain follow-up chapters went live with Version 2.2 on September 16.",
   },
@@ -189,7 +190,7 @@ const latestUpdateCards = [
     summary:
       "Official event letter for the limited Reflection Temple stage: folk taboos, offerings, lanterns, paper effigies, and a ritual clear rather than a simple escape.",
     playerAction:
-      "Historical: the Reflection Temple entrance has been closed since the September 16 Version 2.2 patch and reopens when Jiangnan arrives, with stage progress preserved.",
+      "The September 16 patch notes announced a temporary closure and promised to preserve stage progress. Check the in-game event listing for current access.",
   },
   {
     title: "August 20 Version 2.1 Clouded Revelation patch notes",
@@ -224,7 +225,7 @@ const latestUpdateCards = [
     summary:
       "Official Version 2.0 overview retained as the historical Hidden Mountain expansion baseline behind Version 2.1.",
     playerAction:
-      "Use the current Version 2.1 overview first, then this Version 2.0 page for Hidden Mountain, Gauntlets, map, boss, weapon, and returning-player context.",
+      "Use the Version 2.0 page to check what arrived with Hidden Mountain, then compare the Version 2.1 changes.",
   },
   {
     title: "Hidden Mountain dev letter and Wuxia 2.0 baseline",
@@ -260,7 +261,7 @@ const latestUpdateCards = [
     summary:
       "Historical Version 1.8 overview for Companions Make Home, which replaced The Imperial Palace Part 2 before Version 2.0 and Hidden Mountain launched.",
     playerAction:
-      "Use this for homestead and companion history, but lead current update searches with Version 2.1 and use Version 2.0 as the Hidden Mountain baseline.",
+      "Use this for homestead and companion history before Hidden Mountain arrived in Version 2.0.",
   },
   {
     title: "Version 1.8 Dev Q&A: A Place to Call Home",
@@ -318,27 +319,21 @@ const latestUpdateCards = [
   },
 ];
 
-const impactChecklist = [
-  "Where Winds Meet patch notes today / new update: lead with the October 28 Dev Letter (Penglai live batch) and the October 29 optimizations, then October 25 appearances and the October 15–16 Version 2.3 baseline.",
-  "Boss and dungeon searches: mention Ghost Master, Hero's Realm, Sword Trial, Sandstorm Tavern, Sunken City Lake, and Lunar Eidolon where relevant.",
-  "Build searches: call out cheaper Martial Art Reset and lower Inner Way Conversion cost before telling players to respec.",
-  "Tier-list searches: re-test Version 2.1 Vernal Umbrella and Silkbind Jade attunement, while keeping the wider weapon baseline tied to the July 23 Path Balance.",
-  "Mobile and controller searches: Palace map loading and Season Shop controller selection were official May 29 fixes.",
-];
-
 const upcomingNerfWatch = [
   {
     topic: "Path Balance",
-    status: "Official baseline",
+    status: "July 23 archive",
     action:
-      "Use the July 23 Version 2.0 Path Balance section on the official aggregate page now headed August 14 before calling any build or weapon newly nerfed.",
-    href: "/guides/tier-list#arena-ranks",
+      "Check the July 23 Path Balance changes here if you are returning from Version 2.0.",
+    href: "/news#august-14-version-2-0-patch-notes",
+    // Native fragment navigation opens the archived news item and activates :target.
+    link: "a" as const,
   },
   {
     topic: "Arena and PVP ranks",
-    status: "High search intent",
+    status: "Arena",
     action:
-      "When players ask about upcoming nerfs, send them from patch notes to arena ranks, PVP tier list, and weapon tier list so they can compare meta impact.",
+      "Compare your weapon pair in the same Arena rank and mode before deciding to switch.",
     href: "/guides/pvp-tier-list",
   },
   {
@@ -357,24 +352,17 @@ const upcomingNerfWatch = [
   },
 ];
 
+const title = "Where Winds Meet 2.5.2 Patch Notes | Jiangnan & December Fixes";
+const description =
+  "Check the December 25 global patch for Jiangnan, Hangzhou access, event changes and fixes. Compare earlier Where Winds Meet versions in the archive.";
+
 export const metadata: Metadata = {
-  title: "What's in the latest Where Winds Meet patch? Version 2.4 notes (Nov 26)",
-  description:
-    "Where Winds Meet Version 2.4 [Across Autumn Waters] patch notes from the official posts: Hutuo and the November 13 update, Path Balance changes, the November 22 appearances, DLSS 5, and the November 26 update with Jianghu Tactics and the dual spear Path [Bellstrike - Bolt].",
+  title,
+  description,
   alternates: buildHreflangAlternates("/guides/patch-notes"),
-  openGraph: {
-    title: "What's in the latest Where Winds Meet patch? Version 2.4 notes (Nov 26)",
-    description:
-      "Version 2.4 [Across Autumn Waters] patch notes: Nov 13 Hutuo, Path Balance, Nov 22, DLSS 5 and the Nov 26 update.",
-    url: `${baseUrl}/guides/patch-notes`,
-  },
-  twitter: {
-    title: "What's in the latest Where Winds Meet patch? Version 2.4 notes (Nov 26)",
-    description: "Version 2.4 [Across Autumn Waters] patch notes: Nov 13 Hutuo, Path Balance, Nov 22, DLSS 5 and the Nov 26 update.",
-  },
+  openGraph: { title, description, url: `${baseUrl}/guides/patch-notes` },
+  twitter: { title, description },
 };
-
-
 
 export default function PatchNotesPage() {
   const structuredData = [
@@ -432,35 +420,38 @@ export default function PatchNotesPage() {
 
         <div className="relative">
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            Where Winds Meet patch notes: what changed in Version 2.4?
+            Where Winds Meet Version 2.5.2 patch notes
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-            The current version is <strong>Version 2.4 [Across Autumn Waters]</strong>. It started with the November 13 update, which opened Hutuo (<Link href="/guides/hutuo" className="text-emerald-300 underline underline-offset-4">/guides/hutuo</Link>). The latest official overview covers the <strong>November 26</strong> live update, <strong>05:00–10:00 (UTC+8)</strong>. That update adds the board mode [Jianghu Tactics] and the dual spear Path <strong>[Bellstrike - Bolt]</strong> (<Link href="/guides/martial-arts-weapons#dual-spears-announced" className="text-emerald-300 underline underline-offset-4">martial arts</Link>). NVIDIA DLSS 5 support is out on PC (details in the DLSS card below). Patch notes checked <time dateTime="2026-11-26">2026-11-26 Asia/Shanghai</time> against official posts only, not an in-game test. Version 2.3 and older sections stay below as history. Registry baseline on this page: {freshness?.gameVersion ?? "Version 2.4 [Across Autumn Waters]"}.
+            The December 25, 2026 global update opened Hangzhou. If you already installed the patch but cannot
+            start Memories of Jiangnan, check your level and Qinghe story progress in the{" "}
+            <Link href="/guides/jiangnan-hangzhou" className="text-emerald-300 underline underline-offset-4">Hangzhou unlock guide</Link>.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            We flag roadmap checkpoints, official news beats, and practical player impact so you know what to re-check: codes, quest bugs, Ghost Master, Hero&apos;s Realm, Sword Trial, Sandstorm Tavern, boss guides, builds, and tier-list assumptions.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Rather than panic when you see a weapon adjusted or a new feature added,
-            use Where Winds Meet patch notes as a compass for refining your builds.
-            Most balance changes are designed to expand viable options, not to make
-            your current character unplayable. By reading patch notes carefully and
-            understanding the intent behind Where Winds Meet updates, you can adapt
-            your playstyle smoothly instead of feeling blindsided by the next big
-            patch.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            The official Where Winds Meet patch notes are released on the game&apos;s
-            website and social media channels. Below, you will find guidance on how
-            to interpret those updates and what adjustments might affect your
-            favorite builds, weapons, and strategies across PVE, co-op, and PVP
-            content.
+          <p className="mt-3 text-sm text-slate-300">
+            Updated <time dateTime={PAGE_MODIFIED}>{PAGE_MODIFIED}</time>
+            {freshness?.lastChecked && <> · Official notices checked <time dateTime={freshness.lastChecked}>{freshness.lastChecked}</time> (UTC+8)</>}
           </p>
         </div>
       </section>
 
+      <JiangnanUpdate locale="en" patch />
+
+      <section
+        id="version-2-5"
+        className="space-y-3 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 text-sm leading-6 text-slate-200"
+      >
+        <h2 className="text-xl font-semibold text-slate-50">Earlier in Version 2.5</h2>
+        <p>
+          The <a className="text-emerald-300 underline underline-offset-4" href="https://www.wherewindsmeetgame.com/news/official/BlossomsinBloom.html">December 10 update</a>{" "}
+          introduced Blossoms in Bloom. For combat changes, open the{" "}
+          <a className="text-emerald-300 underline underline-offset-4" href="https://www.wherewindsmeetgame.com/news/official/BlossomsinBloomPatchNotes.html">December 11 section of the fixes</a>.
+          It covers earlier interrupts for Verdant Gust on Willowbend Fan and the second hit of Bloombreak on Skystrike Gauntlets.
+        </p>
+      </section>
+
+      <h2 className="text-2xl font-semibold text-slate-50">November and October 2026 archive</h2>
       <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-        <OfficialMediaFigure item={friendsFromAfarBanner} priority />
+        <OfficialMediaFigure item={friendsFromAfarBanner} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
           <OfficialMediaFigure item={appearanceDeerParture} aspectClassName="aspect-[16/10]" />
           <OfficialMediaFigure item={appearanceEtherealTrace} aspectClassName="aspect-[16/10]" />
@@ -476,10 +467,10 @@ export default function PatchNotesPage() {
           Version 2.4 · what shipped after October 29
         </p>
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-          What shipped after the October 29 patch notes?
+          November recap — what changed in Version 2.4?
         </h2>
         <p className="text-sm leading-6 text-slate-300">
-          Hutuo and Version 2.4 arrived with the November 13 update. The November 26 update (05:00–10:00 UTC+8) is the latest official overview. Its card is at the top of this page.
+          Hutuo opened on November 13 with Version 2.4. The November 26 update added Jianghu Tactics and the dual spear path Bellstrike - Bolt.
           The login choose-1 outfit is separate from in-game
           Lingering Melody ×42 and Resonating Melody ×27. Those reward rows stay on the anniversary page.
           The October 29 text fixes below stay as Version 2.3 history.
@@ -517,16 +508,16 @@ export default function PatchNotesPage() {
 
       <section className="space-y-6 rounded-3xl border border-amber-400/30 bg-amber-500/10 p-6 shadow-lg shadow-amber-950/30">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">Latest official update queue</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">Patch archive through November 2026</p>
           <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-            What changed in the newest Where Winds Meet patch notes?
+            Earlier updates and official sources
           </h2>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            If you searched for Where Winds Meet patch notes today, start with the <strong>October 28 Dev Letter</strong> (Penglai + three experiences), the <strong>October 29</strong> Guild War / Battle Pass / Zhao Laoliu fixes, then the <strong>October 25</strong> appearance pack and the <strong>October 15–16</strong> Friends From Afar baseline.
+            Check the dates on each card. An announcement can precede the release it describes, and the publisher and Steam may show different publication dates.
           </p>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
-          {latestUpdateCards.map((item) => (
+          {archivedUpdates.map((item) => (
             <article key={item.title} className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-semibold text-amber-100">
@@ -565,7 +556,7 @@ export default function PatchNotesPage() {
       </section>
 
       <section id="version-2-3" className="space-y-4 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-6 shadow-lg shadow-emerald-950/30">
-        <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">Current version - October 15, 2026</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">October 15, 2026 archive</p>
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">Version 2.3 [Friends from Afar] patch notes summary</h2>
         <p className="text-sm leading-relaxed text-slate-200">Live update on October 15, 2026, 5:00-12:00 (UTC+8). Summary of the official overview; open our <Link href="/news#october-15-version-2-3-update-overview" className="text-emerald-300 underline underline-offset-4">/news Friends From Afar overview</Link> for every detail.</p>
         <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-200">
@@ -637,7 +628,7 @@ export default function PatchNotesPage() {
           <li>Boss talent tracking now records reward counts for both bosses after clearing the Guild Hero&apos;s Realm.</li>
           <li>Honorary titles for standout Guild event performers, shown on the Guild Roster and in Guild chat.</li>
           <li>Guild Base blacklist for individual Wanderers or whole guilds.</li>
-          <li>The Reflection Temple entrance is temporarily closed and reopens when Jiangnan arrives; all stage progress is preserved.</li>
+          <li>The September 16 notice announced a temporary closure of Reflection Temple with stage progress preserved.</li>
           <li>Fixed the [Hidden Scent] tailored outfit displaying incorrectly in some results animations.</li>
           <li>[Nameless Sword] Sword Energy description corrected: each stack increases Damage Boost against non-player units by 10%, with no need to enter the Exhausted state. Description only; the effect already worked this way.</li>
         </ul>
@@ -652,7 +643,7 @@ export default function PatchNotesPage() {
 
       <section id="upcoming-nerfs" className="space-y-5 rounded-3xl border border-red-400/30 bg-red-500/10 p-6 shadow-lg shadow-red-950/30">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-red-200">Search intent: upcoming nerf wwm</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-red-200">Combat and balance</p>
           <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
             Upcoming nerfs and balance watch.
           </h2>
@@ -663,8 +654,8 @@ export default function PatchNotesPage() {
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          {upcomingNerfWatch.map((item) => (
-            <Link
+          {upcomingNerfWatch.map(({ link: WatchLink = Link, ...item }) => (
+            <WatchLink
               key={item.topic}
               href={item.href}
               className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-red-300/60"
@@ -676,7 +667,7 @@ export default function PatchNotesPage() {
                 </span>
               </div>
               <p className="mt-2 text-xs leading-5 text-slate-300">{item.action}</p>
-            </Link>
+            </WatchLink>
           ))}
         </div>
         <p className="text-xs leading-5 text-red-100/80">
@@ -687,16 +678,17 @@ export default function PatchNotesPage() {
 
       <section className="space-y-6 rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-6 shadow-lg shadow-emerald-950/40">
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-          Version 2.1 catch-up: what changed recently.
+          Version 2.1 patch history
         </h2>
         <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-          The official trail now leads with the September 5 Version 2.1 patch-notes section and the September 3 overview, with August 20 retained as an earlier section on the same Clouded Revelation patch page. If you last played around Version 1.8 or earlier, use Hidden Mountain and the July 23 balance pass as historical checkpoints, review the August 7 network section on the aggregate August 14 page, then finish with the confirmed Version 2.1 fixes.
+          The Clouded Revelation release included the August 20 patch, the September 3 overview and the September 5 fixes. If you last played around Version 1.8 or earlier, use Hidden Mountain and the July 23 balance pass as historical checkpoints, review the August 7 network section on the aggregate August 14 page, then finish with the confirmed Version 2.1 fixes.
         </p>
         <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
           Start with practical checks: verify Palace-era code reports in-game, re-open blocked event or quest steps after the June 5 and May 29 fixes, and compare your build against the May 26 Path Balance notes before spending scarce upgrade materials.
         </p>
         <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-          Also keep the May 3 exchange-code warning in mind: a leaked batch of exchange codes was disabled, so very large social-media code lists may include dead entries. Use the codes page here as a cleaner starting list, then verify every reward in-game.
+          For the history of the May exchange codes and more recent reports, see the{" "}
+          <Link href="/guides/codes" className="text-emerald-300 underline underline-offset-4">redemption guide</Link>.
         </p>
         <div className="grid gap-3 md:grid-cols-2">
           <Link
@@ -730,23 +722,6 @@ export default function PatchNotesPage() {
       </section>
 
       <section className="space-y-5 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
-        <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-          SEO guide checklist after Version 2.1.
-        </h2>
-        <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-          The highest-value pages should not only say &quot;latest patch.&quot; They should answer the specific searches players make right after an update lands.
-        </p>
-        <ul className="space-y-2 text-sm leading-relaxed text-slate-200">
-          {impactChecklist.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="space-y-6 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
           How to read Where Winds Meet balance changes.
         </h2>
@@ -836,22 +811,17 @@ export default function PatchNotesPage() {
           Connecting Where Winds Meet patch notes to guides and tier lists.
         </h2>
         <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-          This site maintains an updated tier list and builds guide that reflect the
-          current state of Where Winds Meet patch balance. After each major Where
-          Winds Meet patch, both guides are reviewed and updated to account for
-          changes. However, patch notes move quickly, so if you notice a discrepancy
-          between the official Where Winds Meet patch notes and this site&apos;s
-          recommendations, trust the official source first and check back soon for
-          updated guidance.
+          Check the version listed in each guide before changing your build. Older weapon comparisons can explain
+          a playstyle even when a later balance change affects its damage or timing.
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <Link
             href="/guides/tier-list"
             className="rounded-lg border border-slate-700 bg-slate-900/40 p-4 transition-colors hover:border-slate-600 hover:bg-slate-900/60"
           >
-            <h3 className="text-sm font-semibold text-slate-50">Current Tier List</h3>
+            <h3 className="text-sm font-semibold text-slate-50">Tier list by playstyle</h3>
             <p className="mt-1 text-xs text-slate-300">
-              See how weapons and paths rank in current Where Winds Meet meta
+              Compare weapons and paths within the versions listed
             </p>
           </Link>
           <Link
@@ -860,7 +830,7 @@ export default function PatchNotesPage() {
           >
             <h3 className="text-sm font-semibold text-slate-50">Where Winds Meet Builds</h3>
             <p className="mt-1 text-xs text-slate-300">
-              Flexible build archetypes adjusted for the latest patches
+              Build ideas for different roles and encounters
             </p>
           </Link>
         </div>

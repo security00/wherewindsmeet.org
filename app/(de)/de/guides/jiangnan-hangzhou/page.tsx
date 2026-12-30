@@ -3,8 +3,8 @@ import { JiangnanHangzhouGuidePage } from "@/components/guides/JiangnanHangzhouG
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Jiangnan & Hangzhou: CN-/Global-Status",
-  description: "Jiangnan- und Hangzhou-Guide: CN-Release, Global-Status, offizielle Bilder und Videos, künftige Gebiete und Prüfung der Interaktivkarte.",
+  title: "Where Winds Meet | Jiangnan freischalten und Hangzhou-Karte",
+  description: "So erreichst du Hangzhou ab Stufe 32, öffnest Jiangnan auf der offiziellen Karte und startest zwei Nebenquests. Mit Moduswahl für Blood and Silk.",
   alternates: buildHreflangAlternates("/guides/jiangnan-hangzhou", { canonicalLanguage: "de" }),
 };
 

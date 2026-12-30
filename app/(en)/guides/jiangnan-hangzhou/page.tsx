@@ -3,12 +3,12 @@ import { JiangnanHangzhouGuidePage } from "@/components/guides/JiangnanHangzhouG
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Jiangnan & Hangzhou Map: Global Release Status",
-  description: "Where Winds Meet Jiangnan and Hangzhou map guide: June 26 CN release, current Global status, official images and video, future areas, and interactive map checks.",
+  title: "Where Winds Meet Jiangnan Map & Hangzhou Unlock Guide",
+  description: "Reach Hangzhou through A View Once Known, find Jiangnan on the official interactive map, and choose a Blood and Silk mode. Includes two side quest starting points.",
   alternates: buildHreflangAlternates("/guides/jiangnan-hangzhou"),
   openGraph: {
-    title: "Where Winds Meet Jiangnan & Hangzhou Map Status",
-    description: "Jiangnan is live in China with Hangzhou first. Track the unannounced Global release, official footage, future subregions, and map availability.",
+    title: "Where Winds Meet Jiangnan Map & Hangzhou Unlock Guide",
+    description: "Reach Hangzhou through A View Once Known, find Jiangnan on the official interactive map, and choose a Blood and Silk mode. Includes two side quest starting points.",
     url: "https://wherewindsmeet.org/guides/jiangnan-hangzhou",
     type: "article",
   },

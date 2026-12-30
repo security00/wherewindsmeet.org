@@ -1,3 +1,4 @@
+import { WardrobeGuide } from "@/components/guides/RewardPlanner";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import Link from "next/link";
@@ -9,9 +10,8 @@ import otherAppearances from "./other-appearances.json";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Cosmetics & Appearance Guide – character customization",
-  description:
-    "Complete guide to appearance sets, hairstyles, and cosmetics in Where Winds Meet. Includes acquisition methods, rarity, and cultural inspiration.",
+  title: "Where Winds Meet Cosmetics – Outfit Sources & Event Dates",
+  description: "Compare Steps of Spring, Dragon’s Vigil and other looks. Filter by quest, exchange, pass or draw, then save your picks and check event dates.",
   alternates: buildHreflangAlternates("/guides/cosmetics"),
 };
 
@@ -35,24 +35,23 @@ export default function CosmeticsPage() {
             Cosmetics & Appearance
           </p>
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            Character customization and appearance guide.
+            Where Winds Meet Cosmetics – Outfit Sources & Event Dates
           </h1>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Discover and collect unique appearance sets inspired by Mohist legends and jianghu culture.
-            Each cosmetic tells a story grounded in classical Chinese aesthetics and craftsmanship.
-            Express your character&apos;s personality through customizable outfits, hairstyles, and effects
-            that blend function with artistic beauty.
+            Compare Steps of Spring, Dragon’s Vigil and other looks. Filter by quest, exchange, pass or draw, then save your picks and check event dates.
           </p>
         </div>
       </section>
 
+      <WardrobeGuide language="en" />
+
       <section className="rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p className="text-xs uppercase tracking-wide text-emerald-300">Trending</p>
+            <p className="text-xs uppercase tracking-wide text-emerald-300">Anniversary selection</p>
             <h2 className="text-xl font-semibold text-slate-50">Flicker of Faces</h2>
             <p className="text-sm text-slate-300">
-              Preview the outfit before using your free Windtail Express anniversary pick. The guide also covers the original shop price and vouchers.
+              Check the Windtail Express timer and preview the outfit before confirming your pick. The guide also covers the original shop price and vouchers.
             </p>
           </div>
           <Link

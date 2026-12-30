@@ -166,7 +166,9 @@ test("existing English pages carry the correction pack and not the old lead", ()
 
   assert.match(martial, /id="dual-spears-announced"/);
   assert.match(martial, /Bellstrike - Bolt/);
-  assert.match(martial, /scheduled for the <strong>November 26<\/strong> live update/);
+  assert.match(martial, /<BellstrikeGuide/);
+  assert.match(read("components/guides/BellstrikeGuide.tsx"), /Bellstrike - Bolt arrived on November 26, 2026/);
+  assert.doesNotMatch(martial, /scheduled for the <strong>November 26/);
   assert.doesNotMatch(martial, /late November 2026/);
   assert.match(martial, /Yuen Woo-ping/);
   assert.doesNotMatch(martial, /\/guides\/dual-spears/);
@@ -180,7 +182,10 @@ test("existing English pages carry the correction pack and not the old lead", ()
 
   const englishJiangnan = jiangnan.slice(0, jiangnan.indexOf("vi: {"));
   assert.doesNotMatch(englishJiangnan, /Version 2\.1 \/ Hidden Mountain/);
-  assert.match(englishJiangnan, /2026-11-06/);
+  assert.match(englishJiangnan, /December 25, 2026/);
+  assert.match(englishJiangnan, /For Whom Does He Return/);
+  assert.match(englishJiangnan, /A View Once Known/);
+  assert.doesNotMatch(englishJiangnan, /Global release watch|Not confirmed in reviewed posts/i);
   assert.match(englishJiangnan, /June 26, 2026/);
 });
 

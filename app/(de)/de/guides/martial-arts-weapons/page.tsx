@@ -1,3 +1,4 @@
+import { BellstrikeGuide } from "@/components/guides/BellstrikeGuide";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 export const metadata: Metadata = {
   title: "Kampfkunst-Waffen Liste & Freischalt-Guide | Where Winds Meet (DE)",
   description:
-    "Vergleichstabelle der Kampfkunst-Waffen in Where Winds Meet inklusive Version-2.0-Gauntlets und Drunken Fist vom 3. September.",
+    "So erhältst du Trialedge Spear und Peakwane Spear in Kaifeng. Vergleiche Kampfkünste, Fähigkeiten und Freischaltwege in Where Winds Meet.",
   alternates: buildHreflangAlternates("/guides/martial-arts-weapons", { canonicalLanguage: "de" }),
 };
 
@@ -283,32 +284,32 @@ export default function MartialArtsWeaponsDePage() {
         <div className="relative space-y-3">
           <p className="text-xs uppercase tracking-wide text-emerald-300">Schnellüberblick Kampfkünste</p>
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            Alle Kampfkunst-Waffen mit Bildern, Skills und Freischaltwegen.
+            Kampfkunst-Waffen und ihre Freischaltwege
           </h1>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Jede Kampfkunst ist an eine Waffe gebunden. Die Tabelle spiegelt die Wiki-Struktur: Icons, Pfad-Tags, Signature-Skills und die exakten Freischalt-Schritte.
-            Kombiniere sie mit dem{" "}
+            Beginne mit den beiden Speeren in Kaifeng oder vergleiche die Fähigkeiten und Freischaltwege in der Tabelle.
+            Weitere Tipps findest du im{" "}
             <Link
               href="/de/guides/skill-theft"
               className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
             >
               Skill-Theft-Guide
             </Link>{" "}
-            für Stealth-Routen und mit den{" "}
+            für Schleichwege, im{" "}
             <Link
               href="/de/guides/sects"
               className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
             >
               Sekten-Überblick
             </Link>{" "}
-            wenn du lieber beitrittst statt zu stehlen, sowie mit den{" "}
+            für den Beitritt zu einer Schule und in den{" "}
             <Link
               href="/de/guides/builds"
               className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
             >
               Build-Empfehlungen
             </Link>{" "}
-            falls du deine Rolle vorher planen willst.
+            zur Wahl deiner Rolle.
           </p>
           <p className="text-xs text-slate-400 sm:text-sm">
             Tipp: Du kannst zwei Kampfkünste gleichzeitig ausrüsten. Kombiniere z. B. Support + DPS (Silkbind - Deluge + Stonesplit - Might), um Überleben und Gruppenschaden abzudecken.
@@ -316,12 +317,19 @@ export default function MartialArtsWeaponsDePage() {
         </div>
       </section>
 
+      <section
+        id="dual-spears-announced"
+        className="scroll-mt-24 space-y-4 rounded-3xl border border-amber-400/30 bg-slate-950/80 p-5 text-sm leading-6 text-slate-200 sm:p-7"
+      >
+        <BellstrikeGuide language="de" />
+      </section>
+
       <section className="space-y-4 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
             Kampfkünste-Pfade im Überblick.
           </h2>
-          <p className="text-xs text-slate-400">8 Pfade · 15 Waffen · inklusive Gauntlets und Drunken Fist</p>
+          <p className="text-xs text-slate-400">Weitere Pfade in der Tabelle · mit Gauntlets und Drunken Fist</p>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

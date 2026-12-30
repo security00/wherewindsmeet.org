@@ -137,6 +137,7 @@ export function SiteHeader() {
               onClick={() => setIsLangMenuOpen((open) => !open)}
               className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-100 shadow-sm transition hover:border-emerald-400/70 hover:text-emerald-50"
               aria-label={t("switchLanguageAria")}
+              aria-controls="site-language-menu"
               aria-expanded={isLangMenuOpen}
             >
               <span className="text-lg leading-none">{currentLanguage.flag}</span>
@@ -148,32 +149,34 @@ export function SiteHeader() {
                 aria-hidden
               />
             </button>
-            {isLangMenuOpen ? (
-              <div className="absolute right-0 mt-2 w-44 overflow-hidden rounded-2xl border border-slate-700/70 bg-slate-900/82 shadow-xl shadow-slate-950/50 backdrop-blur-md">
-                <div className="divide-y divide-slate-800/80">
-                  {languageTargets.map((language) => (
-                    <Link
-                      key={language.code}
-                      href={language.href}
-                      onClick={() => setIsLangMenuOpen(false)}
-                      className={`flex items-center gap-2 px-3 py-2 text-sm transition ${
-                        language.active
-                          ? "bg-emerald-500/10 text-emerald-100"
-                          : "text-slate-100 hover:bg-slate-800/70 hover:text-emerald-50"
-                      }`}
-                    >
-                      <span className="text-lg leading-none">{language.flag}</span>
-                      <span className="flex-1">{language.label}</span>
-                      {language.active ? (
-                        <span className="text-[11px] uppercase tracking-wide text-emerald-300">
-                          {t("activeLabel")}
-                        </span>
-                      ) : null}
-                    </Link>
-                  ))}
-                </div>
+            <div
+              id="site-language-menu"
+              hidden={!isLangMenuOpen}
+              className="absolute right-0 mt-2 w-44 overflow-hidden rounded-2xl border border-slate-700/70 bg-slate-900/82 shadow-xl shadow-slate-950/50 backdrop-blur-md"
+            >
+              <div className="divide-y divide-slate-800/80">
+                {languageTargets.map((language) => (
+                  <Link
+                    key={language.code}
+                    href={language.href}
+                    onClick={() => setIsLangMenuOpen(false)}
+                    className={`flex items-center gap-2 px-3 py-2 text-sm transition ${
+                      language.active
+                        ? "bg-emerald-500/10 text-emerald-100"
+                        : "text-slate-100 hover:bg-slate-800/70 hover:text-emerald-50"
+                    }`}
+                  >
+                    <span className="text-lg leading-none">{language.flag}</span>
+                    <span className="flex-1">{language.label}</span>
+                    {language.active ? (
+                      <span className="text-[11px] uppercase tracking-wide text-emerald-300">
+                        {t("activeLabel")}
+                      </span>
+                    ) : null}
+                  </Link>
+                ))}
               </div>
-            ) : null}
+            </div>
           </div>
         </div>
 

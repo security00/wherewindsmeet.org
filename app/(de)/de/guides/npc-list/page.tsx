@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
 import Link from "next/link";
+import { HangzhouDirectoryRoutes } from "@/components/guides/HangzhouDirectoryRoutes";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 import npcPins from "@/public/guides/npc-list/pins-old-friends.json";
 import NpcMapClient, { type MapPin } from "@/app/(en)/guides/npc-list/NpcMapClient";
@@ -9,14 +10,14 @@ import { npcMapPath, npcPortraitPath } from "@/lib/npc-media";
 const baseUrl = "https://wherewindsmeet.org";
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet NPC-Liste - Old Friends Orte & Rewards",
+  title: "Where Winds Meet NPC-Liste – Fundorte und Old Friends",
   description:
-    "Durchsuche eine datierte redaktionelle Momentaufnahme mit NPC-Ortshinweisen, Old-Friends-Kontext und AI-Chat-Zeilen.",
+    "Suche Old Friends nach Name, Region oder Ort. Porträts und Wege vom 24. Juni 2026 sowie ein eigener Abschnitt zu den Quests in Hangzhou und Chen Zixi.",
   alternates: buildHreflangAlternates("/guides/npc-list", { canonicalLanguage: "de" }),
   openGraph: {
-    title: "Where Winds Meet NPC-Liste - Old Friends Orte & Rewards",
+    title: "Where Winds Meet NPC-Liste – Fundorte und Old Friends",
     description:
-      "Datierte redaktionelle Momentaufnahme mit NPC-Ortshinweisen und AI-Chat-Tipps.",
+      "Suche Old Friends nach Name, Region oder Ort. Porträts und Wege vom 24. Juni 2026 sowie ein eigener Abschnitt zu den Quests in Hangzhou und Chen Zixi.",
     url: `${baseUrl}/de/guides/npc-list`,
     siteName: "Where Winds Meet Hub",
     images: [
@@ -32,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Where Winds Meet NPC-Liste - Old Friends",
+    title: "Where Winds Meet NPC-Liste – Fundorte und Old Friends",
     description:
-      "Datierte redaktionelle Momentaufnahme mit NPC-Ortshinweisen und AI-Chat-Tipps.",
+      "Suche Old Friends nach Name, Region oder Ort. Porträts und Wege vom 24. Juni 2026 sowie ein eigener Abschnitt zu den Quests in Hangzhou und Chen Zixi.",
   },
 };
 
@@ -289,7 +290,7 @@ export default function NpcListPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/de/guides/npc-list`,
-      dateModified: "2026-08-29",
+      dateModified: "2026-12-30",
     },
     {
       "@context": "https://schema.org",
@@ -321,17 +322,19 @@ export default function NpcListPage() {
               Redaktionelle Momentaufnahme, zuletzt am 2026-06-24 geprüft. Dies ist keine vollständige Live-Spiel-Datenbank; Namen, Wege, Interaktionen und Belohnungen müssen im aktuellen Client geprüft werden.
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-50">
-              Where Winds Meet NPC-Liste: Old Friends Orte, Rewards und AI Chat.
+              Where Winds Meet – NPC-Liste und Fundorte der Old Friends
             </h1>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-              Suchst du eine Where Winds Meet NPC-Liste? Dieses datierte visuelle Verzeichnis bündelt redaktionelle Ortshinweise, Old-Friends-Kontext, nicht interaktive NPCs und AI-Chat-Zeilen für Freunde wie Qin Caiwei.
+              Wähle eine Region und einen Ort oder suche nach einem Namen. Öffne einen Treffer für Porträt und Wegbeschreibung. Für Quests in Hangzhou und Chen Zixi gibt es einen eigenen Abschnitt.
             </p>
             <div className="flex flex-wrap gap-3">
+              <a href="#npc-finder" className="inline-flex min-h-11 items-center rounded-full bg-emerald-300 px-4 text-sm font-semibold text-slate-950">Old Friends suchen</a>
+              <a href="#hangzhou-characters" className="inline-flex min-h-11 items-center rounded-full border border-teal-400/60 px-4 text-sm font-semibold text-teal-100">Quests in Hangzhou</a>
               <Link
                 href="#npc-directory"
                 className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-100 transition hover:border-emerald-300/80 hover:text-emerald-50"
               >
-                🗂️ Datiertes NPC-Verzeichnis öffnen
+                🗂️ Alle Einträge
               </Link>
               <Link
                 href="/de/guides/qin-caiwei"
@@ -356,16 +359,14 @@ export default function NpcListPage() {
         </div>
       </section>
 
+      <HangzhouDirectoryRoutes locale="de" directory="npc-list" />
+
       <section className="rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-6 shadow-lg">
         <div className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-200">
-            Schnelle Antwort fur Suchende
-          </p>
-          <h2 className="text-2xl font-bold text-slate-50">
-            Nutze diese Seite als Ausgangspunkt für NPC-Ortshinweise, Old-Friends-Kontext oder AI-Chat-Zeilen.
-          </h2>
+          <h2 className="text-2xl font-bold text-slate-50">Bietet der NPC einen Freundschaftschat an?</h2>
           <p className="max-w-3xl text-sm leading-relaxed text-emerald-50/90">
-            Die Seite ist auf die wichtigsten Where Winds Meet NPC-Suchen ausgerichtet: wo ein NPC steht, ob er als Old Friend zählt, welche Belohnung oder Completion er bringt und was du schreiben kannst, wenn AI Chat eine kurze Antwort ablehnt.
+            Wenn du nur etwas kaufen oder einen Dienst nutzen kannst, prüfe die{" "}
+            <a className="text-emerald-200 underline underline-offset-4" href="#non-interactable-npcs-no-ai-chat">Liste der Dienstleister ohne KI-Chat</a>.
           </p>
         </div>
         <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -435,7 +436,7 @@ export default function NpcListPage() {
       <section id="npc-map" className="space-y-4 rounded-3xl border border-cyan-400/30 bg-slate-950/70 p-6 shadow-lg">
         <div className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-cyan-200">Autorisierte Bildreferenz · datierte Momentaufnahme</p>
-          <h2 className="text-2xl font-bold text-slate-50">Durchsuchbare visuelle Old-Friends-Referenz</h2>
+          <h2 className="text-2xl font-bold text-slate-50">Old Friends nach Ort oder Namen suchen</h2>
           <p className="text-sm leading-relaxed text-slate-300">
             Einträge und Porträts gehören zur redaktionellen Momentaufnahme vom 2026-06-24. Die große Übersichtskarte wird nur auf Wunsch geladen und zeigt absichtlich keine Pin-Überlagerung, weil die importierten Koordinaten nicht auf dieses Bild kalibriert sind.
           </p>
@@ -446,9 +447,9 @@ export default function NpcListPage() {
           uiText={{
             regionLabel: "Region",
             allOption: "Alle",
-            searchLabel: "NPC-Namen durchsuchen",
+            searchLabel: "NPC-Name oder Ort",
             searchPlaceholder: "NPC suchen …",
-            showingPrefix: "Angezeigt",
+            showingPrefix: "Treffer",
             showingSuffix: "Einträge",
             mapAlt: "Datierte Where Winds Meet Old-Friends-Karten-Momentaufnahme",
             closeAriaLabel: "Schließen",
@@ -461,7 +462,10 @@ export default function NpcListPage() {
             hideMap: "Kartenreferenz ausblenden",
             mapDisclosure: "Die Übersichtskarte ist eine datierte visuelle Referenz. NPC-Pins werden nicht darübergelegt, weil die importierten Koordinaten für dieses Bild nicht kalibriert sind.",
             selectPrompt: "Wähle einen Treffer, um genau ein Porträt zu laden.",
-            resultLimitSuffix: "Die ersten 24 Treffer werden angezeigt; grenze die Suche für weitere NPCs ein.",
+            areaLabel: "Ort",
+            more: "Weitere NPCs anzeigen",
+            reset: "Filter zurücksetzen",
+            noMatch: "Keine passenden Old Friends in dieser Liste. Versuche einen Teil des Namens oder setze die Filter zurück.",
           }}
           imagePreviewUiText={{
             instruction: "Scrollen oder Tasten zum Zoomen; Hintergrund schließt die Ansicht",
@@ -528,7 +532,7 @@ export default function NpcListPage() {
         </ul>
       </section>
 
-      <section className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-6 shadow-lg space-y-4">
+      <section id="non-interactable-npcs-no-ai-chat" className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-6 shadow-lg space-y-4">
         <div className="flex items-center gap-2">
           <span className="text-xl">🚫</span>
           <h3 className="text-2xl font-bold text-slate-50">Nicht interaktive NPCs (kein AI-Chat)</h3>

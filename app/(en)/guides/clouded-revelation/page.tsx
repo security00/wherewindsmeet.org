@@ -35,7 +35,7 @@ const changes = [
   {
     title: "Reflection Temple (Ghost Month)",
     impact:
-      "Ghost Month stage whose entrance has been temporarily closed since the September 16 Version 2.2 patch; it reopens when Jiangnan arrives and stage progress is preserved. Taboos, offerings, and the unfinished ritual are the clear condition.",
+      "The September 16 patch temporarily closed this Ghost Month stage and preserved progress. Check current access in the event menu. Taboos, offerings, and the unfinished ritual are the clear condition.",
     href: "/guides/reflection-temple",
   },
   {
@@ -124,7 +124,7 @@ export default function CloudedRevelationPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-200">Official update checked · September 4, 2026</p>
             <h1 className="mt-3 text-balance text-4xl font-bold text-slate-50 sm:text-5xl">Where Winds Meet Clouded Revelation: Version 2.1.3 guide</h1>
             <p className="mt-5 max-w-3xl leading-7 text-slate-300">
-              Clouded Revelation is still the Version 2.1 era. The current playable layer is the September 3 follow-up: Drunken Fist, new Inner Ways, and Reflection Temple on top of the August 20 quest, Vernal Umbrella, Arena, Homestead, and cosmetic fixes.
+              This guide covers the Version 2.1 era and its September 3 follow-up: Drunken Fist, new Inner Ways, and Reflection Temple on top of the August 20 quest, Vernal Umbrella, Arena, Homestead, and cosmetic fixes.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={sept3Url} target="_blank" rel="noreferrer" className="rounded-full border border-sky-300/60 bg-sky-500/10 px-4 py-2 text-sm font-semibold text-sky-100 hover:border-sky-200">Official September 3 overview ↗</a>

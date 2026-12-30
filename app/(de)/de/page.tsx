@@ -9,14 +9,14 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 const freshness = getContentFreshness("/");
 
 export const metadata: Metadata = {
-  title: "Where Winds Meet Guide-Hub Deutsch - Version 2.4",
+  title: "Where Winds Meet Guides auf Deutsch | Karte, Builds und Bosse",
   description:
-    "Deutscher Where Winds Meet Guide-Hub für Version 2.4 (Hutuo): Codes, Patch Notes, Tierliste, Builds, Bosse, interaktive Karte und Plattformen.",
+    "Finde Quests auf der interaktiven Karte, vergleiche Waffen und Builds und bereite dich mit deutschen Anleitungen auf Bosskämpfe vor.",
   alternates: buildHreflangAlternates("/", { canonicalLanguage: "de" }),
   openGraph: {
-    title: "Where Winds Meet Guide-Hub Deutsch - Version 2.4",
+    title: "Where Winds Meet Guides auf Deutsch | Karte, Builds und Bosse",
     description:
-      "Deutscher Where Winds Meet Guide-Hub für Version 2.4 (Hutuo): Codes, Patch Notes, Tierliste, Builds, Bosse, interaktive Karte und Plattformen.",
+      "Finde Quests auf der interaktiven Karte, vergleiche Waffen und Builds und bereite dich mit deutschen Anleitungen auf Bosskämpfe vor.",
     url: "https://wherewindsmeet.org/de",
     images: [
       {
@@ -43,7 +43,7 @@ export default function Home() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)] lg:items-start">
           <div className="space-y-6">
             <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Version 2.4 <span className="text-ink-gold">Guide-Hub</span>
+              Version 2.5.2 <span className="text-ink-gold">Guide-Hub</span>
             </h2>
             <div className="space-y-4 text-slate-300 leading-relaxed">
               <p>
@@ -53,9 +53,7 @@ export default function Home() {
                 zwischen wanderndem Held, Hofintrigen und freier Erkundung.
               </p>
               <p>
-                Dieser Hub wurde für {freshness?.gameVersion ?? "Version 2.4 / 13. November"} geprüft. Aktuelle
-                Patch Notes, Builds und Tierlisten stehen neben datierten Palace-, Qinchuan- und Hexi-Catch-up-Guides,
-                damit ältere Inhalte nicht als heutiger Patch-Stand gelesen werden.
+                Der Einstieg in Jiangnan gilt für {freshness?.gameVersion ?? "Version 2.5.2"}. Prüfe bei Builds und Tierlisten, auf welchem Patch die Empfehlungen beruhen.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
@@ -109,7 +107,7 @@ export default function Home() {
               href="/de/news#next-update"
               className="rounded-full border border-emerald-500/50 bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/70"
             >
-                  {freshness?.gameVersion ?? "Version 2.4"} Refresh
+                  {freshness?.gameVersion ?? "Version 2.5.2"}
             </Link>
             <Link
               href="/de/news#organic-search-watch"
@@ -124,10 +122,10 @@ export default function Home() {
               Upcoming nerfs
             </Link>
             <Link
-              href="/guides/tier-list#arena-ranks"
+              href="/guides/pvp-tier-list#arena-rank-checklist"
               className="rounded-full border border-emerald-500/50 bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-50 hover:border-emerald-300/70"
             >
-              WWM arena ranks
+              Arena-Check nach Rang (Englisch)
             </Link>
             <Link
               href="/de/guides/bosses"
@@ -320,9 +318,9 @@ export default function Home() {
               tag: "Encounter",
             },
             {
-              title: "Aktive Codes",
-              href: "/guides/codes",
-              desc: "Aktuelle Belohnungscodes rechtzeitig einlösen. Häufig aktualisiert.",
+              title: "WWM-Codes einlösen",
+              href: "/de/guides/codes",
+              desc: "Prüfe die Quelle des Hutuo-Codes und finde das Menü zum Einlösen im Spiel.",
               tag: "Belohnungen",
             },
             {
@@ -410,10 +408,9 @@ export default function Home() {
       <section className="grid gap-6 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 shadow-2xl shadow-slate-950/40 md:grid-cols-2">
         <div className="space-y-3">
           <p className="text-xs uppercase tracking-wide text-emerald-300">Schnelle Freebies</p>
-          <h2 className="text-2xl font-bold text-slate-50">Hol dir die neuesten Gratis-Outfits und Codes.</h2>
+          <h2 className="text-2xl font-bold text-slate-50">Kostenlose Outfits und Belohnungen</h2>
           <p className="text-sm leading-relaxed text-slate-200">
-            Behalte Null-Kosten-Routen für kostenlose Outfits, Cosmetics und Frisuren im Blick und
-            kombiniere sie mit den neuesten Codes, um deinen Kleiderschrank ohne Premiumwährung zu füllen.
+            Finde heraus, welche Outfits du erspielen kannst und wie du Belohnungen im Spiel einlöst.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link

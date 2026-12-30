@@ -23,7 +23,7 @@ export function InteractiveMapEmbed({
   options,
   initialId,
   deferLoad = false,
-  loadingTitle = "Loading interactive map…",
+  loadingTitle = "More interactive maps",
   loadingDescription = "Load the third-party map when you are ready. After you click, that provider may receive your IP address and use cookies or other data; its scripts and ads stay out of the initial page load.",
   loadNowLabel = "Load map now",
 }: InteractiveMapEmbedProps) {
@@ -47,7 +47,11 @@ export function InteractiveMapEmbed({
             <button
               key={option.id}
               type="button"
-              onClick={() => setActiveId(option.id)}
+              onClick={() => {
+                if (isActive) return;
+                setIsLoaded(!deferLoad);
+                setActiveId(option.id);
+              }}
               className={[
                 "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition",
                 isActive

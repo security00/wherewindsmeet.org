@@ -1,3 +1,4 @@
+import { WardrobeGuide } from "@/components/guides/RewardPlanner";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import Link from "next/link";
@@ -6,21 +7,18 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 const baseUrl = "https://wherewindsmeet.org";
 
 export const metadata: Metadata = {
-  title: "Trang phục miễn phí Where Winds Meet",
-  description:
-    "Trang phục/set/ngoại hình (cosmetics)/kiểu tóc miễn phí trong Where Winds Meet từ sự kiện, nhiệm vụ, code, shop và thưởng xã giao—ưu tiên các lựa chọn 0-cost để tiết kiệm tiền tệ.",
+  title: "Trang phục miễn phí Where Winds Meet – Steps of Spring và nhiệm vụ",
+  description: "Đổi Azure Cloud Leaves lấy Steps of Spring, chọn một bộ ở Windtail Express và xem trang phục từ nhiệm vụ. Phân biệt quà beta và phần thưởng ngẫu nhiên.",
   alternates: buildHreflangAlternates("/guides/free-outfits", { canonicalLanguage: "vi" }),
   openGraph: {
-    title: "Trang phục miễn phí Where Winds Meet",
-    description:
-      "Trang phục/set/ngoại hình (cosmetics)/kiểu tóc miễn phí từ sự kiện, nhiệm vụ, code, shop và xã giao—ưu tiên 0-cost để tiết kiệm tiền tệ.",
+    title: "Trang phục miễn phí Where Winds Meet – Steps of Spring và nhiệm vụ",
+    description: "Đổi Azure Cloud Leaves lấy Steps of Spring, chọn một bộ ở Windtail Express và xem trang phục từ nhiệm vụ. Phân biệt quà beta và phần thưởng ngẫu nhiên.",
     url: `${baseUrl}/vn/guides/free-outfits`,
     locale: "vi_VN",
   },
   twitter: {
-    title: "Trang phục miễn phí Where Winds Meet",
-    description:
-      "Trang phục/set/ngoại hình (cosmetics)/kiểu tóc miễn phí từ sự kiện, nhiệm vụ, code, shop và xã giao—ưu tiên 0-cost để tiết kiệm tiền tệ.",
+    title: "Trang phục miễn phí Where Winds Meet – Steps of Spring và nhiệm vụ",
+    description: "Đổi Azure Cloud Leaves lấy Steps of Spring, chọn một bộ ở Windtail Express và xem trang phục từ nhiệm vụ. Phân biệt quà beta và phần thưởng ngẫu nhiên.",
   },
 };
 
@@ -72,17 +70,7 @@ const checklist = [
 ];
 
 const freeSets = [
-  { name: "Master Deceiver", source: "Phần thưởng qua thư khi đăng ký trước Open Beta." },
-  { name: "Mountain Pine", source: "Phần thưởng tham gia beta test." },
-  { name: "Swaying Lotus", source: "Thư thưởng mốc đăng ký trước (pre-registration milestone)." },
   { name: "First Step", source: "Hoàn thành “Another New Wing” tại Heaven Has No Pier." },
-  {
-    name: "Elegy of Petals",
-    source: "Banner thường trực Solemn Echo (có thể farm lượt quay bằng Echo Jade).",
-  },
-  { name: "Return of Spring", source: "Banner thường trực Solemn Echo." },
-  { name: "Crimson Curtain", source: "Banner thường trực Solemn Echo." },
-  { name: "Blazing Passes", source: "Banner thường trực Solemn Echo." },
   { name: "Peaceful Life", source: "Hoàn thành 7 chương của A Warrior's Journey." },
   { name: "Humble Hero", source: "Đạt cấp 61 trong sự kiện Path of the Strong." },
   { name: "Blazing Midnight", source: "Gia nhập môn phái Midnight Blades, mua trong shop môn phái." },
@@ -133,6 +121,16 @@ const freeSets = [
     name: "Forgotten",
     source: "Hoàn thành Lifetime Lockup + Behind Bard Blues (án tù khoảng 200 giờ).",
   },
+  {
+    name: "Elegy of Petals",
+    source: "Quay ngẫu nhiên · Banner thường trực Solemn Echo (có thể farm lượt quay bằng Echo Jade).",
+  },
+  { name: "Return of Spring", source: "Quay ngẫu nhiên · Banner thường trực Solemn Echo." },
+  { name: "Crimson Curtain", source: "Quay ngẫu nhiên · Banner thường trực Solemn Echo." },
+  { name: "Blazing Passes", source: "Quay ngẫu nhiên · Banner thường trực Solemn Echo." },
+  { name: "Master Deceiver", source: "Quà cũ · Phần thưởng qua thư khi đăng ký trước Open Beta." },
+  { name: "Mountain Pine", source: "Quà cũ · Phần thưởng tham gia beta test." },
+  { name: "Swaying Lotus", source: "Quà cũ · Thư thưởng mốc đăng ký trước (pre-registration milestone)." },
 ];
 
 const freeOutfits = [
@@ -143,7 +141,7 @@ const freeOutfits = [
   },
   {
     name: "Jianghu: Wanderer",
-    source: "Banner thường trực Solemn Echo (có thể farm lượt quay bằng Echo Jade).",
+    source: "Quay ngẫu nhiên · Banner thường trực Solemn Echo (có thể farm lượt quay bằng Echo Jade).",
   },
   { name: "Blue Clouds", source: "Season Shop (giá: 360 Cosmetic Chests)." },
   { name: "Autumn Orchid", source: "Season Shop (giá: 360 Cosmetic Chests)." },
@@ -156,7 +154,7 @@ const freeHairstyles = [
     source:
       "Chải tóc bằng gương đồng ở Blissful Retreat 2 lần mỗi ngày cho đến khi mở đủ các kiểu tóc mặc định.",
   },
-  { name: "Unbound: Hair", source: "Banner thường trực Solemn Echo." },
+  { name: "Unbound: Hair", source: "Quay ngẫu nhiên · Banner thường trực Solemn Echo." },
   {
     name: "Mẹo chải tóc hằng ngày",
     source:
@@ -219,20 +217,20 @@ export default function FreeOutfitsPage() {
 
         <div className="relative space-y-4">
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            Trang phục, cosmetics, kiểu tóc miễn phí.
+            Trang phục và kiểu tóc miễn phí
           </h1>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Hub gọn cho trang phục/phụ kiện/kiểu tóc/thuốc nhuộm miễn phí hoặc giá thấp—ưu tiên sự kiện, code, nhiệm vụ, thành tựu và thưởng xã hội để không tốn tiền tệ cao cấp.
+            Đổi Azure Cloud Leaves lấy Steps of Spring, chọn một bộ ở Windtail Express và xem trang phục từ nhiệm vụ. Phân biệt quà beta và phần thưởng ngẫu nhiên.
           </p>
           <p className="text-xs text-slate-400">
             Lưu ý: phần thưởng thay đổi theo patch. Luôn nhận bậc 0-cost trước rồi mới cân nhắc bậc trả phí.
           </p>
           <div className="flex flex-wrap gap-3 text-xs text-emerald-200">
             <Link
-              href="/guides/codes"
+              href="/vn/guides/codes"
               className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 hover:border-emerald-400 hover:text-emerald-100"
             >
-              Xem code mới nhất
+              Xem cách nhập code WWM
             </Link>
             <Link
               href="/vn/guides/cosmetics"
@@ -249,11 +247,13 @@ export default function FreeOutfitsPage() {
           </div>
           <div className="grid gap-3 rounded-2xl border border-slate-800/70 bg-slate-900/60 p-4 text-sm text-slate-200 sm:grid-cols-2">
             <p className="text-sm text-slate-100">
-              Dưới đây là set, outfit lẻ và kiểu tóc miễn phí—sắp xếp theo độ nhanh/quan trọng.
+              Xem các bộ từ nhiệm vụ trước. Các bộ quay ngẫu nhiên và quà thư cũ nằm cuối danh sách.
             </p>
           </div>
         </div>
       </section>
+
+      <WardrobeGuide language="vi" free />
 
       <section
         id="free-sets"
@@ -261,10 +261,10 @@ export default function FreeOutfitsPage() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-            Set miễn phí và cách lấy
+            Bộ từ nhiệm vụ, cửa hàng và quà cũ
           </h2>
           <span className="text-xs text-slate-400">
-            Nguồn vĩnh viễn + giới hạn; ưu tiên bậc free/gacha Echo Jade khi có.
+            Ưu tiên nhiệm vụ. Quà đăng ký trước và lượt quay ngẫu nhiên được ghi riêng.
           </span>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
@@ -356,7 +356,7 @@ export default function FreeOutfitsPage() {
       <section className="space-y-4 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-            Ví dụ trang phục miễn phí (drop sự kiện gần đây)
+            Hình ảnh trang phục từ các sự kiện trước
           </h2>
           <span className="text-xs text-slate-400">
             Ảnh lấy từ highlight cộng đồng; thời gian có thể xoay vòng.
@@ -422,7 +422,7 @@ export default function FreeOutfitsPage() {
           <p>
             Ưu tiên code: nhiều trang phục/kiểu tóc miễn phí đến từ code giới hạn. Nhập ở{" "}
             <Link
-              href="/guides/codes"
+              href="/vn/guides/codes"
               className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
             >
               trang Codes

@@ -104,7 +104,7 @@ export default function TierListPage() {
       />
       <HomeHubBacklink language="en" />
 
-      <section className="rounded-3xl border border-emerald-400/25 bg-gradient-to-br from-slate-950 via-slate-950 to-emerald-950/50 p-6 shadow-2xl shadow-slate-950/60 sm:p-8">
+      <section id="what-changed" className="rounded-3xl border border-emerald-400/25 bg-gradient-to-br from-slate-950 via-slate-950 to-emerald-950/50 p-6 shadow-2xl shadow-slate-950/60 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-300">
           Version 2.4 · November 13 balance update
         </p>
@@ -128,7 +128,7 @@ export default function TierListPage() {
         </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
+      <section id="pve-pvp-tier-list" className="grid gap-4 md:grid-cols-3">
         {quickAnswers.map((item) => (
           <Link key={item.label} href={item.href} className="rounded-2xl border border-slate-800 bg-slate-950/75 p-5 transition hover:border-emerald-300/50">
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">{item.label}</p>

@@ -1,3 +1,4 @@
+import { WeaponPathUpdates } from "@/components/guides/WeaponPathUpdates";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import { HomeHubBacklink } from "@/components/HomeHubBacklink";
@@ -10,19 +11,19 @@ const baseUrl = "https://wherewindsmeet.org";
 export const metadata: Metadata = {
   title: "Hướng dẫn vũ khí Where Winds Meet – Tổng quan & vai trò",
   description:
-    "Tổng hợp vũ khí Where Winds Meet: vai trò, artwork chính thức và cách liên kết với tier list và builds.",
+    "Chọn vũ khí theo lối chơi, tìm song thương ở Khai Phong và xem hai dạng Panlong Staff dự kiến ra mắt ngày 14/01/2027.",
   alternates: buildHreflangAlternates("/guides/weapons", { canonicalLanguage: "vi" }),
   openGraph: {
     title: "Hướng dẫn vũ khí Where Winds Meet – Tổng quan & vai trò",
     description:
-      "Tổng hợp vũ khí Where Winds Meet: vai trò, artwork chính thức và cách liên kết với tier list và builds.",
+      "Chọn vũ khí theo lối chơi, tìm song thương ở Khai Phong và xem hai dạng Panlong Staff dự kiến ra mắt ngày 14/01/2027.",
     url: `${baseUrl}/vn/guides/weapons`,
     locale: "vi_VN",
   },
   twitter: {
     title: "Hướng dẫn vũ khí Where Winds Meet – Tổng quan & vai trò",
     description:
-      "Tổng hợp vũ khí Where Winds Meet: vai trò, artwork chính thức và cách liên kết với tier list và builds.",
+      "Chọn vũ khí theo lối chơi, tìm song thương ở Khai Phong và xem hai dạng Panlong Staff dự kiến ra mắt ngày 14/01/2027.",
   },
 };
 
@@ -94,47 +95,17 @@ export default function WeaponsPage() {
             Vũ khí Where Winds Meet và cảm giác khi sử dụng.
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Trang này gom toàn bộ vũ khí hiện có, tập trung vào cảm giác khi chơi—tầm đánh, nhịp ra chiêu, đối tượng phù hợp—thay vì chỉ số thuần.
+            Xem thư viện bên dưới để chọn vũ khí hợp lối chơi. Nếu muốn lấy song thương, hãy xem hai địa điểm ở Khai Phong. Phần giới thiệu Panlong Staff cho biết lịch dự kiến và hai dạng côn.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Cần snapshot xếp hạng? Xem{" "}
-            <Link
-              href="/guides/weapons/tier-list"
-              className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
-            >
-              tier list vũ khí
-            </Link>{" "}
-            rồi quay lại đây để đọc chi tiết vai trò.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Kết hợp với{" "}
-            <Link
-              href="/guides/tier-list"
-              className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
-            >
-              tier list tổng
-            </Link>{" "}
-            và{" "}
-            <Link
-              href="/vn/guides/builds"
-              className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
-            >
-              builds gợi ý
-            </Link>{" "}
-            để chọn vũ khí phù hợp nhịp chơi của bạn, không chỉ meta.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Nếu muốn xem đầy đủ bước mở khóa và kỹ năng võ học, mở{" "}
-            <Link
-              href="/vn/guides/martial-arts-weapons"
-              className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
-            >
-              bảng vũ khí võ học
-            </Link>{" "}
-            (dạng wiki minh họa).
-          </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+            <Link href="/vn/guides/martial-arts-weapons" className="text-emerald-300 underline underline-offset-4">Cách mở võ học</Link>
+            <Link href="/vn/guides/builds" className="text-emerald-300 underline underline-offset-4">Phối vũ khí và nối chiêu</Link>
+            <Link href="/vn/guides/weapons/tier-list" className="text-emerald-300 underline underline-offset-4">So sánh vũ khí (bản 2.1)</Link>
+          </div>
         </div>
       </section>
+
+      <WeaponPathUpdates language="vi" />
 
       <section className="space-y-6 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
@@ -161,12 +132,6 @@ export default function WeaponsPage() {
                     {weapon.name}
                   </h3>
                   <div className="flex gap-2">
-                    <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${weapon.tier === "S" ? "bg-red-500/20 text-red-400 border border-red-500/30" :
-                        weapon.tier === "A" ? "bg-orange-500/20 text-orange-400 border border-orange-500/30" :
-                          "bg-blue-500/20 text-blue-400 border border-blue-500/30"
-                      }`}>
-                      {weapon.tier} Hạng
-                    </span>
                     <span className="rounded-full bg-slate-900/80 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-emerald-300">
                       {roleLabelMap[weapon.role] ?? weapon.role}
                     </span>
@@ -181,10 +146,10 @@ export default function WeaponsPage() {
                     Xem chi tiết vũ khí
                   </Link>
                   <Link
-                    href="/guides/tier-list"
+                    href="/vn/guides/weapons/tier-list"
                     className="rounded-full bg-slate-900/80 px-3 py-1 text-slate-200 ring-1 ring-slate-700/70 hover:ring-emerald-400/60"
                   >
-                    Xem ngữ cảnh tier list
+                    So sánh (bản 2.1)
                   </Link>
                 </div>
               </div>

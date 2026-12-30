@@ -1,3 +1,4 @@
+import { WardrobeGuide } from "@/components/guides/RewardPlanner";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import { LiteYouTubeEmbed } from "@/components/LiteYouTubeEmbed";
@@ -7,8 +8,8 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 
 const baseUrl = "https://wherewindsmeet.org";
 
-const pageTitle = "Where Winds Meet Free Outfits: Anniversary Pick, Quest Sets & Hairstyles";
-const pageDescription = "Find the free Windtail Express anniversary outfit and its claim deadline, then look up quest outfits, sect sets and hairstyles by how you earn them.";
+const pageTitle = "Where Winds Meet Free Outfits – Steps of Spring & Quest Sets";
+const pageDescription = "Earn Steps of Spring with Azure Cloud Leaves, pick one Windtail Express outfit and compare quest rewards. Check which older sets were beta or random rewards.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -73,14 +74,7 @@ const checklist = [
 ];
 
 const freeSets = [
-  { name: "Master Deceiver", source: "Open Beta pre-registration mail reward." },
-  { name: "Mountain Pine", source: "Beta test reward." },
-  { name: "Swaying Lotus", source: "Pre-registration milestone mail." },
   { name: "First Step", source: "Complete “Another New Wing” in Heaven Has No Pier." },
-  { name: "Elegy of Petals", source: "Solemn Echo permanent banner (Echo Jade pulls are farmable)." },
-  { name: "Return of Spring", source: "Solemn Echo permanent banner." },
-  { name: "Crimson Curtain", source: "Solemn Echo permanent banner." },
-  { name: "Blazing Passes", source: "Solemn Echo permanent banner." },
   { name: "Peaceful Life", source: "Finish 7 chapters of A Warrior's Journey." },
   { name: "Humble Hero", source: "Reach Lv61 in Path of the Strong event." },
   { name: "Blazing Midnight", source: "Join Midnight Blades sect, buy in sect shop." },
@@ -104,12 +98,19 @@ const freeSets = [
   { name: "Orchid Dew", source: "Guide Red Gold Boutique." },
   { name: "Alms Pilgrim", source: "Encounter “Hero & Beauty” near Bloomveil Monastery Outpost (Qinghe)." },
   { name: "Forgotten", source: "Complete Lifetime Lockup + Behind Bard Blues (≈200h jail sentence)." },
+  { name: "Elegy of Petals", source: "Random draw · Solemn Echo permanent banner (Echo Jade pulls are farmable)." },
+  { name: "Return of Spring", source: "Random draw · Solemn Echo permanent banner." },
+  { name: "Crimson Curtain", source: "Random draw · Solemn Echo permanent banner." },
+  { name: "Blazing Passes", source: "Random draw · Solemn Echo permanent banner." },
+  { name: "Master Deceiver", source: "Archive · Open Beta pre-registration mail reward." },
+  { name: "Mountain Pine", source: "Archive · Beta test reward." },
+  { name: "Swaying Lotus", source: "Archive · Pre-registration milestone mail." },
 ];
 
 const freeOutfits = [
   { name: "Novice Wanderer", source: "Starter outfit." },
   { name: "Taming Storms", source: "Complete “A Horse Neighs in the Forest” (Heaven Has No Pier chapter)." },
-  { name: "Jianghu: Wanderer", source: "Solemn Echo permanent banner (Echo Jade pulls are farmable)." },
+  { name: "Jianghu: Wanderer", source: "Random draw · Solemn Echo permanent banner (Echo Jade pulls are farmable)." },
   { name: "Blue Clouds", source: "Season Shop for 360 Cosmetic Chests." },
   { name: "Autumn Orchid", source: "Season Shop for 360 Cosmetic Chests." },
   { name: "Bathrobe: Golden Threads", source: "Finish “Golden Guest” achievement." },
@@ -121,7 +122,7 @@ const freeHairstyles = [
     source:
       "Brush hair with the bronze mirror in Blissful Retreat twice per day until all starter styles are unlocked.",
   },
-  { name: "Unbound: Hair", source: "Solemn Echo permanent banner." },
+  { name: "Unbound: Hair", source: "Random draw · Solemn Echo permanent banner." },
   {
     name: "Daily combing tip",
     source:
@@ -137,7 +138,7 @@ export default function FreeOutfitsPage() {
       name: metadata.title,
       description: metadata.description,
       url: `${baseUrl}/guides/free-outfits`,
-      dateModified: "2026-11-26",
+      dateModified: "2026-12-30",
     },
     {
       "@context": "https://schema.org",
@@ -215,7 +216,7 @@ export default function FreeOutfitsPage() {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "Redeem active codes first, claim zero-cost tiers in event shops, finish early quests and achievement chains, and use Echo Jade pulls on the permanent banner for free set pieces.",
+              "Start with Another New Wing or earn Azure Cloud Leaves in Beyond the Bounds for Steps of Spring. Draws with earned currency are random.",
           },
         },
         {
@@ -316,11 +317,13 @@ export default function FreeOutfitsPage() {
           </div>
           <div className="grid gap-3 rounded-2xl border border-slate-800/70 bg-slate-900/60 p-4 text-sm text-slate-200 sm:grid-cols-2">
             <p className="text-sm text-slate-100">
-              Browse the full free sets, outfits, and hairstyles below—ordered by the quickest wins first.
+              Start with the quest sets. The last entries in the set list cover random draws and past mail rewards.
             </p>
           </div>
         </div>
       </section>
+
+      <WardrobeGuide language="en" free />
 
       <section
         id="free-sets"
@@ -328,14 +331,14 @@ export default function FreeOutfitsPage() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-            Free sets and how to unlock them
+            Quest sets, shop rewards and past offers
           </h2>
           <span className="text-xs text-slate-400">
-            Permanent + time-limited sources; claim free/gacha pulls via Echo Jade when possible. This is the core Where Winds Meet free outfits list for full looks.
+            Start with First Step or a sect quest. Older mail rewards and random draws are marked separately.
           </span>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
-          <h3 className="sr-only">Full free set list</h3>
+          <h3 className="sr-only">Outfit sources and availability</h3>
           {freeSets.map((item) => (
             <div
               key={item.name}
@@ -423,7 +426,7 @@ export default function FreeOutfitsPage() {
       <section className="space-y-4 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/60">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-            Free outfit examples (recent event drops)
+            Past outfit examples and the anniversary selection
           </h2>
           <span className="text-xs text-slate-400">
             The three montage files below are community highlights with no recorded publisher. Availability may rotate. The official graphic and the player video were added on 2026-12-17.

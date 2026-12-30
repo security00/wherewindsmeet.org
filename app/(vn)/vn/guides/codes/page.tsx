@@ -2,10 +2,16 @@ import type { Metadata } from "next";
 import CodesGuidePage from "@/components/guides/CodesGuidePage";
 import { buildHreflangAlternates } from "@/lib/hreflang";
 
+const title = "Code Where Winds Meet (WWM) | Cách nhập mã và nhận quà";
+const description =
+  "Xem mã Hutuo từ nguồn chính thức và các mã cộng đồng chia sẻ kèm ngày cập nhật. Hướng dẫn nhập code WWM, nhận quà qua thư và xử lý khi mã bị từ chối.";
+const images = ["https://static.wherewindsmeet.org/background/bg.jpg"];
+
 export const metadata: Metadata = {
-  title: "Where Winds Meet Codes & mã redeem (tháng 12/2026)",
-  description:
-    "Where Winds Meet codes và Where Winds Meet mã redeem tháng 12/2026: mã kỷ niệm Hutuo, nguồn chính thức, cách đổi, mã được báo cáo và mã hết hạn.",
+  title,
+  description,
+  openGraph: { title, description, images, type: "article" },
+  twitter: { card: "summary_large_image", title, description, images },
   alternates: buildHreflangAlternates("/guides/codes", { canonicalLanguage: "vi" }),
 };
 

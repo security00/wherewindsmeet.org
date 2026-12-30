@@ -1,3 +1,4 @@
+import { BellstrikeGuide } from "@/components/guides/BellstrikeGuide";
 import type { Metadata } from "next";
 import CdnImage from "@/components/CdnImage";
 import { OfficialMediaFigure } from "@/components/guides/OfficialMediaFigure";
@@ -9,7 +10,7 @@ import { waistDrumBeats, waistDrumCombat } from "@/lib/officialQingzhouMedia";
 export const metadata: Metadata = {
   title: "Where Winds Meet Martial Arts Weapons List & Unlock Guide",
   description:
-    "Full comparison table of martial art weapons in Where Winds Meet, including Version 2.3 Silkbind – Wings (Museflow Waist Drum + Willowbend Fan), Version 2.0 Gauntlets, and Drunken Fist, with path focus and unlock methods.",
+    "Unlock Trialedge Spear and Peakwane Spear in Kaifeng, then compare other martial arts, their signature skills and how to learn them in Where Winds Meet.",
   alternates: buildHreflangAlternates("/guides/martial-arts-weapons"),
 };
 
@@ -37,13 +38,10 @@ export default function MartialArtsWeaponsPage() {
             Martial arts quick reference
           </p>
           <h1 className="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            All martial art weapons with pictures, skills, and unlock paths.
+            Martial arts weapons and how to unlock them
           </h1>
           <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-            Where Winds Meet ties each martial art to a specific weapon. The
-            table below mirrors the wiki layout you shared—icons, path tags,
-            core skills, and the exact unlock steps—so you can see every option
-            at a glance. Pair it with the{" "}
+            Start with the two spear styles in Kaifeng or compare skills and unlock methods in the table. See the{" "}
             <Link
               href="/guides/skill-theft"
               className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
@@ -69,43 +67,11 @@ export default function MartialArtsWeaponsPage() {
 
       <section
         id="dual-spears-announced"
-        className="space-y-3 rounded-3xl border border-amber-400/30 bg-slate-950/80 p-6"
+        className="scroll-mt-24 space-y-4 rounded-3xl border border-amber-400/30 bg-slate-950/80 p-5 text-sm leading-6 text-slate-200 sm:p-7"
       >
-        <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">
-          New Path · November 26 update · not yet in the 9 paths / 17 weapons table
-        </p>
-        <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-2xl">
-          How do you get Dual Spears ([Bellstrike - Bolt]) in Where Winds Meet?
-        </h2>
-        <p className="text-sm leading-6 text-slate-300">
-          The dual spear Path is called <strong>[Bellstrike - Bolt]</strong>. It is scheduled for the <strong>November 26</strong> live update, <strong>05:00–10:00 (UTC+8)</strong>.
-          <a className="text-emerald-300 underline underline-offset-4" href="https://www.wherewindsmeetgame.com/news/official/1126update.html" target="_blank" rel="noreferrer"> Official 11-26 overview</a>.
-          To get it, defeat <strong>[Ding Yuan]</strong> in the Martial Fellowship in Kaifeng and hear his friend&apos;s tale to learn <strong>[Trialedge Spear]</strong>. Then explore the <strong>[Fairgrounds - Beast Reverie]</strong> area in Kaifeng to learn <strong>[Peakwane Spear]</strong>.
-          <a className="text-emerald-300 underline underline-offset-4" href="https://www.wherewindsmeetgame.com/news/official/1126update.html" target="_blank" rel="noreferrer"> Official 11-26 overview</a>.
-          To try the Path first, the Armament Drill event lets you test [Bellstrike - Bolt] and its Inner Ways from the November 26 update to December 3, 2026, 04:59:59.
-          <a className="text-emerald-300 underline underline-offset-4" href="https://www.wherewindsmeetgame.com/news/official/1126update.html" target="_blank" rel="noreferrer"> Official 11-26 overview</a>.
-        </p>
-        <p className="text-sm leading-6 text-slate-300">
-          How it plays, per the official Dev Letter: the Light Spear [Trialedge Spear] closes distance and keeps pressure on, with the Varied Combo [Rainhush Verdict]. The Heavy Spear [Peakwane Spear] parries and counters, with the Varied Combo [Windcalm Plunder]. Varied Combos and some skills build shared <strong>Spear Momentum</strong>. At maximum, a Varied Combo triggers the <strong>[Lethal]</strong> state.
-          <a className="text-emerald-300 underline underline-offset-4" href="https://www.wherewindsmeetgame.com/news/official/1125devletter.html" target="_blank" rel="noreferrer"> Official Dev Letter</a>.
-          The motion capture was done with Yuen Woo-ping and the Yuen Clan action team.
-          <a className="text-emerald-300 underline underline-offset-4" href="https://www.wherewindsmeetgame.com/news/official/1125devletter.html" target="_blank" rel="noreferrer"> Official Dev Letter</a>.
-          Not published here: damage numbers or a tier ranking.
-        </p>
-        <p className="text-sm leading-6 text-slate-300">
-          Related:{" "}
-          <Link href="/guides/hutuo#dual-spears" className="text-emerald-300 underline underline-offset-4">/guides/hutuo</Link>
-          {" · "}
-          <Link href="/guides/weapons/spear" className="text-emerald-300 underline underline-offset-4">/guides/weapons/spear</Link>
-          {" "}(existing spear weapons; [Bellstrike - Bolt] is the new dual spear Path)
-          {" · "}
-          <Link href="/news#announced-dual-spears" className="text-emerald-300 underline underline-offset-4">/news</Link>
-          {" · "}
-          <a className="text-emerald-300 underline underline-offset-4" href="https://www.wherewindsmeetgame.com/news/official/1125devletter.html" target="_blank" rel="noreferrer">Official Dev Letter</a>
-          {" · "}
-          <a className="text-emerald-300 underline underline-offset-4" href="https://www.wherewindsmeetgame.com/news/official/1126update.html" target="_blank" rel="noreferrer">Official 11-26 overview</a>
-          {" · "}
-          <a className="text-emerald-300 underline underline-offset-4" href="https://blog.playstation.com/2026/10/27/where-winds-meets-climactic-hutuo-battlefield-narrative-arc-revealed-out-nov-13/" target="_blank" rel="noreferrer">PlayStation Blog</a>
+        <BellstrikeGuide language="en" />
+        <p className="text-xs leading-5 text-slate-400">
+          The developer letter also credits Yuen Woo-ping and the Yuen Clan action team for the Bellstrike - Bolt motion capture.
         </p>
       </section>
 
@@ -115,7 +81,7 @@ export default function MartialArtsWeaponsPage() {
             Martial art paths at a glance.
           </h2>
           <p className="text-xs text-slate-400">
-            9 paths · 17 weapons · including Version 2.3 Silkbind – Wings
+            Other paths in this table · including Silkbind – Wings
           </p>
         </div>
 

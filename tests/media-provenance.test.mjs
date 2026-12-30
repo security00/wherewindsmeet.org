@@ -167,15 +167,17 @@ test("deferred YouTube cards use local neutral posters and expose source attribu
   assert.match(chapters, /youtube\.com\/watch\?v=\$\{videoId\}/);
 });
 
-test("Jiangnan evidence artwork is served locally while remote video stays click-to-load", () => {
-  const jiangnan = read("components/guides/JiangnanHangzhouGuidePage.tsx");
-
-  assert.match(jiangnan, /const harborImage = "\/guides\/jiangnan-hangzhou\/hero-1440\.webp"/);
-  assert.doesNotMatch(jiangnan, /const harborImage = "https?:\/\//);
-  assert.doesNotMatch(jiangnan, /https:\/\/nie\.res\.netease\.com/);
-  assert.doesNotMatch(jiangnan, /https:\/\/i2\.hdslb\.com/);
-  assert.match(jiangnan, /thumbnailUrl:\s*\[heroImage\]/);
-  assert.match(jiangnan, /<LiteMp4Embed/);
+test("Jiangnan uses local landmark diagrams and click-to-load community videos", () => {
+  const guide = read("components/guides/JiangnanHangzhouGuidePage.tsx");
+  assert.doesNotMatch(guide, /hero-(640|960|1440)\.webp|nie\.res\.netease\.com|i2\.hdslb\.com|<iframe/);
+  assert.match(guide, /<LiteYouTubeEmbed/);
+  for (const [lang, label] of [["en", "Not to scale"], ["vi", "Không theo tỷ lệ"], ["de", "Nicht maßstabsgetreu"]]) {
+    const suffix = lang === "en" ? "" : "-" + lang;
+    const svg = read("public/guides/jiangnan-hangzhou/landmarks" + suffix + ".svg");
+    assert.ok(svg.includes(label), lang);
+    assert.ok(svg.includes('xml:lang="' + lang + '"'), lang);
+    assert.doesNotMatch(svg, /<script|<image|href="(?!#)/i);
+  }
 });
 
 test("third-party maps default to no-referrer and disclose post-click data transfer", () => {
@@ -237,4 +239,18 @@ test("authorized Mist-Shrouded Prison walkthrough images are attributed and defe
     const shipped = await isMediaShipped(asset);
     assert.equal(shipped, true, `${asset} should be shipped (local or CDN)`);
   }
+});
+
+test("Hangzhou uses licensed, attributed embeds only after the visitor chooses a view", () => {
+  const source = read("components/HangzhouExplorer.tsx");
+  assert.match(source, /useState<[^>]+>\("sketch"\)/);
+  assert.match(source, /view === "sketch"[\s\S]*?<figure[\s\S]*?view === "trailer"[\s\S]*?youtube-nocookie\.com\/embed/);
+  assert.match(source, /The Hidden Gaming Lair/);
+  assert.match(source, /wherewindsmeet\.th\.gl/);
+  assert.match(source, /center=-5384\.48,3788\.5&zoom=2\.64&types=/);
+  assert.match(source, /referrerPolicy="no-referrer"/);
+  assert.match(source, /onClick=\{\(\) => setView\("sketch"\)\}/);
+  assert.doesNotMatch(source, /ytimg\.com|wherewindsmeetgame\.com\/map|dangerouslySetInnerHTML/);
+  const alternatives = read("components/InteractiveMapEmbed.tsx");
+  assert.match(alternatives, /setIsLoaded\(!deferLoad\);\s+setActiveId\(option\.id\)/);
 });
