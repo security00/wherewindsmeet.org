@@ -116,7 +116,7 @@ test("each codes guide is indexable and links directly to the redemption steps",
     assert.match(section("anniversary-code"), /1113HUTUOGO/);
     assert.match(section("anniversary-code"), /2117934891497029783/);
     assert.match(section("anniversary-code"), /2026-11-04/);
-    assert.match(section("anniversary-code"), /2026-12-29/);
+    assert.match(section("anniversary-code"), /2027-01-01/);
     const reports = section("reported-codes");
     assert.match(reports, /steamcommunity\.com\/app\/3564740\/discussions/);
     const [recent, history] = reports.split("<details");
