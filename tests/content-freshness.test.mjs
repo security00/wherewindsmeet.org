@@ -107,7 +107,7 @@ test("Jiangnan surfaces cite 2.5.2 while code verification and boss reviews reta
       assert.ok(entry.sourceUrls.includes(officialUpdateUrl));
     }
   }
-  assert.equal(byPath.get("/guides/codes").lastChecked, "2026-12-29");
+  assert.equal(byPath.get("/guides/codes").lastChecked, "2027-01-01");
   assert.match(byPath.get("/guides/codes").gameVersion, /Version 2\.4/);
   assert.equal(byPath.get("/guides/bosses").lastChecked, "2026-09-13");
   assert.match(byPath.get("/guides/bosses").gameVersion, /Version 2\.1/);
